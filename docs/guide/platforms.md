@@ -21,7 +21,7 @@ WebAssembly.
 | Linux | ARM 64 | **seen** | **seen** |
 | Linux | x86 32-bit | no | **seen**, under emulation |
 | Linux | ARM 32-bit (v7) | no | **seen**, under emulation |
-| macOS 15 | Apple silicon | **seen**, as a library | **seen** |
+| macOS 26 | Apple silicon | **seen**; built for 15 and newer | **seen** |
 | macOS 15 | Intel | possible, not built yet | **seen** |
 | Windows | x86-64 | possible, not built yet | **seen** |
 | Windows 11 | ARM 64 | possible, not built yet | **seen** |
