@@ -22,9 +22,14 @@ inside dotnet mcr.microsoft.com/dotnet/sdk:10.0 dotnet pack Skriptonus --output 
 inside ruby ruby:3.4-slim-trixie gem build --silent skriptonus.gemspec &
 npm pack --silent --pack-destination build/packages > /dev/null &
 task sdk:python &
+# the program of a release is static; musl-dev is seldom installed, so this one is built in a container too
+docker run --rm -v "$PWD:/r" -v "$HOME/.blood:$HOME/.blood:ro" -w /r/lib/blood -e BLOOD_CPU=generic debian:trixie-slim sh -ec "
+  { apt-get update && apt-get install -y --no-install-recommends clang lld musl-dev; } > /dev/null 2>&1
+  $HOME/.blood/bin/blood build --target $(uname -m)-unknown-linux-musl -o /r/build/skriptonus-kernel-static
+  chown $(id -u):$(id -g) /r/build/skriptonus-kernel-static" &
 for job in $(jobs -p); do wait "$job"; done
 version=$(jq -r .version package.json)
 cp "lib/java/target/skriptonus-$version.jar" "lib/dotnet/bin/Skriptonus.$version.nupkg" \
   "lib/ruby/skriptonus-$version.gem" lib/python/dist/*.whl build/packages/
-cp build/skriptonus-kernel build/skriptonus-kernel.wasm build/libskriptonus-kernel.so build/packages/
+cp build/skriptonus-kernel-static build/skriptonus-kernel.wasm build/libskriptonus-kernel.so build/packages/
 ls -l build/packages

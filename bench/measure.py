@@ -22,7 +22,7 @@ from pathlib import Path
 
 JAVA = ["java", "-cp", "/opt/java-run/*:/opt/java-run", "Run"]
 ENGINES = {
-    "blood-program": ["build/skriptonus-kernel", "gateway-kirk"],
+    "blood-program": ["build/skriptonus-kernel-static", "gateway-kirk"],
     "blood-library-c": ["/opt/run-c"],
     "typescript-node": ["node", "bench/run.ts", "typescript"],
     "wasm-node": ["node", "bench/run.ts", "wasm"],
