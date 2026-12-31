@@ -77,6 +77,7 @@ jobs:
 
   dependencies:
     runs-on: ubuntu-latest
+    environment: { name: BOS, deployment: false }
     env:
       SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
     steps:
@@ -87,7 +88,4 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm audit signatures
       - name: Snyk
-        run: |
-          if [ -z "$SNYK_TOKEN" ]; then echo "::warning::no SNYK_TOKEN, Snyk is left out"; exit 0; fi
-          npx --yes snyk@1 test --severity-threshold=high
-          npx --yes snyk@1 code test --severity-threshold=high
+        run: scripts/github-workflows/testing/dependencies.snyk-unless-no-token.sh high
