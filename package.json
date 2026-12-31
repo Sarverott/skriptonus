@@ -45,7 +45,7 @@
   "homepage": "https://github.com/Sarverott/skriptonus#readme",
   "dependencies": {
     "dockerode": "^4.0.5",
-    "ollama": "^0.5.14"
+    "ollama": "^0.6.4"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
