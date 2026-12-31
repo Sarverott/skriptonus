@@ -46,6 +46,7 @@ tools/ts-to-blood.ts   the translator; its header says where the languages diffe
 tests/             node:test; blood.test.ts compares TypeScript with Blood
 lib/blood/         the kernel as a Blood package; main.blood and wasm.blood are written by hand
 lib/{java,dotnet,python,ruby}/   SDKs around the compiled kernel; `task sdk:<name>`
+bench/             what each engine costs: `task bench` writes docs/raports/data/
 build/             compiled programs, not in git
 services/ scripts/ what has code; docs/chambers.md maps what is only planned
 docs/openspec/     specifications of what works
