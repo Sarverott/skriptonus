@@ -1,6 +1,6 @@
 {
   "name": "skriptonus",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "application core system, for code poets, fans of darkness and very futuristic projects, initially target skeleton for Anubis project",
   "main": "dist/index.js",
   "scripts": {
@@ -12,7 +12,8 @@
     "format": "biome check --write .",
     "test": "node --test \"tests/*.test.ts\"",
     "check": "npm run typecheck && npm run lint && npm test",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "version": "node tools/version.ts"
   },
   "repository": {
     "type": "git",
@@ -44,11 +45,12 @@
   },
   "homepage": "https://github.com/Sarverott/skriptonus#readme",
   "dependencies": {
-    "dockerode": "^4.0.5",
-    "ollama": "^0.5.14"
+    "dockerode": "^5.0.1",
+    "ollama": "^0.6.4"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
+    "@types/dockerode": "^4.0.2",
     "@types/node": "^26.6.12",
     "typescript": "^7.1.2"
   },

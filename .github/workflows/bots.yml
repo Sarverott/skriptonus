@@ -1,0 +1,86 @@
+# SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+# SPDX-License-Identifier: Apache-2.0
+# Maintainer: Sett Sarverott <sett@sarverott.com>
+# Repository: https://github.com/Sarverott/skriptonus
+# Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+
+# Dependabot as a member of the project, with its own branch dev/dependabot:
+#   every day    it looks for updates (dependabot.yml); small ones merge once checked,
+#                major versions wait for a person
+#   every week   the branch goes to development as one pull request, reviewed by Jarvis
+#                (GitHub Copilot). A person merges it.
+# pull_request_target may write, so nothing of the pull request is checked out or run here.
+name: bots
+
+on:
+  pull_request_target:
+    branches: [dev/dependabot]
+    types: [opened, reopened, synchronize]
+  schedule:
+    - cron: '45 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  take:
+    if: github.event_name == 'pull_request_target' && github.event.pull_request.user.login == 'dependabot[bot]'
+    concurrency:
+      group: bots-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      checks: read
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        id: update
+      - name: Merge a small update when its checks pass
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          KIND: ${{ steps.update.outputs.update-type }}
+        run: |
+          case "$KIND" in
+            version-update:semver-minor | version-update:semver-patch) ;;
+            *) echo "${KIND:-an update of unknown size}: a person decides"; exit 0 ;;
+          esac
+          result() { gh api "repos/$GH_REPO/commits/$SHA/check-runs?check_name=check" --jq '.check_runs[0].conclusion // ""'; }
+          until [ -n "$(result)" ]; do sleep 15; done
+          [ "$(result)" = success ] || { echo "the checks did not pass"; exit 1; }
+          gh pr merge "$PR" --merge --match-head-commit "$SHA"
+
+  adopt:
+    if: github.event_name != 'pull_request_target'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: development, fetch-depth: 0 }
+      - run: scripts/flow/merge-into.sh development dev/dependabot
+      - name: The week's updates into development, Jarvis asked for a review
+        run: |
+          git fetch -q origin
+          if git diff --quiet origin/development origin/dev/dependabot; then
+            echo "nothing new this week"
+            exit 0
+          fi
+          list() { gh pr list --head dev/dependabot --base development --json number --jq '.[0].number // empty'; }
+          if [ -z "$(list)" ]; then
+            gh pr create --head dev/dependabot --base development \
+              --title "build(deps): the week's updates from Dependabot" \
+              --body "$(git log --no-merges --format='- %s' origin/development..origin/dev/dependabot)"
+          fi
+          gh workflow run checks.yml --ref dev/dependabot
+          gh api -X POST "repos/$GH_REPO/pulls/$(list)/copilot-code-review" --silent \
+            || echo "::warning::Jarvis could not be asked for a review"

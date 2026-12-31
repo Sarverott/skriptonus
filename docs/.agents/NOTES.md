@@ -32,7 +32,7 @@ the trio's definition of Skriptonus, "how the parts understand each other".
 
 ### Things easy to lose
 
-- **`services/.omnis.cfg` is a finished text, not a config.** "Manifest Struktury:
+- **`docs/.omnis.cfg` is a finished text, not a config.** "Manifest Struktury:
   Skriptonus Prime", in Polish: engine, house, archive, embassy, arcana, plants,
   artnidus, devilex, omnitumb, and a tenth chamber left unnamed on purpose, for the
   Congregation to find and name. It explains the nine empty folders beside it. It is
@@ -59,7 +59,7 @@ the trio's definition of Skriptonus, "how the parts understand each other".
 - **`tmp-system.old/microcognitor.js`** (`git show ab41d5e:tmp-system.old/microcognitor.js`):
   a mind with a name, on/off, save and load of its state, logs, and an empty `loop()`
   and `run()`. The seed of the cognitive part. Nothing later replaced it.
-- **`origin/restart-attempt-2`** has 19 empty role files (`roles-library/`) and a
+- **`restart-attempt-2`** (now the tag `archive/restart-attempt-2`) has 19 empty role files (`roles-library/`) and a
   division of `src/` by meaning (statementials, procedurals, call-of-directives,
   classing-namespace...). Its `src/main.js` was committed with conflict markers.
   The ignore list of its seed is used in the present `seed-of-realm.json`.
@@ -73,6 +73,6 @@ the trio's definition of Skriptonus, "how the parts understand each other".
 
 ### Not checked
 
-- The shell scripts under `scripts/toolset/` and `services/anubian-house/main.js`.
+- The install scripts under `scripts/toolset/` and `services/anubian-house/main.js`.
   They install software or call a local Ollama; I read a few and ran none.
 - The GitHub workflows: written here, never run, because nothing was pushed.

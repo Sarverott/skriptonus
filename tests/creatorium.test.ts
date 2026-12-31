@@ -7,7 +7,11 @@
 */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { PHILLARS } from "../src/creatorium/_index.ts";
+import {
+  type FundamentalInformation,
+  type LiaisonStigma,
+  PHILLARS,
+} from "../src/creatorium/_index.ts";
 import {
   AbsolutFormula,
   ArchitectonicStructure,
@@ -49,7 +53,11 @@ test("a liaison takes in only those its principle allows, once", () => {
   const person = new ProphetHost();
   const demon = new GuardingIdol();
   const kirk = new GatewayKirk();
-  const cases = [
+  const cases: {
+    liaison: LiaisonStigma;
+    welcome: FundamentalInformation[];
+    refused: FundamentalInformation[];
+  }[] = [
     { liaison: new CultSect(), welcome: [person], refused: [demon, kirk] },
     { liaison: new PantheonAssociacion(), welcome: [demon], refused: [person, kirk] },
     { liaison: new TempleUnion(), welcome: [kirk], refused: [person, demon] },
