@@ -75,12 +75,14 @@ means tried here as far as it can be; an item is ticked when it was seen working
 - [x] issues and milestones follow the devlog (`devlog.yml`)
 - [x] a topic `dev-<name>/<type>/<topic>` gets its pull request into `dev/<name>` (`topics.yml`)
 - [x] the loop opens the pull request to the next station and raises the version (`loop.yml`)
-- [ ] Snyk again (off for now, as Sett asked; its token was refused with 401)
+- [x] every place outside GitHub has a switch, a variable of the repository
+- [x] workflows and their scripts are read by a linter in every check
+- [ ] Snyk again: a real token, then `BOS_SNYK`
 - [x] CodeQL, npm audit, Blood and three versions of Node at `testing` only (`testing.yml`)
 - [ ] Dependabot on its own branch, small updates merged when checked, a week's pull request reviewed by Jarvis (`bots.yml`; the daily sweep is rewritten, because GitHub blocks `pull_request_target`)
 - [x] a release with its files, then GitHub Packages and ghcr.io from the same files (`release.yml`, v0.2.0)
-- [ ] the same files on npm, PyPI and Docker Hub (written; the tokens are there, the first release will show)
-- [ ] Tumblr, X and Blogger hear of a release, through amoorion (written; the first release will show)
+- [ ] the same files on npm, PyPI and Docker Hub (written; the tokens are only dots yet; then `BOS_NPM`, `BOS_PYPI`, `BOS_DOCKER_HUB`)
+- [ ] Tumblr, X and Blogger hear of a release, through amoorion (written; the secrets are only dots yet; then the switches `AMOORION_…`)
 - [ ] amoorion as an action of its own (<https://github.com/Sarverott/amoorion/issues/51>), in place of `scripts/flow/social.sh`
 - [x] a portrait in every pull request, drawn from git (`tools/pr-portrait.ts`)
 - [ ] Jarvis answers in pull requests (asked in each; GitHub does not offer Copilot in this repository yet)
