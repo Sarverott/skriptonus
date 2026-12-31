@@ -104,3 +104,7 @@ dist
 .tern-port
 
 .devnotes
+
+# Generated Blood package (tools/ts-to-blood.ts)
+/build/
+.task/
