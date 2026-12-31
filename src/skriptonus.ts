@@ -1,6 +1,10 @@
 /*
   SKRIPTONUS - application core system, for code poets, fans of darkness and very futuristic projects, initially target skeleton for Anubis project
-  Copyright (C) 2022 Sett Sarverott
+  SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+  SPDX-License-Identifier: Apache-2.0
+  Maintainer: Sett Sarverott <sett@sarverott.com>
+  Repository: https://github.com/Sarverott/skriptonus
+  Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 */
 import { EventEmitter } from "node:events";
 import seed from "./seed-of-realm.json" with { type: "json" };
