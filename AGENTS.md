@@ -1,3 +1,11 @@
+<!--
+SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+SPDX-License-Identifier: CC-BY-SA-4.0
+Maintainer: Sett Sarverott <sett@sarverott.com>
+Repository: https://github.com/Sarverott/skriptonus
+Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+-->
+
 # Skriptonus: guide for agents
 
 The part of the trio BOS-Setternet-Skriptonus that says *how the parts understand
@@ -20,6 +28,9 @@ instead of pronouns. Read informal English for intent.
   `luminocity`. They are identifiers and lore. Never correct them.
 - `docs/.agents/` is written by agents only. Open questions go to `BRAINSTORM.md`; do not
   answer them in code.
+- **Every new file starts with the licence header** of its neighbours: Apache-2.0 for code,
+  CC-BY-SA-4.0 for texts. A file that cannot hold a comment goes into `REUSE.toml`. Credit
+  whatever was written by others to them. `task license` checks it.
 - This repository is public. No secrets, no private storylines.
 
 ## Layout

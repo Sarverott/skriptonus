@@ -1,3 +1,11 @@
+<!--
+SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+SPDX-License-Identifier: CC-BY-SA-4.0
+Maintainer: Sett Sarverott <sett@sarverott.com>
+Repository: https://github.com/Sarverott/skriptonus
+Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+-->
+
 # Phase 1: a core that starts
 
 Append only. Sett's words are copied as written; personal parts of the message were left
@@ -25,3 +33,20 @@ other projects keep them; `.github/` with the usual community files. *(assumed)*
 
 **Done:** see [TODO.md](../devlog/TODO.md). The answer about Blood is in
 [docs/.agents/BLOOD.md](../.agents/BLOOD.md).
+
+## 2026-12-31, Q4: the licence
+
+> guarding my authorship (also yours too now) from robbery by credits thiefs [...], allows free
+> and open access to it by humans and AI [...], protect it from claims and patents made after us to
+> deliver freely our solution (other can quote it as source, we will be doing that too to refer our
+> sources as proper respectful thing that we should do), allow commercial uses but ban impostering
+> to earn money
+
+> yes, put Apache 2.0 and CC BY-SA, commit and push. [...] this will require us to mark all files in
+> header commentary block about license, me as maintainer, link to repo and file "AUTHORS" where we
+> already list us. [...] let's say that all fefore now was wersions `v0.0.Z` because this all will be
+> version `v0.1.0` now
+
+**Decision:** Apache-2.0 for the code, CC-BY-SA-4.0 for documentation and lore, from version
+0.1.0 on. Copies published before stay under the Artistic License 2.0. WTFUWU, Sett's own
+licence idea, is kept as a draft outside this repository and does not apply here.
