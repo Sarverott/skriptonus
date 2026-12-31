@@ -20,6 +20,7 @@ Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 - [x] push `development` and `dev/Cleo` to GitHub
 - [x] the workflow `checks.yml` seen passing on GitHub
 - [x] licences: Apache-2.0 and CC-BY-SA-4.0, a header in every file (`task license`)
+- [x] the texts of the licences in `docs/LICENSES/`, a gist as a submodule
 - [x] version 0.1.0
 - [x] tag `v0.1.0` once `master` has it
 - [ ] dated proof of publication: Software Heritage, a Zenodo DOI, OpenTimestamps
@@ -30,7 +31,8 @@ Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 ## Phase 2: one entity that does something
 
 - [x] a Demonic Entity says whether its container, daemon, server or virtual machine is alive (Q1)
-- [ ] a Spiritual Preacher speaks through a Demonic Entity, for example ollama (Q8)
+- [x] a Spiritual Preacher speaks through a Demonic Entity, for example ollama (Q8)
+- [ ] other voices: llama.cpp and LiteLLM, which speak the language of OpenAI
 - [ ] starting and stopping, once Sett wants it (Q9)
 
 ## Phase 3: Blood as a real target
@@ -39,8 +41,22 @@ Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 - [x] the comparisons of `tests/blood.test.ts` as native code
 - [x] `lib/blood/`: a full package, checked against the TypeScript, with a program of its own (Q2)
 - [x] a compiled file in the release: TypeScript, Blood, native program
-- [ ] the same comparisons in a WebAssembly build
+- [x] the same comparisons in a WebAssembly build
 - [x] Blood in the GitHub checks, at the station `testing`
+
+## Phase 7: measured, explained, everywhere
+
+From Sett's request of 2026-12-31, word for word at the end of `docs/changelog/phase-2.md`.
+
+- [x] a Python package around the program, the library and the WebAssembly (`lib/python/`)
+- [x] every engine and package measured: time, processor, memory, size (`task bench`)
+- [x] the raport as a notebook, and as a marimo page (`task docs:build`)
+- [x] the guide in `docs/guide/`, with graphs; a tutorial in Python
+- [x] the kernel run on Linux, macOS and Windows, ARM and Intel, 32-bit and 64-bit (`platforms.yml`)
+- [ ] the change `platforms` in OpenSpec: native programs for ARM, macOS and Windows; Android and ChromeOS
+- [ ] Java quicker: Chicory with its compiler; Python on WebAssembly quicker: memory kept between calls
+- [ ] the site on Read the Docs (`.readthedocs.yaml` is ready; Sett imports the project at <https://app.readthedocs.org>)
+- [ ] the Python package on PyPI (written)
 
 ## Phase 5: the web presentation
 
@@ -56,13 +72,19 @@ From Sett's request of 2026-12-31, word for word in `docs/changelog/phase-2.md`.
 means tried here as far as it can be; an item is ticked when it was seen working on GitHub.
 
 - [x] one command raises the version everywhere: `npm version minor --no-git-tag-version`
-- [ ] issues and milestones follow the devlog (`devlog.yml`, written)
+- [x] issues and milestones follow the devlog (`devlog.yml`)
 - [x] a topic `dev-<name>/<type>/<topic>` gets its pull request into `dev/<name>` (`topics.yml`)
-- [ ] the loop opens the pull request to the next station and raises the version (`loop.yml`, written)
+- [x] the loop opens the pull request to the next station and raises the version (`loop.yml`)
 - [x] CodeQL, Snyk (once it has its token), npm audit, Blood and three versions of Node at `testing` only (`testing.yml`)
-- [ ] Dependabot on its own branch, small updates merged when checked, a week's pull request reviewed by Jarvis (`bots.yml`, written)
-- [ ] a release with its files; then GitHub Packages, npm, ghcr.io, Docker Hub from the same files (`release.yml`, written)
-- [ ] Tumblr, X and Blogger hear of a release, through amoorion (written; needs Q7)
+- [ ] Dependabot on its own branch, small updates merged when checked, a week's pull request reviewed by Jarvis (`bots.yml`; the daily sweep is rewritten, because GitHub blocks `pull_request_target`)
+- [x] a release with its files, then GitHub Packages and ghcr.io from the same files (`release.yml`, v0.2.0)
+- [ ] the same files on npm, PyPI and Docker Hub (written; the tokens are there, the first release will show)
+- [ ] Tumblr, X and Blogger hear of a release, through amoorion (written; the first release will show)
+- [ ] amoorion as an action of its own (<https://github.com/Sarverott/amoorion/issues/51>), in place of `scripts/flow/social.sh`
+- [x] a portrait in every pull request, drawn from git (`tools/pr-portrait.ts`)
+- [ ] Jarvis answers in pull requests (asked in each; GitHub does not offer Copilot in this repository yet)
+- [ ] an identity of mr.Crovley that is more than a name
 - [x] badges in the README
-- [ ] a Java package of the kernel (Q10)
+- [x] the kernel as WebAssembly, with an SDK for Maven, NuGet and RubyGems (Q10)
+- [ ] those three seen published in GitHub Packages
 - [ ] a board on GitHub Projects, as P-jol-roll has

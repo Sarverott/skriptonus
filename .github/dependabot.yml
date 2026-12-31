@@ -10,18 +10,34 @@ updates:
   - package-ecosystem: npm
     directory: /
     target-branch: dev/dependabot
-    schedule: { interval: daily }
+    schedule: { interval: daily, time: '21:37', timezone: Europe/Warsaw }
     groups:
       routine: { patterns: ['*'], update-types: [minor, patch] }
   - package-ecosystem: uv
     directory: /
     target-branch: dev/dependabot
-    schedule: { interval: daily }
+    schedule: { interval: daily, time: '21:37', timezone: Europe/Warsaw }
   - package-ecosystem: github-actions
     directory: /
     target-branch: dev/dependabot
-    schedule: { interval: daily }
+    schedule: { interval: daily, time: '21:37', timezone: Europe/Warsaw }
+  - package-ecosystem: uv
+    directory: /lib/python
+    target-branch: dev/dependabot
+    schedule: { interval: daily, time: '21:37', timezone: Europe/Warsaw }
+  - package-ecosystem: maven
+    directory: /lib/java
+    target-branch: dev/dependabot
+    schedule: { interval: daily, time: '21:37', timezone: Europe/Warsaw }
+  - package-ecosystem: nuget
+    directory: /lib/dotnet/Skriptonus
+    target-branch: dev/dependabot
+    schedule: { interval: daily, time: '21:37', timezone: Europe/Warsaw }
+  - package-ecosystem: bundler
+    directory: /lib/ruby
+    target-branch: dev/dependabot
+    schedule: { interval: daily, time: '21:37', timezone: Europe/Warsaw }
   - package-ecosystem: docker
     directory: /
     target-branch: dev/dependabot
-    schedule: { interval: daily }
+    schedule: { interval: daily, time: '21:37', timezone: Europe/Warsaw }

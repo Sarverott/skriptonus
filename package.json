@@ -1,6 +1,6 @@
 {
   "name": "skriptonus",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "description": "application core system, for code poets, fans of darkness and very futuristic projects, initially target skeleton for Anubis project",
   "main": "dist/index.js",
   "scripts": {
@@ -44,13 +44,8 @@
     "url": "https://github.com/Sarverott/skriptonus/issues"
   },
   "homepage": "https://github.com/Sarverott/skriptonus#readme",
-  "dependencies": {
-    "dockerode": "^5.0.1",
-    "ollama": "^0.6.4"
-  },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
-    "@types/dockerode": "^4.0.2",
     "@types/node": "^26.6.12",
     "typescript": "^7.1.2"
   },

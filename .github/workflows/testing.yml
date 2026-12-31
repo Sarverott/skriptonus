@@ -34,6 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { submodules: true }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 24, cache: npm }
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -41,9 +42,20 @@ jobs:
       - run: npm ci
       - run: task blood:setup
       - run: task check blood:test
+      - run: sudo apt-get update -q && sudo apt-get install -qy musl-dev
+      - run: 'gem install --no-document minitest wasmtime:"< 51"'
       - run: scripts/flow/pack.sh
       - run: docker build --tag skriptonus --file Dockerfile build/release
       - run: docker run --rm -v "$PWD:/realm:ro" skriptonus --tree /realm
+
+  docs:
+    # the site as Read the Docs builds it; a dead link stops it
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: go-task/setup-task@a00fbb05ce67b35648be3c78cbc9fd85354c757e # v2.2.0
+      - run: task docs:build
 
   codeql:
     strategy:
@@ -65,6 +77,7 @@ jobs:
 
   dependencies:
     runs-on: ubuntu-latest
+    environment: { name: BOS, deployment: false }
     env:
       SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
     steps:
@@ -75,7 +88,4 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm audit signatures
       - name: Snyk
-        run: |
-          if [ -z "$SNYK_TOKEN" ]; then echo "::warning::no SNYK_TOKEN, Snyk is left out"; exit 0; fi
-          npx --yes snyk@1 test --severity-threshold=high
-          npx --yes snyk@1 code test --severity-threshold=high
+        run: scripts/github-workflows/testing/dependencies.snyk-unless-no-token.sh high

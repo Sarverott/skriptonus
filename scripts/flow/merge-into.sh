@@ -4,13 +4,12 @@
 # Maintainer: Sett Sarverott <sett@sarverott.com>
 # Repository: https://github.com/Sarverott/skriptonus
 # Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
-# Merges a branch into another on GitHub, as the bot; a conflict fails loudly.
-# Usage: merge-into.sh <from> <into>   (in a full checkout, with a token that may push)
+# Merges a branch into another on GitHub, as the identity given; a conflict fails loudly.
+# Usage: merge-into.sh <from> <into> [<name> <email>]   (in a full checkout, with a token that may push)
 set -euo pipefail
 from="${1:?from}"
 into="${2:?into}"
-git config user.name 'github-actions[bot]'
-git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+"$(dirname "$0")/identity.sh" "${@:3}"
 git fetch -q origin "$from" "$into"
 if git merge-base --is-ancestor "origin/$from" "origin/$into"; then
   echo "$into has all of $from"

@@ -75,4 +75,44 @@ the trio's definition of Skriptonus, "how the parts understand each other".
 
 - The install scripts under `scripts/toolset/` and `services/anubian-house/main.js`.
   They install software or call a local Ollama; I read a few and ran none.
-- The GitHub workflows: written here, never run, because nothing was pushed.
+- `bots.yml`, npmjs, Docker Hub and the posts: never seen working. The rest of the flow was, up to v0.2.0.
+
+### Runs that wait for approval
+
+A pull request opened by a workflow can leave its checks `action_required`. Sett asked
+(2026-12-31) that agents start them: `gh run list --status action_required`, then
+`gh api -X POST repos/{owner}/{repo}/actions/runs/<id>/approve`. It works (tried on #39).
+
+### WebAssembly and Chicory
+
+Blood uses SIMD by default. Chicory 1.7.5, which runs the kernel in Java, then trapped on answers
+of 16 letters and more ("architectonic-structure"); Node, Wasmtime for Ruby and .NET did not.
+`task wasm:build` therefore builds with `BLOOD_CPU=-mno-simd128`.
+
+### Measuring
+
+- The peak memory of a process (`ru_maxrss`) starts from what its parent had: a program started from
+  Python never seems smaller than Python. `bench/launch.c` is there for that.
+- `docker run --cpus` does not change the number of processors a program sees; the limit is in
+  `/sys/fs/cgroup/cpu.max`.
+
+### Platforms
+
+- A program linked against glibc, here and on the runners, asks for `GLIBC_ABI_DT_RELR` (packed
+  relocations), so it needs glibc 2.36. The program of a release is therefore static (musl).
+- Apple's Clang has no WebAssembly target.
+- A new workflow cannot be started by hand until `master` has it. A branch with its own `push` trigger
+  is the way to try it.
+
+### Documentation
+
+- `documentation_of_skriptonus` was read whole. `docs/guide/` was written from it and from the code. Its
+  empty pages about events, privileges and the Setternet integration still wait for Sett's words.
+- OpenSpec's root is `docs/`.
+
+### GitHub, learned the hard way
+
+- `gh pr edit --add-reviewer @copilot` ends with 0 even when Copilot is not available. Look at
+  `requested_reviewers` afterwards.
+- amoorion 0.4.37 ends with 0 when platforms refuse; `social.sh` reads its JSON.
+- The tokens in the environments `BOS` and `Amoorion` were never tried: the first release does that.
