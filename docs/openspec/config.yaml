@@ -1,0 +1,18 @@
+schema: spec-driven
+
+context: |
+  Skriptonus says how the parts of a system understand each other: a directory declares
+  what it is with a sigil file, and the realm summons it as one of 29 pillars.
+  Read AGENTS.md and docs/devlog/VISION.md first.
+  - TypeScript (ES modules, erasable syntax only) on Node >= 22.18; tests with node:test.
+  - src/kernel/ is pure and stays in the subset of tools/ts-to-blood.ts.
+  - Names and their spelling belong to Sett and are never corrected.
+  - Open questions wait in docs/devlog/BRAINSTORM.md; a change must not answer them.
+
+rules:
+  proposal:
+    - State what is out of scope.
+  specs:
+    - Describe what can be observed from outside; no function names.
+  tasks:
+    - End with `task check`. Do not list committing, pushing or releasing.
