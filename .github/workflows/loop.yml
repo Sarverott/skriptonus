@@ -44,3 +44,4 @@ jobs:
           NAME: ${{ vars.IDENTITY_NAME }}
           EMAIL: ${{ vars.IDENTITY_EMAIL }}
       - run: $BOS flow next-pr "$BRANCH"
+      - run: scripts/flow/pr-portrait.sh --of "$BRANCH"

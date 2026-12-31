@@ -4,12 +4,13 @@
 # Repository: https://github.com/Sarverott/skriptonus
 # Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 
-# A topic branch `dev-<name>/<type>/<topic>` gets its pull request into `dev/<name>`.
+# A topic branch `dev-<name>/<type>/<topic>` gets its pull request into `dev/<name>`, and every
+# open pull request gets its portrait (tools/pr-portrait.ts), renewed when its branch moves.
 name: topics
 
 on:
   push:
-    branches: ['dev-*/*/**']
+    branches: ['dev-*/*/**', 'dev/*']
 
 permissions:
   contents: read
@@ -21,10 +22,15 @@ concurrency:
 jobs:
   propose:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
       - name: Open the pull request, unless there is one
-        env:
-          GH_TOKEN: ${{ github.token }}
+        if: startsWith(github.ref_name, 'dev-')
         run: scripts/github-workflows/topics/propose.pr-unless-exist.sh "$GITHUB_REF_NAME"
+      - name: Its portrait
+        run: scripts/flow/pr-portrait.sh --of "$GITHUB_REF_NAME"

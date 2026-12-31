@@ -72,6 +72,8 @@ Each workflow says in its first lines what it does. More than one line of shell 
 - `scripts/github-workflows/<workflow>/<job>.<what-it-does>.sh` serves one job, takes arguments,
   and says its usage. Secrets come by the environment only: arguments can be seen.
 - `scripts/flow/` holds what several workflows, or people, use.
+- Every pull request carries a portrait drawn from git. Write above it, never inside its marks. One
+  opened by hand gets it with `task pr:portrait -- <number>`; pushes renew it.
 - **Clocks:** once a day is 21:37, once a week is Sunday at 21:37, `Europe/Warsaw`. Sunday is an easter
   egg from Dark Souls: *praise the sun*.
 - **Secrets live in environments:** `BOS` (registries, and `IDENTITY_NAME` with `IDENTITY_EMAIL`, who signs

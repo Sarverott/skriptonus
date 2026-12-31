@@ -26,5 +26,4 @@ fi
 rest=${topic#*/}
 words=${rest#*/}
 gh pr create --head "$topic" --base "$base" \
-  --title "${rest%%/*}: ${words//-/ }" \
-  --body "$(git log --no-merges --reverse --format='- %s' "origin/$base..HEAD")"
+  --title "${rest%%/*}: ${words//-/ }" --body "A topic of ${name#dev-}, opened by the workflow \`topics\`."
