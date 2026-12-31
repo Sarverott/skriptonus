@@ -1,3 +1,10 @@
+/*
+  SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+  SPDX-License-Identifier: Apache-2.0
+  Maintainer: Sett Sarverott <sett@sarverott.com>
+  Repository: https://github.com/Sarverott/skriptonus
+  Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+*/
 // Who descends from whom, as plain data and pure functions.
 // The classes of creatorium/ say the same thing with `extends`; tests/genealogy.test.ts
 // keeps the two equal. This form exists because Blood has no inheritance.

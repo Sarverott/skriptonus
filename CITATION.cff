@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: If you use Skriptonus or build on its ideas, please cite it.
+type: software
+title: Skriptonus
+abstract: >-
+  The part of the BOS-Setternet-Skriptonus trio that says how the parts of a system
+  understand each other: a directory declares what it is, and the realm summons it.
+authors:
+  - name: Sett Sarverott
+    email: sett@sarverott.com
+    website: https://sett.sarverott.com
+version: 0.1.0
+license: Apache-2.0
+repository-code: https://github.com/Sarverott/skriptonus

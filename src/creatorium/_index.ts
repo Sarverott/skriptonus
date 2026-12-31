@@ -1,3 +1,10 @@
+/*
+  SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+  SPDX-License-Identifier: Apache-2.0
+  Maintainer: Sett Sarverott <sett@sarverott.com>
+  Repository: https://github.com/Sarverott/skriptonus
+  Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+*/
 // Every pillar of the realm under its draft name. The sigil comes from the draft
 // name (demonic-entity: de), the spell is the class name (DemonicEntity).
 import { AbsolutFormula } from "./absolut-formula.ts";

@@ -1,3 +1,11 @@
+<!--
+SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+SPDX-License-Identifier: CC-BY-SA-4.0
+Maintainer: Sett Sarverott <sett@sarverott.com>
+Repository: https://github.com/Sarverott/skriptonus
+Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+-->
+
 # BRAINSTORM
 
 Open questions. Answer in [ORDERS.md](ORDERS.md); a word is enough when the lean is right.
@@ -25,13 +33,6 @@ names form a map, explained by `services/.omnis.cfg`. Keep the empty tree, or ke
 map as a document and create each folder when its first code arrives?
 
 *Lean:* the second, with `.omnis.cfg` moved into `docs/` untouched.
-
-## Q4. Which licence?
-
-`LICENSE` and the README say Artistic License 2.0, `pyproject.toml` says MIT, and so does
-`package.json` on `restart-attempt-2`. The other projects of the trio are MIT.
-
-*Lean:* MIT, for one licence across the trio. It is Sett's work and Sett's choice.
 
 ## Q5. The old branches on GitHub
 

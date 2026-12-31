@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: Contributor Covenant authors, https://www.contributor-covenant.org
+SPDX-License-Identifier: CC-BY-4.0
+Adapted: the contact address
+-->
+
 # Contributor Covenant Code of Conduct
 
 ---
