@@ -136,3 +136,7 @@ Word for word, moved from `ORDERS.md` and `INQUIRIES.md`.
 - **Clocks, scripts, identity:** the rules are in `AGENTS.md`, "From development to a release".
 - **Pull requests:** `tools/pr-portrait.ts` draws the portrait of each one. *Last version of X, Y, Z* is
   read as the version where the present major began, where the present minor began, and the last release.
+
+## 2026-12-31, about switches
+
+> by the way these credentials for amoorion and bos (so then also npm and rest of them) are filling dots only so if that fails keep what we have so it will be then fail-safe. by the way let's make that workflows been albe to activate with repo variables on github like we store these environments (but out of environments, we need only status true/false on stuff like "AMOORION_TUMBLR" or "BOS_NPM" so running is managed easlier this way). and as for your question answering: yes, add checking

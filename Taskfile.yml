@@ -164,6 +164,10 @@ tasks:
       - uv run --frozen --group docs mkdocs build --quiet
       - uv run --frozen --group docs scripts/flow/marimo.sh build/site/marimo
 
+  check:workflows:
+    desc: Read the workflows and their scripts as GitHub would (needs Docker)
+    cmds: [scripts/flow/lint-workflows.sh]
+
   pr:portrait:
     desc: 'Draw or renew the portrait of a pull request: task pr:portrait -- <number>'
     cmds: ['scripts/flow/pr-portrait.sh {{.CLI_ARGS}}']
