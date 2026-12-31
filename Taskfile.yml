@@ -1,4 +1,10 @@
 # yaml-language-server: $schema=https://taskfile.dev/schema.json
+# SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+# SPDX-License-Identifier: Apache-2.0
+# Maintainer: Sett Sarverott <sett@sarverott.com>
+# Repository: https://github.com/Sarverott/skriptonus
+# Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+
 version: '3'
 
 vars:
@@ -17,11 +23,16 @@ tasks:
     cmds: [npm ci]
 
   check:
-    desc: Types, lint, tests, specifications
+    desc: Types, lint, tests, licences, specifications
     cmds:
       - npm run check
+      - task: license
       - task: spec
         vars: { CLI_ARGS: validate --specs --strict }
+
+  license:
+    desc: Every file says its licence (needs uv)
+    cmds: [uvx reuse@6.3.0 lint]
 
   test:
     desc: Run the tests
