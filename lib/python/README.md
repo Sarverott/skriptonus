@@ -24,7 +24,7 @@ skriptonus.describe("demonic-entity")                     # the compiled program
 
 | Wheel | What is inside |
 | --- | --- |
-| `manylinux_2_34_x86_64` | the native library, the program, and WebAssembly |
+| `manylinux_2_36_x86_64` | the native library, the program, and WebAssembly |
 | `any` | WebAssembly, run by [Wasmtime](https://wasmtime.dev/) |
 
 Python 3.10 or newer. The wheels are files of each

@@ -5,6 +5,8 @@
 # Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 """A wheel with native files in it is only for this platform; without them it is for all."""
 
+import platform
+import sys
 import sysconfig
 from pathlib import Path
 
@@ -17,7 +19,12 @@ class NativeWheel(BuildHookInterface):
         if not (kernel / "kernel.wasm").exists():
             raise FileNotFoundError("no kernel.wasm: task wasm:build, then task sdk:python")
         if any(kernel.glob("libskriptonus-kernel.*")):
-            platform = sysconfig.get_platform().replace("-", "_").replace(".", "_")
-            # Blood links against the glibc of the building machine, 2.34 or newer
-            build_data["tag"] = f"py3-none-{platform.replace('linux_', 'manylinux_2_34_')}"
+            # what Blood's programs ask for: glibc 2.36 (packed relocations), macOS 15
+            if sys.platform == "linux":
+                place = f"manylinux_2_36_{platform.machine()}"
+            elif sys.platform == "darwin":
+                place = f"macosx_15_0_{platform.machine()}"
+            else:
+                place = sysconfig.get_platform().replace("-", "_").replace(".", "_")
+            build_data["tag"] = f"py3-none-{place}"
             build_data["pure_python"] = False
