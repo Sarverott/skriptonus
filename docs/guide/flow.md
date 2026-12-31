@@ -29,6 +29,10 @@ merges it. The merge into `master` **publishes**.
 | see what is open | the [issues](https://github.com/Sarverott/skriptonus/issues) follow the [devlog](../devlog/README.md) |
 | answer a question `Q<n>` | write into [`ORDERS.md`](../devlog/ORDERS.md) |
 | check your work | `task check` |
+| see what a pull request brings | its portrait: numbers, languages, distance from the last versions, a graph (`task pr:portrait -- <number>`) |
+
+What runs by the clock runs at 21:37 in Warsaw: small updates every day, their pull request on Sunday. Why
+Sunday? *Praise the sun*, as they say in Dark Souls.
 
 What each workflow does stands in its first lines, in
 [`.github/workflows/`](https://github.com/Sarverott/skriptonus/tree/development/.github/workflows).

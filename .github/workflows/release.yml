@@ -32,13 +32,7 @@ jobs:
         with: { submodules: true, ref: master, fetch-depth: 0 }
       - name: Is there something to release?
         id: version
-        run: |
-          tag="v$(jq -r .version package.json)"
-          if git rev-parse -q --verify "refs/tags/$tag" > /dev/null; then
-            echo "$tag is released already"
-          else
-            echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          fi
+        run: scripts/github-workflows/release/release.tag-unless-released.sh >> "$GITHUB_OUTPUT"
       - if: steps.version.outputs.tag
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 24, cache: npm }
@@ -47,7 +41,7 @@ jobs:
       - if: steps.version.outputs.tag
         uses: go-task/setup-task@a00fbb05ce67b35648be3c78cbc9fd85354c757e # v2.2.0
       - if: steps.version.outputs.tag
-        run: sudo apt-get update -q && sudo apt-get install -qy musl-dev && npm ci && gem install --no-document minitest wasmtime:"< 51" && task blood:setup check blood:test && scripts/flow/pack.sh
+        run: scripts/github-workflows/release/release.build-files.sh
       - if: steps.version.outputs.tag
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: release, path: build/release, if-no-files-found: error }
@@ -64,6 +58,7 @@ jobs:
       fail-fast: false
       matrix: { registry: [github, npmjs] }
     runs-on: ubuntu-latest
+    environment: { name: BOS, deployment: false }
     permissions:
       contents: read
       packages: write
@@ -99,10 +94,26 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
+  pypi:
+    needs: release
+    if: needs.release.outputs.tag
+    runs-on: ubuntu-latest
+    environment: { name: BOS, deployment: false }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: '${{ needs.release.outputs.tag }}' }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: release, path: build/release }
+      - run: scripts/flow/publish-pypi.sh
+        env:
+          UV_PUBLISH_TOKEN: ${{ secrets.PYPI_TOKEN }}
+
   container:
     needs: release
     if: needs.release.outputs.tag
     runs-on: ubuntu-latest
+    environment: { name: BOS, deployment: false }
     permissions:
       contents: read
       packages: write
@@ -117,27 +128,13 @@ jobs:
         env:
           GHCR_TOKEN: ${{ github.token }}
           DOCKER_HUB_TOKEN: ${{ secrets.DOCKER_HUB_TOKEN }}
-        run: |
-          docker build --file Dockerfile --tag skriptonus \
-            --label org.opencontainers.image.source=https://github.com/Sarverott/skriptonus \
-            --label org.opencontainers.image.licenses=Apache-2.0 \
-            --label "org.opencontainers.image.version=${TAG#v}" build/release
-          push() {
-            for tag in "${TAG#v}" latest; do
-              docker tag skriptonus "$1/sarverott/skriptonus:$tag"
-              docker push --quiet "$1/sarverott/skriptonus:$tag"
-            done
-          }
-          docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<< "$GHCR_TOKEN"
-          push ghcr.io
-          if [ -z "$DOCKER_HUB_TOKEN" ]; then echo "::warning::no DOCKER_HUB_TOKEN, Docker Hub is left out"; exit 0; fi
-          docker login docker.io --username sarverott --password-stdin <<< "$DOCKER_HUB_TOKEN"
-          push docker.io
+        run: scripts/github-workflows/release/container.build-and-push.sh "$TAG" "$GITHUB_ACTOR" sarverott
 
   social:
-    needs: [release, npm, sdks, container]
+    needs: [release, npm, pypi, sdks, container]
     if: needs.release.outputs.tag
     runs-on: ubuntu-latest
+    environment: { name: Amoorion, deployment: false }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: '${{ needs.release.outputs.tag }}' }
@@ -158,12 +155,44 @@ jobs:
           AMOORION_SECRET_BLOGGER_SMTP_URI: ${{ secrets.BLOGGER_SMTP_URI }}
           AMOORION_SECRET_BLOGGER_SMTP_PASSWORD: ${{ secrets.BLOGGER_SMTP_PASSWORD }}
 
+  # what strangers see now, on the addresses Sett left in the environments
+  verify:
+    needs: [release, npm, pypi, container, social]
+    if: ${{ !cancelled() && needs.release.outputs.tag }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { where: npm, environment: BOS, secret: NPM_TOKEN }
+          - { where: pypi, environment: BOS, secret: PYPI_TOKEN }
+          - { where: dockerhub, environment: BOS, secret: DOCKER_HUB_TOKEN }
+          - { where: tumblr, environment: Amoorion, secret: TUMBLR_TOKEN, page: TUMBLR_URL }
+          - { where: blogger, environment: Amoorion, secret: BLOGGER_ADDRESS, page: BLOGGER_URL }
+          - { where: x, environment: Amoorion, secret: X_ACCESS_TOKEN, page: X_URL }
+    runs-on: ubuntu-latest
+    environment: { name: '${{ matrix.environment }}', deployment: false }
+    env:
+      # what has no token was not published, and is not looked for
+      PUBLISHED: ${{ secrets[matrix.secret] != '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - if: env.PUBLISHED == 'true'
+        run: scripts/github-workflows/release/verify.seen-in-public.sh "$WHERE" "$TAG" "$PAGE"
+        env:
+          WHERE: ${{ matrix.where }}
+          TAG: ${{ needs.release.outputs.tag }}
+          PAGE: ${{ vars[matrix.page] }}
+
   back:
     needs: release
     runs-on: ubuntu-latest
+    environment: { name: BOS, deployment: false }
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: master, fetch-depth: 0 }
-      - run: scripts/flow/merge-into.sh master development
+      - run: scripts/flow/merge-into.sh master development "$NAME" "$EMAIL"
+        env:
+          NAME: ${{ vars.IDENTITY_NAME }}
+          EMAIL: ${{ vars.IDENTITY_EMAIL }}
