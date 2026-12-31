@@ -123,3 +123,16 @@ Word for word, moved from `ORDERS.md` and `INQUIRIES.md`.
   `documentation_of_skriptonus` and from what the code does; a tutorial in `docs/tutorials/`.
 - **Python:** `lib/python/`, one package around the compiled program, the library and the WebAssembly.
 - **Platforms:** the specification `platforms` says what is promised, the change `platforms` what is to be built.
+
+## 2026-12-31, the answer to Q7, and the request for tidier workflows
+
+> if you can read environments then look around there, i rename stuff for workflows like that there you use "AMOORION_SECRET_TUMBLR_CONSUMER_KEY". as i see we need to make amoorion proper action that can be used there for that so leave issue related with it on amoorion and mention all usefull insight for to be known based on our experiences. plainly visible urls are for test checking if publishing went well. i also changed cron shedulds i found in bot if i remember right - let's make it our common setup defaults that if once a day something is shedulded then i want it be at 21:37, if we want to choose once a week task then sunday (look at google "praise the sun" and you can explain everyone other that ask "why" that we add reference to it as easteregg related to darksouls [...]). in `.github/workflows/topics.yml` lines 32-50 we have multiline shell script that should be placed in `scripts/github-workflows/topics/propose.pr-unless-exist.sh` and then used with arguments passing - every other case like that make in similar pattern, because i see more multiliners there. in `.github/workflows/loop.yml` line 50 and line 51 has identity that should be renamed into "mr.Crovley" that yet need to be reconstructed into something more proper looking, right now we have unstable managing of our assets yet, but instead of hardcoded there it we should make it loaded from environment BOS variable on github. i lost where it was but our current feachering PRs into devs branches are single worded and not very pretty - add some more comprehensive longer titles, summary making by Jarvis (mentioning of copilot can be added there and asking for commenting it), statistics how many was added, removed, deleted etc. languages involved and percents of how diffrent it is since last versions of `X`, last version of `Y`, last version of `Z` by looking on `vX.Y.Z`. besides that place there mermaid graphs and diagrams of data with git diagram also of affected in that PR part of git history and json block with same info but bit reduced - all that can be programed easily and processed without big effort. same stuff we can place in each PR i think.
+
+**Read as:**
+
+- **Q7:** the accounts are in two environments of the repository, `BOS` and `Amoorion`; every job that
+  needs them names its environment. PyPI is published too, since its token is there.
+- **Addresses:** after a release the job `verify` looks at the public pages, as a stranger would.
+- **Clocks, scripts, identity:** the rules are in `AGENTS.md`, "From development to a release".
+- **Pull requests:** `tools/pr-portrait.ts` draws the portrait of each one. *Last version of X, Y, Z* is
+  read as the version where the present major began, where the present minor began, and the last release.

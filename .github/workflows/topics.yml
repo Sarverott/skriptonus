@@ -27,24 +27,4 @@ jobs:
       - name: Open the pull request, unless there is one
         env:
           GH_TOKEN: ${{ github.token }}
-          TOPIC: ${{ github.ref_name }}
-        run: |
-          name=${TOPIC%%/*}
-          base="dev/${name#dev-}"
-          if ! git rev-parse -q --verify "origin/$base" > /dev/null; then
-            echo "::warning::no branch $base, no pull request"
-            exit 0
-          fi
-          if [ "$(git rev-list --count "origin/$base..HEAD")" = 0 ]; then
-            echo "$TOPIC has nothing $base lacks"
-            exit 0
-          fi
-          if [ "$(gh pr list --head "$TOPIC" --base "$base" --json number --jq length)" != 0 ]; then
-            echo "open already"
-            exit 0
-          fi
-          rest=${TOPIC#*/}
-          topic=${rest#*/}
-          gh pr create --head "$TOPIC" --base "$base" \
-            --title "${rest%%/*}: ${topic//-/ }" \
-            --body "$(git log --no-merges --reverse --format='- %s' "origin/$base..HEAD")"
+        run: scripts/github-workflows/topics/propose.pr-unless-exist.sh "$GITHUB_REF_NAME"

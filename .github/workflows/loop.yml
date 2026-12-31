@@ -29,27 +29,18 @@ env:
 jobs:
   next:
     runs-on: ubuntu-latest
+    environment: { name: BOS, deployment: false }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 24 }
       - name: The next station exists
-        run: |
-          next=$(jq -r --arg b "$BRANCH" '.loop.directions[$b][0]' .github/bos.json)
-          if ! git rev-parse -q --verify "origin/$next" > /dev/null; then
-            git push -q origin "origin/master:refs/heads/$next"
-            echo "$next made from master"
-          fi
+        run: scripts/github-workflows/loop/next.station-unless-exist.sh "$BRANCH"
       - name: Raise the version
         if: github.ref_name == 'revision'
-        run: |
-          $BOS flow bump revision
-          node tools/version.ts
-          if git diff --quiet; then exit 0; fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -qam "chore(version): $(jq -r .version package.json)"
-          git push -q origin HEAD:revision
-          gh workflow run checks.yml --ref revision
+        run: scripts/github-workflows/loop/next.raise-version.sh "$NAME" "$EMAIL"
+        env:
+          NAME: ${{ vars.IDENTITY_NAME }}
+          EMAIL: ${{ vars.IDENTITY_EMAIL }}
       - run: $BOS flow next-pr "$BRANCH"
