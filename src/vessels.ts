@@ -27,6 +27,11 @@ function reason(error: unknown): string {
   if (!(error instanceof Error)) {
     return String(error);
   }
+  // a program that was asked tells more than its exit code
+  const said = (error as { stderr?: string }).stderr?.trim().split("\n").at(-1);
+  if (said) {
+    return said;
+  }
   const { code } = (error.cause ?? error) as { code?: unknown };
   return typeof code === "string" ? code : (error.message.split("\n")[0] ?? "");
 }
@@ -49,13 +54,13 @@ export function readVessel(value: unknown): Vessel | string {
 }
 
 async function container(name: string): Promise<Vitality> {
-  const { default: Docker } = await import("dockerode");
+  const args = ["inspect", "--type", "container", "--format", "{{json .State}}", "--", name];
   try {
-    const abortSignal = AbortSignal.timeout(PATIENCE);
-    const { State } = await new Docker().getContainer(name).inspect({ abortSignal });
-    return { state: State.Running ? "running" : "stopped", detail: State.Status };
+    const { stdout } = await run("docker", args, { timeout: PATIENCE });
+    const { Running, Status } = JSON.parse(stdout) as { Running: boolean; Status: string };
+    return { state: Running ? "running" : "stopped", detail: Status };
   } catch (error) {
-    if ((error as { statusCode?: number }).statusCode === 404) {
+    if (/no such container/i.test((error as { stderr?: string }).stderr ?? "")) {
       return { state: "absent", detail: "no such container" };
     }
     throw error;

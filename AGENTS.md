@@ -45,10 +45,13 @@ src/*.ts           skriptonus (base class), seed, realm tree, Realm, REPL (main)
 tools/ts-to-blood.ts   the translator; its header says where the languages differ
 tests/             node:test; blood.test.ts compares TypeScript with Blood
 lib/blood/         the kernel as a Blood package; main.blood and wasm.blood are written by hand
-lib/{java,dotnet,ruby}/   SDKs around the kernel in WebAssembly; `task sdk:<name>`
+lib/{java,dotnet,python,ruby}/   SDKs around the compiled kernel; `task sdk:<name>`
+bench/             what each engine costs: `task bench` writes docs/raports/data/
 build/             compiled programs, not in git
 services/ scripts/ what has code; docs/chambers.md maps what is only planned
 docs/openspec/     specifications of what works
+docs/guide/        what it is and how to use it; docs/tutorials/, docs/raports/: notebooks (`task docs:run`),
+                   all of it the site for Read the Docs (`task docs:build`)
 ```
 
 A directory becomes an entity through `sigil.<xx>.json`; a file `<family>.<id>.json` with a

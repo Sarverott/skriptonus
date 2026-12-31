@@ -7,6 +7,9 @@
 
 version: '3'
 
+includes:
+  sdk: { taskfile: lib/Taskfile.yml, dir: lib }
+
 vars:
   BLOOD_VERSION: 0.0.28
   BLOOD: '{{.BLOOD | default (printf "%s/.blood/bin/blood" .HOME)}}'
@@ -104,7 +107,23 @@ tasks:
     desc: TypeScript, Blood, then a native program into build/skriptonus-kernel
     deps: [blood:translate]
     dir: lib/blood
+    # for any 64-bit Intel or AMD, not only those with AVX2
+    env: { BLOOD_CPU: generic }
     cmds: ['mkdir -p ../../build && {{.BLOOD}} build -o ../../build/skriptonus-kernel']
+
+  static:build:
+    desc: The same program with nothing outside itself, for every Linux (needs musl-dev)
+    deps: [blood:translate]
+    dir: lib/blood
+    env: { BLOOD_CPU: generic }
+    cmds: ['mkdir -p ../../build && {{.BLOOD}} build --target {{ARCH | replace "amd64" "x86_64" | replace "arm64" "aarch64"}}-unknown-linux-musl -o ../../build/skriptonus-kernel-static']
+
+  native:build:
+    desc: The kernel as a native library into build/, with the interface of the WebAssembly one
+    deps: [blood:translate]
+    dir: lib/blood
+    env: { BLOOD_CPU: generic }
+    cmds: ['mkdir -p ../../build && {{.BLOOD}} build . --emit cdylib -o ../../build/libskriptonus-kernel.so']
 
   wasm:build:
     desc: The kernel as WebAssembly into build/, with the answers its SDKs are held to
@@ -116,28 +135,34 @@ tasks:
       - cd lib/blood && {{.BLOOD}} build . --target wasm32-unknown-unknown --emit cdylib -o ../../build/skriptonus-kernel.wasm
       - node tools/blood-package.ts --answers build/answers.tsv
 
-  sdk:java:
-    desc: Test and pack lib/java (needs a JDK and Maven, and wasm:build before)
-    dir: lib/java
-    cmds: [mvn -q -B package]
-
-  sdk:dotnet:
-    desc: Test and pack lib/dotnet (needs the .NET SDK, and wasm:build before)
-    dir: lib/dotnet
-    env: { DOTNET_CLI_TELEMETRY_OPTOUT: '1' }
+  bench:
+    desc: Measure every engine and package into docs/raports/data/ (needs Docker; about 3 minutes)
     cmds:
-      - dotnet run --project Check -- ../../build/answers.tsv
-      - dotnet pack Skriptonus --output bin
+      - task: blood:build
+      - task: native:build
+      - task: wasm:build
+      - bench/packages.sh
+      - docker build --quiet --file bench/Dockerfile --tag skriptonus-bench .
+      - task: bench:run
 
-  sdk:ruby:
-    desc: Test and pack lib/ruby (needs the gems wasmtime and minitest, and wasm:build before)
-    dir: lib/ruby
+  bench:run:
+    desc: Only measure again, with the image that task bench built
+    vars: { OUT: 'docs/raports/data/{{now | date "2006-01-02"}}.json' }
     cmds:
-      - mkdir -p lib/skriptonus
-      - cp ../../build/skriptonus-kernel.wasm lib/skriptonus/kernel.wasm
-      - cp ../../LICENSE ../../NOTICE .
-      - ruby -Ilib test/kernel_test.rb
-      - gem build skriptonus.gemspec
+      - >-
+        docker run --rm --network none --cpus 4 --memory 4g --user "$(id -u):$(id -g)" -e HOME=/tmp
+        -v "$PWD:/r" skriptonus-bench /opt/python/bin/python bench/measure.py {{.OUT}}
+
+  docs:run:
+    desc: Run the notebooks again and keep their results (after bench; needs sdk:python)
+    cmds:
+      - uv run --group docs --with lib/python/dist/*linux*.whl jupyter nbconvert --to notebook --execute --inplace docs/raports/*.ipynb docs/tutorials/*.ipynb
+
+  docs:build:
+    desc: The site into build/site, with the reports as marimo pages
+    cmds:
+      - uv run --frozen --group docs mkdocs build --quiet
+      - uv run --frozen --group docs scripts/flow/marimo.sh build/site/marimo
 
   devlog:scrapnote:
     desc: Start a scrapnote named by the current moment

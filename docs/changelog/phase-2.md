@@ -110,3 +110,16 @@ Word for word, moved from `ORDERS.md` and `INQUIRIES.md`.
 ## 2026-12-31, about merging
 
 > your own PRs you made there you can merge on your own for now (that per-feacher) and leave me checks when you PR `dev/Cleo` to development.
+
+## 2026-12-31, the request for measurements, documentation and platforms
+
+> make comparitions tests of eficiencies, record usage of machine resources and else across all of it, later on we can place that into `docs/raports/` where we analises logs, sizes, cpu and ram usage etc. in jupyter notebook that also can be parsed there to marimo for readthedocs presentations. there will be all that packages compared in the result. did you readed that repo where i place separed from this docs about skriptonus? if yes than let's write some explaining that all docs in our docs (proper markdown, usage of mermaid graphs and other patents like that, jupyter notebook for examples based tutorials step by step in python - i forgot about another package integration, make for us simpified wrapper of our compiled release binaries and wasms). besides webassembly we want to make it able been lounched on 32bit and 64bit cpus both AMD/intel and ARM architecture for macos, couple linux distros, android, chromeos and windows, but we can place it in our specs
+
+**Read as:**
+
+- **Measurements:** `bench/` measures, `docs/raports/data/` keeps the numbers, the notebook
+  `docs/raports/efficiency.ipynb` explains them, and marimo pages are made from it for Read the Docs.
+- **Documentation:** `docs/guide/`, written from the canvas and the page titles of
+  `documentation_of_skriptonus` and from what the code does; a tutorial in `docs/tutorials/`.
+- **Python:** `lib/python/`, one package around the compiled program, the library and the WebAssembly.
+- **Platforms:** the specification `platforms` says what is promised, the change `platforms` what is to be built.

@@ -1,0 +1,34 @@
+<!--
+SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+SPDX-License-Identifier: CC-BY-SA-4.0
+Maintainer: Sett Sarverott <sett@sarverott.com>
+Repository: https://github.com/Sarverott/skriptonus
+Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+-->
+
+# From an idea to a release
+
+```mermaid
+flowchart TD
+  T["dev-name/type/topic<br><i>quick checks</i>"] --> N["dev/name"]
+  N -->|"Sett merges"| D["development"]
+  D --> R["revision<br><i>the version is raised</i>"]
+  R --> S["testing<br><i>long checks: CodeQL, Blood, platforms, release files</i>"]
+  S --> L["releasing"]
+  L --> M["master"]
+  M --> P(["release, packages, container"])
+  M -.->|merged back| D
+```
+
+Every arrow between stations is a pull request. The workflow `loop` opens it, and a person
+merges it. The merge into `master` **publishes**.
+
+| You want to | Do this |
+| --- | --- |
+| begin a topic | branch `dev-<name>/<type>/<topic>` from `dev/<name>`, and push |
+| see what is open | the [issues](https://github.com/Sarverott/skriptonus/issues) follow the [devlog](../devlog/README.md) |
+| answer a question `Q<n>` | write into [`ORDERS.md`](../devlog/ORDERS.md) |
+| check your work | `task check` |
+
+What each workflow does stands in its first lines, in
+[`.github/workflows/`](https://github.com/Sarverott/skriptonus/tree/development/.github/workflows).

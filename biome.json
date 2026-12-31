@@ -7,6 +7,7 @@
       "src/seed-of-realm.json",
       "tests/**",
       "tools/**",
+      "bench/*.ts",
       "*.json",
       "!**/package-lock.json"
     ]

@@ -21,6 +21,10 @@ updates:
     directory: /
     target-branch: dev/dependabot
     schedule: { interval: daily }
+  - package-ecosystem: uv
+    directory: /lib/python
+    target-branch: dev/dependabot
+    schedule: { interval: daily }
   - package-ecosystem: maven
     directory: /lib/java
     target-branch: dev/dependabot

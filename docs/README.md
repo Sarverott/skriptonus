@@ -10,6 +10,9 @@ Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 
 | Place | What is there |
 | --- | --- |
+| [`guide/`](guide/README.md) | **start here**: what Skriptonus is and how to use it |
+| [`tutorials/`](tutorials/first-realm.ipynb) | step by step, in Python |
+| [`raports/`](raports/efficiency.ipynb) | measurements, and what they mean |
 | [`devlog/`](devlog/README.md) | vision, roadmap, checklist, open questions, and Sett's answers |
 | [`changelog/`](changelog/phase-1.md) | Sett's requests and decisions, word for word |
 | [`chambers.md`](chambers.md) | the map of services, procedures and tools planned by name |
