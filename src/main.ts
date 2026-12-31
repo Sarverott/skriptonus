@@ -41,7 +41,8 @@ function openEnchantmentBook(realm: Realm): void {
   const book = repl.start({
     prompt: `${colors("front", "red")}#~makers_enchantment_book~> ${colors()}`,
   });
-  Object.assign(book.context, PHILLARS, {
+  const pillars = Object.values(PHILLARS).map((Phillar) => [Phillar.name, Phillar]);
+  Object.assign(book.context, Object.fromEntries(pillars), {
     SKRIPTONUS: Skriptonus,
     REALM: realm,
     UNIVERSE: realm.universe,

@@ -70,3 +70,13 @@ test("the command line draws the tree and lists the pillars", () => {
   );
   assert.equal(run("--list-phillars").trim().split("\n").length, 29);
 });
+
+test("the enchantment book has the pillars within reach", () => {
+  const said = execFileSync(process.execPath, [path.resolve("src/main.ts"), world], {
+    cwd: home,
+    encoding: "utf8",
+    input: 'new HolyCrusader({ "summon-name": "sett" }).name\nUNIVERSE.ALL.gods.length\nbye\n',
+  });
+  assert.match(said, /'sett'/);
+  assert.match(said, /> \x1b\[0m2\n/, "the idol of the realm and the new crusader");
+});
