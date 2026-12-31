@@ -5,7 +5,7 @@
 # Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 
 # The quick checks, on every push of work and every pull request. The heavy ones
-# (CodeQL, Snyk, Blood, older Node) wait for the station `testing`: testing.yml.
+# (CodeQL, Blood, older Node) wait for the station `testing`: testing.yml.
 name: checks
 
 on:
