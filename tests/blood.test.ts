@@ -12,10 +12,10 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { PHILLARS } from "../src/creatorium/_index.ts";
-import { descendsFrom, parentOf } from "../src/kernel/genealogy.ts";
-import { interfaceCharCoding, ipacOctet, timestampEncode } from "../src/kernel/ministry.ts";
+import { parentOf } from "../src/kernel/genealogy.ts";
 import { draftSigil } from "../src/kernel/naming.ts";
-import { quote, Refusal, translate, writePackage } from "../tools/ts-to-blood.ts";
+import { generated, PACKAGE } from "../tools/blood-package.ts";
+import { Refusal, translate } from "../tools/ts-to-blood.ts";
 
 const BLOOD = process.env.BLOOD ?? path.join(os.homedir(), ".blood/bin/blood");
 const hasBlood = fs.existsSync(BLOOD);
@@ -24,56 +24,20 @@ const hasClang = spawnSync(process.env.BLOOD_CC ?? "clang", ["--version"]).statu
 const engines = hasClang ? ["vm", "native"] : ["vm"];
 const skip = hasBlood ? false : `no Blood at ${BLOOD} (task blood:setup)`;
 
-type Value = string | number | boolean;
-const literal = (value: Value) => (typeof value === "string" ? quote(value) : String(value));
-
-/** Asserts in Blood what the TypeScript function answers here. */
-function same(name: string, fn: (...args: never[]) => Value, calls: Value[][]): string {
-  const asserts = calls.map((args) => {
-    const answer = fn(...(args as never[]));
-    return `    assert ${name}(${args.map(literal).join(", ")}) == ${literal(answer)}\n`;
-  });
-  return `test "${name} answers as in TypeScript" {\n${asserts.join("")}}\n`;
-}
-
-const KERNEL = fs
-  .readdirSync("src/kernel")
-  .sort()
-  .map((name) => `src/kernel/${name}`);
+test("lib/blood is what the kernel translates to today", () => {
+  for (const [name, text] of Object.entries(generated())) {
+    assert.equal(
+      fs.readFileSync(path.join(PACKAGE, name), "utf8"),
+      text,
+      `${name} is old: task blood:translate`,
+    );
+  }
+});
 
 test("the kernel gives the same answers in Blood", { skip }, () => {
-  const drafts = [...Object.keys(PHILLARS), "", "nobody", "Demonic-Entity"];
-  const octets = Array.from({ length: 256 }, (_, i) => [i]);
-  const stamps = [0, 1, 35, 36, 37, 1295, 1296, 1798700000000, Number.MAX_SAFE_INTEGER];
-  const tests = [
-    "namespace skriptonus\n",
-    same(
-      "parent_of",
-      parentOf,
-      drafts.map((d) => [d]),
-    ),
-    same(
-      "descends_from",
-      descendsFrom,
-      drafts.flatMap((a) => drafts.map((b) => [a, b])),
-    ),
-    same(
-      "draft_sigil",
-      draftSigil,
-      [...drafts, "-", "a--b", "$-$x"].map((d) => [d]),
-    ),
-    same(
-      "timestamp_encode",
-      timestampEncode,
-      stamps.map((n) => [n]),
-    ),
-    same("interface_char_coding", interfaceCharCoding, octets.slice(0, 64)),
-    same("ipac_octet", ipacOctet, octets),
-  ];
-  writePackage("build/blood", KERNEL, tests.join("\n"));
   for (const engine of engines) {
     const run = spawnSync(BLOOD, ["test", "--engine", engine], {
-      cwd: "build/blood",
+      cwd: PACKAGE,
       encoding: "utf8",
       timeout: 60_000,
     });
@@ -81,6 +45,19 @@ test("the kernel gives the same answers in Blood", { skip }, () => {
     assert.equal(run.status, 0, output);
     assert.match(output, /executed=6 passed=6 failed=0 skipped=0 refused=0/);
   }
+});
+
+test("the compiled program names sigil and ancestor as TypeScript does", {
+  skip: skip || (hasClang ? false : "no Clang for native code"),
+}, () => {
+  const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "blood-")), "skriptonus");
+  const build = spawnSync(BLOOD, ["build", "-o", out], { cwd: PACKAGE, encoding: "utf8" });
+  assert.equal(build.status, 0, build.stdout + build.stderr);
+  const drafts = Object.keys(PHILLARS);
+  const run = spawnSync(out, drafts, { encoding: "utf8" });
+  fs.rmSync(path.dirname(out), { recursive: true });
+  const expected = drafts.map((d) => `${draftSigil(d)} ${d} ${parentOf(d)}`.trimEnd());
+  assert.deepEqual(run.stdout.trimEnd().split("\n"), expected);
 });
 
 test("what is outside the subset is refused, with its place", () => {

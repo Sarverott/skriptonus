@@ -4,15 +4,24 @@
 # Repository: https://github.com/Sarverott/skriptonus
 # Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 
+# Dependabot works on its own branch, dev/dependabot (.github/workflows/bots.yml)
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
-    target-branch: development
-    schedule: { interval: weekly }
+    target-branch: dev/dependabot
+    schedule: { interval: daily }
     groups:
       routine: { patterns: ['*'], update-types: [minor, patch] }
+  - package-ecosystem: uv
+    directory: /
+    target-branch: dev/dependabot
+    schedule: { interval: daily }
   - package-ecosystem: github-actions
     directory: /
-    target-branch: development
-    schedule: { interval: weekly }
+    target-branch: dev/dependabot
+    schedule: { interval: daily }
+  - package-ecosystem: docker
+    directory: /
+    target-branch: dev/dependabot
+    schedule: { interval: daily }

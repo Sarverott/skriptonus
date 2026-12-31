@@ -1,0 +1,23 @@
+// SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+// SPDX-License-Identifier: Apache-2.0
+// Repository: https://github.com/Sarverott/skriptonus
+/// The one file written by hand here: the translated kernel as a small program.
+namespace skriptonus
+
+/// One line about a pillar: its sigil, its draft name, its ancestor.
+pub fn line_of(draft: str) -> str {
+    let sigil = draft_sigil(draft)
+    let parent = parent_of(draft)
+    if parent == "" {
+        "$sigil $draft\n"
+    } else {
+        "$sigil $draft $parent\n"
+    }
+}
+
+/// Prints `line_of` every draft name given as an argument.
+pub fn main() needs { std.sys.Env, std.sys.Stdio } fails { std.sys.IoError } {
+    for draft in std.os.args() {
+        std.sys.Stdio.write_out(line_of(draft))?
+    }
+}
