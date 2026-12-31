@@ -294,7 +294,7 @@ export function body(facts: Facts): string {
     `## In numbers\n\n${table(
       ["", "added", "changed", "renamed", "deleted"],
       [["files", files.added, files.changed, files.renamed, files.deleted]],
-    )}\n\n**${work.length}** commits, **+${added}** and **−${removed}** lines. Lock files and measured data are counted as files, not as lines.`,
+    )}\n\n**${work.length}** ${work.length === 1 ? "commit" : "commits"}, **+${added}** and **−${removed}** lines. Lock files and measured data are counted as files, not as lines.`,
   ];
   if (all > 0) {
     const pie = spoken.slice(0, 9).map(([name, lines]) => `  "${name}" : ${lines}`);

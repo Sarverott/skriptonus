@@ -22,7 +22,9 @@ for number in "${numbers[@]}"; do
   drawn=$(gh pr view "$number" --json title,body,author,baseRefName,headRefName | node "$here/tools/pr-portrait.ts")
   jq -r .body <<< "$drawn" | gh pr edit "$number" --title "$(jq -r .title <<< "$drawn")" --body-file -
   if [ "$(jq -r .first <<< "$drawn")" = true ]; then
-    gh pr edit "$number" --add-reviewer @copilot > /dev/null \
-      || echo "::warning::Jarvis could not be asked for a review of #$number"
+    # GitHub says "fine" also when Copilot is not there for this repository, so look
+    gh pr edit "$number" --add-reviewer @copilot > /dev/null || true
+    asked=$(gh api "repos/{owner}/{repo}/pulls/$number/requested_reviewers" --jq '[.users[].login | select(test("copilot"; "i"))] | length')
+    [ "$asked" != 0 ] || echo "::warning::Jarvis (GitHub Copilot) is not available here, #$number has no review of his"
   fi
 done
