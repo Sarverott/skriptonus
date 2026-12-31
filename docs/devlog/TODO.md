@@ -44,6 +44,20 @@ Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 - [x] the same comparisons in a WebAssembly build
 - [x] Blood in the GitHub checks, at the station `testing`
 
+## Phase 7: measured, explained, everywhere
+
+From Sett's request of 2026-12-31, word for word at the end of `docs/changelog/phase-2.md`.
+
+- [x] a Python package around the program, the library and the WebAssembly (`lib/python/`)
+- [x] every engine and package measured: time, processor, memory, size (`task bench`)
+- [x] the raport as a notebook, and as a marimo page (`task docs:build`)
+- [x] the guide in `docs/guide/`, with graphs; a tutorial in Python
+- [x] the kernel run on Linux, macOS and Windows, ARM and Intel, 32-bit and 64-bit (`platforms.yml`)
+- [ ] the change `platforms` in OpenSpec: native programs for ARM, macOS and Windows; Android and ChromeOS
+- [ ] Java quicker: Chicory with its compiler; Python on WebAssembly quicker: memory kept between calls
+- [ ] the site on Read the Docs (`.readthedocs.yaml` is ready; Sett imports the project at <https://app.readthedocs.org>)
+- [ ] the Python package on PyPI (written)
+
 ## Phase 5: the web presentation
 
 From Sett's notes in `docs/.webpage/README.md`; nothing started.
@@ -64,8 +78,12 @@ means tried here as far as it can be; an item is ticked when it was seen working
 - [x] CodeQL, Snyk (once it has its token), npm audit, Blood and three versions of Node at `testing` only (`testing.yml`)
 - [ ] Dependabot on its own branch, small updates merged when checked, a week's pull request reviewed by Jarvis (`bots.yml`; the daily sweep is rewritten, because GitHub blocks `pull_request_target`)
 - [x] a release with its files, then GitHub Packages and ghcr.io from the same files (`release.yml`, v0.2.0)
-- [ ] the same files on npm and Docker Hub (written; needs Q7)
-- [ ] Tumblr, X and Blogger hear of a release, through amoorion (written; needs Q7)
+- [ ] the same files on npm, PyPI and Docker Hub (written; the tokens are there, the first release will show)
+- [ ] Tumblr, X and Blogger hear of a release, through amoorion (written; the first release will show)
+- [ ] amoorion as an action of its own (<https://github.com/Sarverott/amoorion/issues/51>), in place of `scripts/flow/social.sh`
+- [x] a portrait in every pull request, drawn from git (`tools/pr-portrait.ts`)
+- [ ] Jarvis answers in pull requests (asked in each; GitHub does not offer Copilot in this repository yet)
+- [ ] an identity of mr.Crovley that is more than a name
 - [x] badges in the README
 - [x] the kernel as WebAssembly, with an SDK for Maven, NuGet and RubyGems (Q10)
 - [ ] those three seen published in GitHub Packages
