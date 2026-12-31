@@ -74,6 +74,8 @@ test("the absolut formula sees everybody, until they are destructed", () => {
 });
 
 test("baptism never repeats a living name; excommunication frees it", () => {
+  // beings of the tests above are still alive under random names, "rei" may be among them
+  Skriptonus.nameChronicle.clear();
   // a die that throws 0.2, 0 (one syllable, the first), then higher
   const throws = [0.1, 0, 0.1, 0, 0.1, 0.05];
   const first = Skriptonus.executeBaptism(() => throws.shift() ?? 0.5);

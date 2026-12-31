@@ -12,6 +12,9 @@ import { quote, Refusal, translate, writePackage } from "../tools/ts-to-blood.ts
 
 const BLOOD = process.env.BLOOD ?? path.join(os.homedir(), ".blood/bin/blood");
 const hasBlood = fs.existsSync(BLOOD);
+// Blood needs Clang for native code, and none for its VM
+const hasClang = spawnSync(process.env.BLOOD_CC ?? "clang", ["--version"]).status === 0;
+const engines = hasClang ? ["vm", "native"] : ["vm"];
 const skip = hasBlood ? false : `no Blood at ${BLOOD} (task blood:setup)`;
 
 type Value = string | number | boolean;
@@ -61,14 +64,16 @@ test("the kernel gives the same answers in Blood", { skip }, () => {
     same("ipac_octet", ipacOctet, octets),
   ];
   writePackage("build/blood", KERNEL, tests.join("\n"));
-  const run = spawnSync(BLOOD, ["test", "--engine", "vm"], {
-    cwd: "build/blood",
-    encoding: "utf8",
-    timeout: 60_000,
-  });
-  const output = run.stdout + run.stderr;
-  assert.equal(run.status, 0, output);
-  assert.match(output, /executed=6 passed=6 failed=0 skipped=0 refused=0/);
+  for (const engine of engines) {
+    const run = spawnSync(BLOOD, ["test", "--engine", engine], {
+      cwd: "build/blood",
+      encoding: "utf8",
+      timeout: 60_000,
+    });
+    const output = `${engine}: ${run.stdout}${run.stderr}`;
+    assert.equal(run.status, 0, output);
+    assert.match(output, /executed=6 passed=6 failed=0 skipped=0 refused=0/);
+  }
 });
 
 test("what is outside the subset is refused, with its place", () => {
