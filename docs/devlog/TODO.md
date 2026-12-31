@@ -62,9 +62,10 @@ means tried here as far as it can be; an item is ticked when it was seen working
 - [x] a topic `dev-<name>/<type>/<topic>` gets its pull request into `dev/<name>` (`topics.yml`)
 - [x] the loop opens the pull request to the next station and raises the version (`loop.yml`)
 - [x] CodeQL, Snyk (once it has its token), npm audit, Blood and three versions of Node at `testing` only (`testing.yml`)
-- [ ] Dependabot on its own branch, small updates merged when checked, a week's pull request reviewed by Jarvis (`bots.yml`, written)
-- [ ] a release with its files; then GitHub Packages, npm, ghcr.io, Docker Hub from the same files (`release.yml`, written)
+- [ ] Dependabot on its own branch, small updates merged when checked, a week's pull request reviewed by Jarvis (`bots.yml`; the daily sweep is rewritten, because GitHub blocks `pull_request_target`)
+- [x] a release with its files, then GitHub Packages and ghcr.io from the same files (`release.yml`, v0.2.0)
+- [ ] the same files on npm and Docker Hub (written; needs Q7)
 - [ ] Tumblr, X and Blogger hear of a release, through amoorion (written; needs Q7)
 - [x] badges in the README
-- [ ] a Java package of the kernel (Q10)
+- [ ] the kernel as WebAssembly, with an SDK for Maven, NuGet and RubyGems (Q10)
 - [ ] a board on GitHub Projects, as P-jol-roll has

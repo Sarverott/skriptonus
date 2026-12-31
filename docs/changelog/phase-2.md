@@ -90,3 +90,23 @@ Word for word, moved from `ORDERS.md` and `INQUIRIES.md`.
 
 - **Q8:** `"speaks-through"` in the sigil file of the preacher names the entity; ollama first.
 - **Licences:** the texts are in the gist, and the gist is the submodule `docs/LICENSES`.
+
+## 2026-12-31, the answers to Q10 and Q9
+
+> # Q10
+>
+> compiled WebAssembly from blood we want to use for Maven, NuGet and RubyGems integration like SDK or API or something like that - it can be leaved in `lib/*`
+>
+> # Q9
+>
+> bring it to discussion leaved in github
+
+**Read as:**
+
+- **Q10:** the kernel compiled from Blood to WebAssembly, and around it an SDK each for Maven,
+  NuGet and RubyGems, in `lib/`.
+- **Q9:** not decided yet; it is talked over in GitHub Discussions first.
+
+## 2026-12-31, about merging
+
+> your own PRs you made there you can merge on your own for now (that per-feacher) and leave me checks when you PR `dev/Cleo` to development.
