@@ -21,16 +21,21 @@ import { DEFAULT_SEED, draftSpell, plantBearing } from "./universe-initialisatio
 const USAGE = `skriptonus [path]            open the maker's enchantment book (REPL) on a realm
 skriptonus --tree [path]     draw the tree of a realm
 skriptonus --vitality [path] say which demonic entities of a realm are alive
+skriptonus --ask <question> [path]
+                             a spiritual preacher answers, through its demonic entity
 skriptonus --list-phillars   sigil, spell and ancestor of every pillar
 
-  --seed <file>   another seed-of-realm.json
-  --debug         say what is happening, on stderr`;
+  --preacher <name>  who answers, when the realm has several
+  --seed <file>      another seed-of-realm.json
+  --debug            say what is happening, on stderr`;
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     tree: { type: "boolean" },
     vitality: { type: "boolean" },
+    ask: { type: "string" },
+    preacher: { type: "string" },
     "list-phillars": { type: "boolean" },
     seed: { type: "string" },
     debug: { type: "boolean" },
@@ -82,6 +87,16 @@ if (values.help) {
 } else if (values.vitality) {
   for (const { demon, vitality } of await theBigBang().vitality()) {
     console.log(`${vitality.state}  ${demon.name}  ${demon.constructor.name}  ${vitality.detail}`);
+  }
+} else if (values.ask !== undefined) {
+  try {
+    for await (const piece of theBigBang().ask(values.ask, values.preacher)) {
+      process.stdout.write(piece);
+    }
+    process.stdout.write("\n");
+  } catch (error) {
+    console.error((error as Error).message);
+    process.exitCode = 1;
   }
 } else if (values.tree) {
   console.log(drawBranch(theBigBang().ygdrasilion.rootSheme));

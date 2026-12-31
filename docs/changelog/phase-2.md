@@ -81,3 +81,12 @@ Word for word, moved from `ORDERS.md` and `INQUIRIES.md`.
 > - https://github.com/Sarverott/Sarverott
 > - https://github.com/Sarverott/juststreamsound
 > - https://github.com/Sarverott/snet-all-G-manager
+
+## 2026-12-31, the answer to Q8, and the licences
+
+> i think i will give you "yes" for your Q8 there. also i see `LICENSES` and for it i made gist https://gist.github.com/Sarverott/dc35532009e9f0ebb22c82dbcfde057b - store them there as submodule of gist under path `docs/LICENSES/*` so it remains visible and does not bring us extensive chaos here.
+
+**Read as:**
+
+- **Q8:** `"speaks-through"` in the sigil file of the preacher names the entity; ollama first.
+- **Licences:** the texts are in the gist, and the gist is the submodule `docs/LICENSES`.
