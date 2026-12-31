@@ -1,9 +1,15 @@
+# SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+# SPDX-License-Identifier: Apache-2.0
+# Maintainer: Sett Sarverott <sett@sarverott.com>
+# Repository: https://github.com/Sarverott/skriptonus
+# Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+
 [tool.poetry]
 name = "skriptonus"
-version = "1.0.0"
+version = "0.1.0"
 description = "application core system, for code poets, fans of darkness and very futuristic projects, initially target skeleton for Anubis project"
 authors = ["Sett Sarverott <sarverott@gmail.com>"]
-license = "MIT"
+license = "Apache-2.0"
 readme = "README.md"
 
 [tool.poetry.dependencies]

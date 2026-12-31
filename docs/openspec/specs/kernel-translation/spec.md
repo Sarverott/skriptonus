@@ -1,0 +1,32 @@
+<!--
+SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+SPDX-License-Identifier: CC-BY-SA-4.0
+Maintainer: Sett Sarverott <sett@sarverott.com>
+Repository: https://github.com/Sarverott/skriptonus
+Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+-->
+
+# kernel-translation Specification
+
+## Purpose
+The pure logic of Skriptonus is written once, in TypeScript, and translated to Blood. The translation has to be trusted, so it refuses what it does not know and its answers are compared.
+
+## Requirements
+
+### Requirement: Same answers
+For every compared input, the translated kernel SHALL give the answer that the TypeScript kernel gives.
+
+#### Scenario: Comparison
+- **WHEN** Blood is installed and the tests run
+- **THEN** each kernel function is called with the same inputs in both languages, and any difference fails the tests
+
+#### Scenario: No Blood
+- **WHEN** Blood is not installed
+- **THEN** the comparison is reported as skipped, with the way to install Blood
+
+### Requirement: Refusal instead of guessing
+Source outside the supported subset MUST be refused with its file, line and column, and nothing SHALL be written.
+
+#### Scenario: A division that is not whole
+- **WHEN** a function returns `a / 2`
+- **THEN** the translation is refused at that place, saying that a division must stand inside `Math.floor()`

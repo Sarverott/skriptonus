@@ -1,21 +1,13 @@
 {
-  "excluded":{
-    "from-basecode":[
-      "skriptonus.js",
-      "standard-equations-extension.js",
-      "universe.js"
-    ],
-    "from-realm-branches":[
-      "system-lair",
-      "core-fundations",
-      "node_modules",
-      ".git"
-    ]
+  "excluded": {
+    "from-realm-branches": ["src", "docs", ".github", "node_modules", ".husky", ".git"]
   },
-  "draftopedia":"./core-fundations/",
-  "namebase":{
-    "vocabularity":"rei-zero-nuru-ichi-hito-tsu-banme-ni-futa-tsume-san-mit-shi-yon-yot-go-itsu-roku-mut-shichi-nana-hachi-yat-kyu-ku",
-    "basiccounting":9
+  "namebase": {
+    "vocabularity": "rei-zero-nuru-ichi-hito-tsu-banme-ni-futa-tsume-san-mit-shi-yon-yot-go-itsu-roku-mut-shichi-nana-hachi-yat-kyu-ku",
+    "basiccounting": 9
   },
-  
+  "summon-spell": {
+    "declaration": "sigil",
+    "extension": "json"
+  }
 }

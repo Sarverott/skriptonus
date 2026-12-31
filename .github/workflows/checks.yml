@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+# SPDX-License-Identifier: Apache-2.0
+# Maintainer: Sett Sarverott <sett@sarverott.com>
+# Repository: https://github.com/Sarverott/skriptonus
+# Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+
+name: checks
+
+on:
+  push:
+    branches: [development, 'dev/*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: pipx run reuse==6.3.0 lint

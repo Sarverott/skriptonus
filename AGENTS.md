@@ -1,0 +1,64 @@
+<!--
+SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+SPDX-License-Identifier: CC-BY-SA-4.0
+Maintainer: Sett Sarverott <sett@sarverott.com>
+Repository: https://github.com/Sarverott/skriptonus
+Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+-->
+
+# Skriptonus: guide for agents
+
+The part of the trio BOS-Setternet-Skriptonus that says *how the parts understand
+each other* (`docs/devlog/VISION.md`). The rules of `__WORKSHOP/AGENTS.md` apply; this file
+adds what is specific here. The owner is **Sett**, or **Sett Sarverott**: use the name
+instead of pronouns. Read informal English for intent.
+
+## Before you start
+
+1. `git status`, `git log`; what you did not make belongs to Sett.
+2. `docs/devlog/`: `ORDERS.md` and `INQUIRIES.md` first, then `TODO.md`.
+3. `docs/.agents/NOTES.md`: what is already known, and what was never checked.
+
+## Rules
+
+- Work on `dev/<name>`, merge into `development` with `--no-ff`. Never commit on `master`.
+  Conventional commits, one finished step each. Push only when Sett asks.
+- `task check` before every commit. Say what you did not verify.
+- **The names are Sett's**, with their spelling: `associacion`, `monastry`, `tumb`,
+  `luminocity`. They are identifiers and lore. Never correct them.
+- `docs/.agents/` is written by agents only. Open questions go to `BRAINSTORM.md`; do not
+  answer them in code.
+- **Every new file starts with the licence header** of its neighbours: Apache-2.0 for code,
+  CC-BY-SA-4.0 for texts. A file that cannot hold a comment goes into `REUSE.toml`. Credit
+  whatever was written by others to them. `task license` checks it.
+- This repository is public. No secrets, no private storylines.
+
+## Layout
+
+```
+src/kernel/        pure functions, translated to Blood: keep to the subset
+src/creatorium/    the 29 pillars, one class per file; _index.ts lists them
+src/*.ts           skriptonus (base class), seed, realm tree, Realm, REPL (main)
+tools/ts-to-blood.ts   the translator; its header says where the languages differ
+tests/             node:test; blood.test.ts compares TypeScript with Blood
+build/             generated Blood package, not in git
+services/ scripts/ mostly names without code, waiting for Q3 of BRAINSTORM.md
+docs/openspec/     specifications of what works
+```
+
+A directory becomes an entity through `sigil.<xx>.json`; a file `<family>.<id>.json` with a
+`"sigil"` key is an entity inside it. Sigils are the initials of the draft name:
+`demonic-entity` is `de`. `node src/main.ts --list-phillars` prints all of them.
+
+## Adding a pillar
+
+Its class in `src/creatorium/`, a line in `_index.ts`, a case in `src/kernel/genealogy.ts`.
+The tests fail when the three disagree, or when two sigils collide.
+
+## Tools
+
+- Node >= 22.18 runs the source as it is: only erasable syntax, imports name the `.ts` file.
+- **OpenSpec lives in `docs/openspec/`.** Its path cannot be configured, so it takes `docs/`
+  as its root: use `task spec -- <args>`, or run `openspec` inside `docs/`.
+- **Blood**: `task blood:setup` installs the pinned version into `~/.blood`. Its skill is
+  `~/.blood/default/share/skill/SKILL.md`; read it before writing any Blood.
