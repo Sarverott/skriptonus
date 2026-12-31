@@ -19,8 +19,8 @@ tasks:
     silent: true
 
   setup:
-    desc: Install the npm packages
-    cmds: [npm ci]
+    desc: Install the npm packages, fetch the licence texts
+    cmds: [git submodule update --init, npm ci]
 
   check:
     desc: Types, lint, tests, licences, specifications
@@ -32,7 +32,18 @@ tasks:
 
   license:
     desc: Every file says its licence (needs uv)
-    cmds: [uv run --frozen reuse lint]
+    # REUSE reads the texts only from LICENSES/ in the root, and refuses those nobody uses.
+    # The texts live in docs/LICENSES, a gist shared between projects, so it is lent ours.
+    vars: { USED: Apache-2.0 CC-BY-4.0 CC-BY-SA-4.0 }
+    preconditions:
+      - sh: test -e docs/LICENSES/Apache-2.0.txt
+        msg: 'docs/LICENSES is empty: git submodule update --init'
+    cmds:
+      - rm -rf LICENSES && mkdir LICENSES
+      - defer: rm -rf LICENSES
+      - for: { var: USED }
+        cmd: ln -s ../docs/LICENSES/{{.ITEM}}.txt LICENSES/
+      - uv run --frozen reuse lint
 
   test:
     desc: Run the tests
