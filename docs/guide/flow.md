@@ -31,6 +31,17 @@ merges it. The merge into `master` **publishes**.
 | check your work | `task check` |
 | see what a pull request brings | its portrait: numbers, languages, distance from the last versions, a graph (`task pr:portrait -- <number>`) |
 
+GitHub itself (the release, GitHub Packages, ghcr.io) always gets a new version. Every place outside has a
+switch among the *variables* of the repository, and is on only when it says `true`:
+
+| Switch | Place |
+| --- | --- |
+| `BOS_NPM`, `BOS_PYPI`, `BOS_DOCKER_HUB` | the public registries |
+| `AMOORION_TUMBLR`, `AMOORION_X`, `AMOORION_BLOGGER` | the posts, once everything else went well |
+| `BOS_SNYK` | the scans of Snyk at `testing` |
+
+A place that fails takes nothing back from the others.
+
 What runs by the clock runs at 21:37 in Warsaw: small updates every day, their pull request on Sunday. Why
 Sunday? *Praise the sun*, as they say in Dark Souls.
 
