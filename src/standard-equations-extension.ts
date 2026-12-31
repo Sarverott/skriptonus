@@ -1,177 +1,124 @@
-const fs=require("fs");
-const path = require('path');
+import fs from "node:fs";
+import path from "node:path";
+import { interfaceCharCoding, ipacOctet, timestampEncode } from "./kernel/ministry.ts";
 
-module.exports={
-  JSONs:{
-    ext(name){
-      return path.extname(name)==".json";
-    },
-    load(filepath){
-      var jsonData=fs.readFileSync(filepath);
-      if(this.verify(jsonData))return JSON.parse(jsonData);
-      else return null;
-    },
-    save(filepath, context){
-      fs.writeFileSync(filepath, JSON.stringify(context))
-    },
-    verify(jsonString){
-      try{
-        JSON.parse(jsonString);
-        return true;
-      }catch(e){
-        return false;
-      }
+export const JSONs = {
+  ext(name: string): boolean {
+    return path.extname(name) === ".json";
+  },
+  /** The parsed file, or null when its text is not JSON. */
+  load(filepath: string): unknown {
+    const text = fs.readFileSync(filepath, "utf8");
+    return JSONs.verify(text) ? JSON.parse(text) : null;
+  },
+  save(filepath: string, context: unknown): void {
+    fs.writeFileSync(filepath, JSON.stringify(context));
+  },
+  verify(text: string): boolean {
+    try {
+      JSON.parse(text);
+      return true;
+    } catch {
+      return false;
     }
   },
-  ROCKCRYPTs:{
-    Fibonacci:class Fibonacci{
-    	constructor(){
-    		this.last=1;
-    		this.beforeLast=1;
-    	}
-    	next(){
-    		var tmp=this.last;
-    		this.last+=this.beforeLast;
-    		this.beforeLast=tmp;
-    	}
-    },
-    purpleLightTimekeeper(data, key){
-      //console.log(data);
-    	var  fib=new this.Fibonacci();
-    	var encoded="";
-    	for(var i=0;i<data.length;i++){
-        //console.log(data.charCodeAt[i]-key.charCodeAt[fib.last%key.length]);
-    		var tmp=data.charCodeAt(i)-key.charCodeAt(fib.last%key.length);
-    		(tmp<0)?tmp+=256:true;
-    		encoded+=String.fromCharCode(tmp);
-    		fib.next();
-    	}
-    	return encoded;
-    },
-    get plt(){return this.purpleLightTimekeeper;},
-    timekeepLightPurpler(data, key){
-    	var  fib=new this.Fibonacci();
-    	var decoded="";
-    	for(var i=0;i<data.length;i++){
-    		var tmp=data.charCodeAt(i)+key.charCodeAt(fib.last%key.length);
-    		(tmp>255)?tmp-=256:true;
-    		decoded+=String.fromCharCode(tmp);
-    		fib.next()
-    	}
-    	return decoded;
-    },
-    get tlp(){return this.timekeepLightPurpler;}
-  },
-  MINISTRs:{
-    timestampEncode(n){
-      var matrix="qwertyuiopasdfghjklzxcvbnm1234567890";
-      var out="";
-      while(n>0){
-        out+=matrix[n%matrix.length];
-        n=Math.floor(n/matrix.length);
-      }
-      return out;
-    },
-    ipac(ipAddress){
-      //console.log(ipAddress);
-      var cryptoip=[];
-      ipAddress.split(".").forEach(function(data){
-        cryptoip.push(
-          parseInt(data)%16,
-          Math.floor(parseInt(data)/16)
-        );
-      });
-      //console.log(cryptoip);
-      var output=""
-      for(var i=0; i<8; i++){
-        output+=this.interfaceCharCoding(
-          cryptoip[i]
-        );
-      }
-      return output;
-    },
-    maco(macAddress){
-      var cryptomac=[];
-      //console.log(macAddress.split(""))
-      macAddress.split("").filter(
-        function(data){
-          return data!=":";
-        }
-      ).forEach(
-        function(data){
-          if(isNaN(data)){
-            cryptomac.push(
-              (10+data.toLowerCase().charCodeAt(0)-97)%4,
-              Math.floor((10+data.toLowerCase().charCodeAt(0)-97)/4)
-            );
-          }else{
-            cryptomac.push(
-              parseInt(data)%4,
-              Math.floor(parseInt(data)/4)
-            );
-          }
-        }
-      );
-      var output=""
-      for(var i=0; i<8; i++){
-        output+=this.interfaceCharCoding(
-          cryptomac[i*3]+cryptomac[i*3+1]*4+cryptomac[i*3+2]*16
-        );
-      }
-      return output;
-    },
-    interfaceCharCoding(data){
-      if(data<0){
-        throw "to_low";
-      }
-      if(data==0){
-        return String.fromCharCode(46);
-      }
-      data--;
-      if(data<10){
-        return String.fromCharCode(48+data);
-      }
-      data-=10;
-      if(data<26){
-        return String.fromCharCode(65+data);
-      }
-      data-=26;
-      if(data<26){
-        return String.fromCharCode(97+data);
-      }
-      data-=26;
-      if(data==0){
-        return String.fromCharCode(95);
-      }
-      throw "to_high";
-    }
-  },
-  RANDSTRs:{
-    fromMatrix(len=9, matrix='qwertyuiopasdfghjklzxcvbnm1234567890QWERTYUIOPASDFGHJKLZXCVBNM_-.#@'){
-  		var ret='';
-  		for(var i=0;i<len;i++){
-  			ret+=matrix.charAt(Math.floor(Math.random()*matrix.length));
-  		}
-  		return ret;
-  	},
-    betweenCharCodes(l=15, F="!".charCodeAt(0), L="~".charCodeAt(0)){
-  		var o="";
-  	  while(l--)o+=String.fromCharCode(Math.floor(Math.random()*(L-F)+F));
-  	  return o;
-  	},
-    withCharCodesRange(l=15, F="!".charCodeAt(0), L="~".charCodeAt(0)){
-      var a=new Array(l);
-      var r=function(x){
-        //console.log(Math.random()*(L-F)+F);
-        return Math.random()*(L-F)+F;
-      }
-      var o=a.fill(0).map(r);
-      return String.fromCharCode(...o);
-    },
-    betweenChars(l=15, F="!", L="~"){
-      return String.fromCharCode(...Array(l).fill(0).map(function(){
-        return Math.random()*(L.charCodeAt(0)-F.charCodeAt(0))+F.charCodeAt(0);
-      }));
-    }
+};
+
+class Fibonacci {
+  last = 1;
+  beforeLast = 1;
+  next(): void {
+    const tmp = this.last;
+    this.last += this.beforeLast;
+    this.beforeLast = tmp;
   }
+}
+
+// Shifts every character by the key letter that the Fibonacci walk points at.
+// The walk runs in JavaScript numbers and loses exactness after 78 steps; that
+// is part of the result, so old texts still open. An ornament, not cryptography.
+function fibonacciShift(data: string, key: string, direction: 1 | -1): string {
+  const fib = new Fibonacci();
+  let out = "";
+  for (let i = 0; i < data.length; i++) {
+    let code = data.charCodeAt(i) + direction * key.charCodeAt(fib.last % key.length);
+    if (code < 0) {
+      code += 256;
+    } else if (direction === 1 && code > 255) {
+      code -= 256;
+    }
+    out += String.fromCharCode(code);
+    fib.next();
+  }
+  return out;
+}
+
+export const ROCKCRYPTs = {
+  Fibonacci,
+  purpleLightTimekeeper: (data: string, key: string) => fibonacciShift(data, key, -1),
+  timekeepLightPurpler: (data: string, key: string) => fibonacciShift(data, key, 1),
+};
+
+function wholeNumberWithin(value: number, highest: number, what: string): number {
+  if (!Number.isInteger(value) || value < 0 || value > highest) {
+    throw new RangeError(`${what}: expected a whole number from 0 to ${highest}, got ${value}`);
+  }
+  return value;
+}
+
+export const MINISTRs = {
+  timestampEncode(n: number): string {
+    return timestampEncode(wholeNumberWithin(n, Number.MAX_SAFE_INTEGER, "timestamp"));
+  },
+  interfaceCharCoding(data: number): string {
+    return interfaceCharCoding(wholeNumberWithin(data, 63, "interface character"));
+  },
+  /** An IPv4 address in 8 characters. */
+  ipac(ipAddress: string): string {
+    const octets = ipAddress.split(".");
+    if (octets.length !== 4 || !octets.every((octet) => /^\d{1,3}$/.test(octet))) {
+      throw new RangeError(`not an IPv4 address: ${ipAddress}`);
+    }
+    return octets.map((o) => ipacOctet(wholeNumberWithin(Number(o), 255, "octet"))).join("");
+  },
+  /** A MAC address in 8 characters. */
+  maco(macAddress: string): string {
+    const digits = macAddress.replaceAll(":", "");
+    if (!/^[0-9a-f]{12}$/i.test(digits)) {
+      throw new RangeError(`not a MAC address: ${macAddress}`);
+    }
+    const quarters = [...digits].flatMap((digit) => {
+      const value = Number.parseInt(digit, 16);
+      return [value % 4, Math.floor(value / 4)];
+    });
+    let output = "";
+    for (let i = 0; i < quarters.length; i += 3) {
+      const [low = 0, middle = 0, high = 0] = quarters.slice(i, i + 3);
+      output += interfaceCharCoding(low + middle * 4 + high * 16);
+    }
+    return output;
+  },
+};
+
+export const RANDSTRs = {
+  fromMatrix(
+    length = 9,
+    matrix = "qwertyuiopasdfghjklzxcvbnm1234567890QWERTYUIOPASDFGHJKLZXCVBNM_-.#@",
+  ): string {
+    let out = "";
+    for (let i = 0; i < length; i++) {
+      out += matrix.charAt(Math.floor(Math.random() * matrix.length));
+    }
+    return out;
+  },
+  /** From `first` up to, and without, `last`: as in the three older variants of this function. */
+  betweenChars(length = 15, first = "!", last = "~"): string {
+    const from = first.charCodeAt(0);
+    const span = last.charCodeAt(0) - from;
+    let out = "";
+    for (let i = 0; i < length; i++) {
+      out += String.fromCharCode(Math.floor(Math.random() * span) + from);
+    }
+    return out;
+  },
 };

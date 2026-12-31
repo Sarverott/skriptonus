@@ -2,56 +2,40 @@
   SKRIPTONUS - application core system, for code poets, fans of darkness and very futuristic projects, initially target skeleton for Anubis project
   Copyright (C) 2022 Sett Sarverott
 */
-module.exports=function(Skriptonus){
-  return class LiaisonStigma
-  extends Skriptonus.FundamentalInformation
-  {
-    static get ALL(){
-      LiaisonStigma.ALL=[];
-      return LiaisonStigma.allExceptions;
+import { BeingExistance } from "./being-existance.ts";
+import { banish, FundamentalInformation } from "./fundamental-information.ts";
+
+export class LiaisonStigma extends FundamentalInformation {
+  static readonly ALL: LiaisonStigma[] = [];
+
+  readonly members: FundamentalInformation[] = [];
+
+  constructor(...args: ConstructorParameters<typeof FundamentalInformation>) {
+    super(...args);
+    LiaisonStigma.ALL.push(this);
+  }
+
+  override destructor(): void {
+    banish(LiaisonStigma.ALL, this);
+    super.destructor();
+  }
+
+  // who may join; every kind of liaison narrows it
+  memberPrinciple(item: unknown): boolean {
+    return item instanceof BeingExistance;
+  }
+
+  invite(target: FundamentalInformation): boolean {
+    if (!this.memberPrinciple(target)) {
+      return false;
     }
-    static set ALL(item){
-      if(
-        !LiaisonStigma.hasOwnProperty("allExceptions")
-      )LiaisonStigma.allExceptions=item;
+    if (!this.members.includes(target)) {
+      this.members.push(target);
     }
-    constructor(...args){
-      super(...args);
-      //this.name=Skriptonus.executeBaptism;
-      LiaisonStigma.ALL.push(this);
-    }
-    /*
-    destructor(){
-      LiaisonStigma.ALL.splice(
-        LiaisonStigma.ALL.indexOf(this),
-        1
-      );
-    }
-    */
-    memberPrinciple(item){
-      return item instanceof Skriptonus.BeingExistance
-    }
-    invite(target){
-      if(this.memberPrinciple(target)){
-        if(this.members.includes(target))this.members.push(target);
-        return true;
-      }else{
-        return false;
-      }
-    }
-    relegate(target){
-      if(this.members.includes(target)){
-        this.members.splice(this.members.indexOf(target), 1);
-        return true;
-      }else{
-        return false;
-      }
-    }
-    //get value(){
-      //return this.data;
-    //}
-    //set value(indata){
-      //this.data=indata;
-    //}
-  };
+    return true;
+  }
+
+  relegate(target: FundamentalInformation): boolean {
+    return banish(this.members, target);
+  }
 }

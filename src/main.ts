@@ -1,75 +1,76 @@
-const Skriptonus=require('./skriptonus');
-const repl=require("repl");
-const fs = require('fs');
+#!/usr/bin/env node
+import fs from "node:fs";
+import repl from "node:repl";
+import { parseArgs } from "node:util";
+import { PHILLARS } from "./creatorium/_index.ts";
+import { Realm } from "./edged-space-scafolding.ts";
+import { parentOf } from "./kernel/genealogy.ts";
+import { draftSigil } from "./kernel/naming.ts";
+import { drawBranch } from "./realm-tree-branching.ts";
+import { Skriptonus } from "./skriptonus.ts";
+import { colors, cosmicDebugger, silence } from "./small-cosmic-debugger.ts";
+import { DEFAULT_SEED, draftSpell, plantBearing } from "./universe-initialisation-mechanics.ts";
 
-function getColor(zloc, color){
-  const loc={
-    front:3,foreground:3,
-    back:4,background:4
-  }
-  const col={
-    '#000':0,black:0,
-    '#f00':1,red:1,
-    '#0f0':2,green:2,
-    '#00f':4,blue:4,
-    '#ff0':3,yellow:3,
-    '#f0f':5,magenta:5,
-    '#0ff':6,cyan:6,
-    '#fff':7,white:7
-  };
-  return `\x1b[${loc[zloc]}${col[color]}m`;
+const USAGE = `skriptonus [path]            open the maker's enchantment book (REPL) on a realm
+skriptonus --tree [path]     draw the tree of a realm
+skriptonus --list-phillars   sigil, spell and ancestor of every pillar
+
+  --seed <file>   another seed-of-realm.json
+  --debug         say what is happening, on stderr`;
+
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: {
+    tree: { type: "boolean" },
+    "list-phillars": { type: "boolean" },
+    seed: { type: "string" },
+    debug: { type: "boolean" },
+    help: { type: "boolean", short: "h" },
+  },
+});
+
+function theBigBang(): Realm {
+  return Realm.theBigBang(
+    positionals[0] ?? ".",
+    values.seed ? plantBearing(values.seed) : DEFAULT_SEED,
+    values.debug ? cosmicDebugger("Skriptonus") : silence,
+  );
 }
-function resetColor(){
-  return "\x1b[0m";
+
+function openEnchantmentBook(realm: Realm): void {
+  const book = repl.start({
+    prompt: `${colors("front", "red")}#~makers_enchantment_book~> ${colors()}`,
+  });
+  Object.assign(book.context, PHILLARS, {
+    SKRIPTONUS: Skriptonus,
+    REALM: realm,
+    UNIVERSE: realm.universe,
+    SCRIBES: Skriptonus.nameChronicle,
+  });
+  Object.defineProperty(book.context, "help", {
+    get: () =>
+      `REALM, UNIVERSE, SCRIBES, SKRIPTONUS, ${Object.keys(PHILLARS).map(draftSpell).join(", ")}`,
+  });
+  Object.defineProperty(book.context, "bye", {
+    get: () => {
+      book.close();
+      return "BYE";
+    },
+  });
+  fs.mkdirSync("logs", { recursive: true });
+  book.setupHistory("logs/repl-history.txt", () => {});
 }
 
-if(require.main===module){
-  //console.log(listElementalCapableElements("skriptonus.js", "seed-of-skriptonus.js", "fatum-consequencion.js"));
-  Skriptonus.plantBearing("./seed-of-skriptonus.json");
-  Skriptonus.enchantNature();
-  Skriptonus.theBigBang();
-  const promptConfig={
-    prompt:(
-      //getColor('back', 'red')+
-      getColor('front', 'red')+
-      '#~makers_enchantment_book~> '+
-      resetColor()
-    )
-  };
-  const prompt=new repl.REPLServer(promptConfig);
-  Object.assign(prompt.context, {
-    SKRIPTONUS:Skriptonus,
-    UNIVERSE:Skriptonus.universe,
-    SCRIBES:Skriptonus.nameChronicle,
-    PROMPT:promptConfig
-    //PEOPLE:Skriptonus.universe.
-  });
-  Object.defineProperty(prompt.context, "help", {
-    get(){
-      console.log();
-      console.log(
-        getColor("back", "red")+getColor("front", "white")+"Skriptonus"+resetColor()+'\r\n',
-        ...Object.keys(prompt.context).map((item)=>item+'\n')
-      );
-      return 'for more help use ".help" or check manuals'
-    }
-  });
-  Object.defineProperty(prompt.context, "bye", {
-    get(){
-      process.kill(process.pid);
-      return 'BYE'
-    }
-  });
-  //console.log(repl.setupHistory)
-  //prompt.context.help;
-  prompt.setupHistory("./logs/repl-history.txt", function(){})
-  /*
-  if(fs.existsSync('./logs/repl-history.json')){
-
-  }else{
-
+if (values.help) {
+  console.log(USAGE);
+} else if (values["list-phillars"]) {
+  for (const draft of Object.keys(PHILLARS)) {
+    console.log(
+      `${draftSigil(draft)}  ${draftSpell(draft)}  ${draftSpell(parentOf(draft))}`.trimEnd(),
+    );
   }
-  */
-}else{
-  module.exports=Skriptonus;
+} else if (values.tree) {
+  console.log(drawBranch(theBigBang().ygdrasilion.rootSheme));
+} else {
+  openEnchantmentBook(theBigBang());
 }

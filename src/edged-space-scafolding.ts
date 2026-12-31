@@ -1,21 +1,27 @@
-const fs=require("fs");
-const path = require('path');
+import path from "node:path";
+import { AbsolutFormula } from "./creatorium/_index.ts";
+import { type Branch, branches, exploreRealmBranch } from "./realm-tree-branching.ts";
+import { type Debug, silence } from "./small-cosmic-debugger.ts";
+import { DEFAULT_SEED, type Seed } from "./universe-initialisation-mechanics.ts";
 
-module.exports={
+/** One universe: a directory read as a tree of summoned entities. */
+export class Realm {
+  readonly singularityPath: string;
+  readonly seed: Seed;
+  readonly universe = new AbsolutFormula({ "summon-name": "universe" });
+  readonly ygdrasilion: { rootSheme: Branch; branchShematics: Branch[] };
 
-  universe:null,
-  phillars:{},
-  sigilsToSpellsList:{},
-  ygdrasilion:{
-    rootSheme:null,
-    branchShematics:[]
-  },
+  private constructor(singularityPath: string, seed: Seed, debug: Debug) {
+    this.singularityPath = singularityPath;
+    this.seed = seed;
+    const rootSheme = exploreRealmBranch(singularityPath, seed, debug);
+    this.ygdrasilion = { rootSheme, branchShematics: [...branches(rootSheme)] };
+  }
 
-  phillarsDirPath:"./system/",
-  excludeFromBase:["skriptonus.js"],
-  ignoredInRealmTree:["./"],
-  singularityPath:"..",
-  namebase:null,
-  summonSpell:null,
-
-};
+  static theBigBang(startPath: string, seed: Seed = DEFAULT_SEED, debug: Debug = silence): Realm {
+    debug("BEG");
+    const realm = new Realm(path.resolve(startPath), seed, debug);
+    debug("END");
+    return realm;
+  }
+}

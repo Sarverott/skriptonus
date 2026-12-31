@@ -1,154 +1,150 @@
-const fs=require("fs");
-const path = require('path');
+import fs from "node:fs";
+import path from "node:path";
+import type { FundamentalInformation } from "./creatorium/_index.ts";
+import type { Enchantments } from "./skriptonus.ts";
+import { type Debug, silence } from "./small-cosmic-debugger.ts";
+import { JSONs } from "./standard-equations-extension.ts";
+import { DEFAULT_SEED, isRecord, type Seed, SIGILS } from "./universe-initialisation-mechanics.ts";
 
-module.exports={
-  readSpellingType(itemname, dirPath){
-    var jsonLoad=this.JSONs.load(path.join(dirPath, itemname));
-    var testLoad=[
-      path.extname(itemname)==".json",
-      itemname.split(".")[0]=="sigil",
-      itemname.substring(itemname.indexOf("."))==".spout.json",
-      itemname.length==5+4+4,
-      //(jsonLoad)?jsonLoad.hasOwnProperty("sigil"):false,
-      //(jsonLoad&&jsonLoad.hasOwnProperty("sigil"))?this.sigilsToSpellsList.hasOwnProperty(jsonLoad.sigil):false,
-    ]
-    if(
-      itemname.split(".")[0]=="sigil"
-      &&
-      path.extname(itemname)==".json"
-      &&
-      itemname.length==5+4+4
-      &&
-      jsonLoad
-    )return "sigil-booked";
-    else if(
-      path.extname(itemname)==".json"
-      &&
-      jsonLoad
-      &&
-      jsonLoad.hasOwnProperty("sigil")
-      &&
-      this.sigilsToSpellsList.hasOwnProperty(jsonLoad.sigil)
-    )return "sigil-paged";
-    else if(
-      itemname.substring(itemname.indexOf("."))==".spout.json"
-      &&
-      itemname.split(".").length==3
-      &&
-      jsonLoad
-      &&
-      jsonLoad.hasOwnProperty("relocator")
-      &&
-      jsonLoad.hasOwnProperty("destination")
-    )return "spouted-volume";
-    else return "nonspellable-file"
-  },
-  exploreRealmBranch(currentPath){
-    this.debug("log", `exploring branch at "${currentPath}"...`);
-    var branchContent=fs.readdirSync(currentPath, {withFileTypes:true});
-    var currentBranch=null;
-    var currentNodes=[];
-    var recurentBranchPaths=[];
-    var localDirList=[];
-    var spoutsSignsList=[];
-    for(var item of branchContent){
-      if(item.isFile()){
-        //this.debug("log", `checking file ${item.name}...`);
-        //if(
-          //this.JSONs.ext(item.name)
-          //&&
-          //this.JSONs.load(path.join(currentPath, item.name))
-        //){
-          var spellType=this.readSpellingType(item.name, currentPath);
-          console.log([
-            item.name,
-            spellType
-          ]);
-          if(spellType=="sigil-booked"){
-            this.debug("log", `sigil file (${item.name}) was found!`);
-            currentBranch={
-              spell:this.sigilsToSpellsList[item.name.split(".")[1]],
-              enchantments:this.JSONs.load(path.join(currentPath, item.name))
-            };
-            currentBranch.instance=new this[currentBranch.spell](currentBranch.enchantments, currentPath);
-          }else if(spellType=="sigil-paged"){
-            this.debug("log", `divine artifact defining file (${item.name}) was found!`);
-            var tmpLoadJson=this.JSONs.load(path.join(currentPath, item.name));
-            currentNodes.push({
-              family:item.name.split(".")[0],
-              localId:item.name.split(".")[1],
-              enchantments:tmpLoadJson,
-              spell:this.sigilsToSpellsList[tmpLoadJson.sigil],
-              instance:new this[this.sigilsToSpellsList[tmpLoadJson.sigil]](tmpLoadJson, currentPath)
-            });
-          }else if(spellType=="spouted-volume"){
-            this.debug("log", `spouting bound file (${item.name}) was found!`);
-            spoutsSignsList.push({
-              spouted:item.name.split(".")[0],
-              details:this.JSONs.load(path.join(currentPath, item.name))
-            });
-          }
-        //}
-      }else if(item.isDirectory()){
-        if(!this.ignoredInRealmTree.includes(item.name)){
-          this.debug("log", `directory (${item.name}) added to check inheritance later...`);
-          localDirList.push(path.join(currentPath, item.name));
-        }else{
-          this.debug("ring", `directory "${item.name}" excluded from realm, skipping...`);
-        }
-      }
+export interface Summoned {
+  sigil: string;
+  spell: string;
+  enchantments: Enchantments;
+  instance: FundamentalInformation;
+}
+
+/** One file with a "sigil" inside: `<family>.<localId>.json`. */
+export interface Node extends Summoned {
+  family: string;
+  localId: string | null;
+}
+
+/** `<spouted>.spout.json`: a sign that something here lives elsewhere. */
+export interface Spout {
+  spouted: string;
+  relocator: unknown;
+  destination: unknown;
+}
+
+export interface Branch {
+  upon: string;
+  summon: Summoned | null;
+  with: Node[];
+  annexing: Spout[];
+  inherit: Branch[];
+}
+
+export type Spelling =
+  | { kind: "sigil-booked"; sigil: string; json: Enchantments }
+  | { kind: "sigil-paged"; sigil: string; json: Enchantments }
+  | { kind: "spouted-volume"; json: Record<string, unknown> }
+  | { kind: "unknown-sigil"; sigil: string }
+  | { kind: "nonspellable-file" };
+
+/** What a file means to the realm. */
+export function readSpellingType(dirPath: string, name: string, seed = DEFAULT_SEED): Spelling {
+  const { declaration, extension } = seed["summon-spell"];
+  const parts = name.split(".");
+  const last = parts.at(-1);
+  if (last !== extension && last !== "json") {
+    return { kind: "nonspellable-file" };
+  }
+  const json = JSONs.load(path.join(dirPath, name));
+  if (!isRecord(json)) {
+    return { kind: "nonspellable-file" };
+  }
+  const booked = parts.length === 3 && parts[0] === declaration && last === extension;
+  const sigil = booked ? parts[1] : json.sigil;
+  if (typeof sigil === "string") {
+    if (!SIGILS.has(sigil)) {
+      return { kind: "unknown-sigil", sigil };
     }
-    return {
-      upon:currentPath,
-      summon:currentBranch,
-      with:currentNodes,
-      annexing:spoutsSignsList,
-      inherit:localDirList
-    };
-  },
-  buildSkeletonTree(){
-    this.debug("ring", `ygdrasilion skeleton growing...`);
-    this.ygdrasilion.rootSheme=this.exploreRealmBranch(this.singularityPath);
-    //this.ygdrasilionBranchesShematics=[];
-    var tmpWorkQueue=[this.ygdrasilion.rootSheme];
-    while(tmpWorkQueue.length){
-      var tmpContextPath=tmpWorkQueue[0].inherit.find(
-        (child)=>typeof(child)!="object"
-      );
-      if(typeof(tmpContextPath)!="undefined"){
-        var tmpContextItem=this.exploreRealmBranch(tmpContextPath);
-        tmpWorkQueue[0].inherit[
-          tmpWorkQueue[0].inherit.indexOf(tmpContextPath)
-        ]=tmpContextItem;
-        tmpWorkQueue.unshift(tmpContextItem);
-      }else this.ygdrasilion.branchShematics.push(tmpWorkQueue.shift());
+    return { kind: booked ? "sigil-booked" : "sigil-paged", sigil, json: json as Enchantments };
+  }
+  if (parts.length === 3 && parts[1] === "spout" && "relocator" in json && "destination" in json) {
+    return { kind: "spouted-volume", json };
+  }
+  return { kind: "nonspellable-file" };
+}
+
+function summon(sigil: string, enchantments: Enchantments, dirPath: string): Summoned {
+  const phillar = SIGILS.get(sigil);
+  if (!phillar) {
+    throw new Error(`no pillar answers to the sigil "${sigil}"`);
+  }
+  return { sigil, spell: phillar.name, enchantments, instance: new phillar(enchantments, dirPath) };
+}
+
+/** Grows the tree of a directory; symbolic links are not followed. */
+export function exploreRealmBranch(
+  dirPath: string,
+  seed: Seed = DEFAULT_SEED,
+  debug: Debug = silence,
+): Branch {
+  debug("log", `exploring branch at "${dirPath}"...`);
+  const branch: Branch = { upon: dirPath, summon: null, with: [], annexing: [], inherit: [] };
+  const content = fs
+    .readdirSync(dirPath, { withFileTypes: true })
+    .sort((a, b) => (a.name < b.name ? -1 : 1));
+  for (const item of content) {
+    if (item.isDirectory()) {
+      if (seed.excluded["from-realm-branches"].includes(item.name)) {
+        debug("ring", `directory "${item.name}" excluded from realm, skipping...`);
+      } else {
+        branch.inherit.push(exploreRealmBranch(path.join(dirPath, item.name), seed, debug));
+      }
+      continue;
+    }
+    if (!item.isFile()) {
+      continue;
+    }
+    const spelling = readSpellingType(dirPath, item.name, seed);
+    const [first = "", second = ""] = item.name.split(".");
+    switch (spelling.kind) {
+      case "sigil-booked":
+        if (branch.summon) {
+          debug("ring", `second sigil of one branch ignored: ${path.join(dirPath, item.name)}`);
+        } else {
+          branch.summon = summon(spelling.sigil, spelling.json, dirPath);
+        }
+        break;
+      case "sigil-paged":
+        branch.with.push({
+          family: first,
+          localId: item.name.split(".").length > 2 ? second : null,
+          ...summon(spelling.sigil, spelling.json, dirPath),
+        });
+        break;
+      case "spouted-volume":
+        branch.annexing.push({
+          spouted: first,
+          relocator: spelling.json.relocator,
+          destination: spelling.json.destination,
+        });
+        break;
+      case "unknown-sigil":
+        debug("ring", `sigil "${spelling.sigil}" of ${item.name} summons nobody`);
+        break;
     }
   }
-  /*set throwExcommunication(name){
-    if(Skriptonus.nameChronicle.includes(name)){
-      Skriptonus.nameChronicle.splice(
-        Skriptonus.nameChronicle.indexOf(name), 1
-      );
-    }
-    //Skriptonus.universe.emit("skriptonus-orders", name, "to vanish from existence");
-  },
-  set executeBaptism(customName){
+  return branch;
+}
 
-  },
-  get executeBaptism(){
-    var tmpname="";
-    while(tmpname==""||Skriptonus.nameChronicle.includes(tmpname)){
-      tmpname=""
-      var tmpnamelength=Math.random()*Skriptonus.namelength;
-      for(var i=0;i<tmpnamelength;i++){
-        tmpname+=Skriptonus.namebase.split("-")[
-          Math.floor(
-            Math.random()*Skriptonus.namebase.split("-").length
-          )
-        ]
-      }
-    }
-    Skriptonus.nameChronicle.push(tmpname);
-    return tmpname;
-  }*/
-};
+/** Every branch, the deepest first. */
+export function* branches(root: Branch): Generator<Branch> {
+  for (const child of root.inherit) {
+    yield* branches(child);
+  }
+  yield root;
+}
+
+export function drawBranch(branch: Branch, depth = 0): string {
+  const pad = "  ".repeat(depth);
+  const who = branch.summon ? ` ~ ${branch.summon.spell} "${branch.summon.instance.name}"` : "";
+  return [
+    `${pad}${path.basename(branch.upon)}/${who}`,
+    ...branch.with.map((node) => `${pad}  * ${node.spell} "${node.instance.name}"`),
+    ...branch.annexing.map((spout) => `${pad}  > ${spout.spouted}`),
+    ...branch.inherit.map((child) => drawBranch(child, depth + 1)),
+  ].join("\n");
+}
