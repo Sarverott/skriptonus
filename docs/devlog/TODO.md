@@ -40,7 +40,7 @@ Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 - [x] `lib/blood/`: a full package, checked against the TypeScript, with a program of its own (Q2)
 - [x] a compiled file in the release: TypeScript, Blood, native program
 - [ ] the same comparisons in a WebAssembly build
-- [ ] Blood in the GitHub checks, at the station `testing`
+- [x] Blood in the GitHub checks, at the station `testing`
 
 ## Phase 5: the web presentation
 
@@ -57,9 +57,9 @@ means tried here as far as it can be; an item is ticked when it was seen working
 
 - [x] one command raises the version everywhere: `npm version minor --no-git-tag-version`
 - [ ] issues and milestones follow the devlog (`devlog.yml`, written)
-- [ ] a topic `dev-<name>/<type>/<topic>` gets its pull request into `dev/<name>` (`topics.yml`, written)
+- [x] a topic `dev-<name>/<type>/<topic>` gets its pull request into `dev/<name>` (`topics.yml`)
 - [ ] the loop opens the pull request to the next station and raises the version (`loop.yml`, written)
-- [ ] CodeQL, Snyk, npm audit, Blood and three versions of Node at `testing` only (`testing.yml`, written)
+- [x] CodeQL, Snyk (once it has its token), npm audit, Blood and three versions of Node at `testing` only (`testing.yml`)
 - [ ] Dependabot on its own branch, small updates merged when checked, a week's pull request reviewed by Jarvis (`bots.yml`, written)
 - [ ] a release with its files; then GitHub Packages, npm, ghcr.io, Docker Hub from the same files (`release.yml`, written)
 - [ ] Tumblr, X and Blogger hear of a release, through amoorion (written; needs Q7)
