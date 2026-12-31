@@ -32,6 +32,20 @@ Currently maintain target is to provide environment for United Congregation of D
 
 >  initially target skeleton for Anubis project
 
+[![checks](https://github.com/Sarverott/skriptonus/actions/workflows/checks.yml/badge.svg?branch=development)](https://github.com/Sarverott/skriptonus/actions/workflows/checks.yml)
+[![testing](https://github.com/Sarverott/skriptonus/actions/workflows/testing.yml/badge.svg?branch=testing)](https://github.com/Sarverott/skriptonus/actions/workflows/testing.yml)
+[![release](https://img.shields.io/github/v/tag/Sarverott/skriptonus?filter=v*&label=version)](https://github.com/Sarverott/skriptonus/releases)
+[![code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue)](https://github.com/Sarverott/skriptonus/blob/master/LICENSE)
+[![texts: CC BY-SA 4.0](https://img.shields.io/badge/texts-CC_BY--SA_4.0-lightgrey)](https://creativecommons.org/licenses/by-sa/4.0/)
+[![REUSE](https://img.shields.io/badge/REUSE-3.3_compliant-green)](https://reuse.software/)
+[![TypeScript](https://img.shields.io/github/languages/top/Sarverott/skriptonus)](https://github.com/Sarverott/skriptonus/tree/development/src)
+[![node](https://img.shields.io/badge/node-%3E%3D22.18-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Biome](https://img.shields.io/badge/linted_with-Biome-60a5fa?logo=biome&logoColor=white)](https://biomejs.dev/)
+[![Blood](https://img.shields.io/badge/kernel-also_in_Blood-8b0000)](https://github.com/Sarverott/skriptonus/tree/development/lib/blood)
+[![open questions](https://img.shields.io/github/issues/Sarverott/skriptonus/question?label=open%20questions)](https://github.com/Sarverott/skriptonus/issues?q=is%3Aopen+label%3Aquestion)
+[![last commit](https://img.shields.io/github/last-commit/Sarverott/skriptonus/development)](https://github.com/Sarverott/skriptonus/commits/development)
+[![BOS](https://img.shields.io/badge/crafted_in-BOS-444444)](https://github.com/Sarverott/blacksmith-organization-system)
+
 ## Getting started
 
 A realm is a directory. A file `sigil.<xx>.json` in it says what the place is, and Skriptonus summons it.

@@ -21,7 +21,8 @@ instead of pronouns. Read informal English for intent.
 
 ## Rules
 
-- Work on `dev/<name>`, merge into `development` with `--no-ff`. Never commit on `master`.
+- Work on a topic branch, `dev-<name>/<type>/<topic>`; its pull request goes into `dev/<name>`,
+  and that one into `development`. Never commit on `master`.
   Conventional commits, one finished step each. Push only when Sett asks.
 - `task check` before every commit. Say what you did not verify.
 - **The names are Sett's**, with their spelling: `associacion`, `monastry`, `tumb`,
@@ -55,6 +56,13 @@ A directory becomes an entity through `sigil.<xx>.json`; a file `<family>.<id>.j
 
 Its class in `src/creatorium/`, a line in `_index.ts`, a case in `src/kernel/genealogy.ts`.
 The tests fail when the three disagree, or when two sigils collide.
+
+## From development to a release
+
+`development`, `revision` (the version is raised), `testing` (the long checks), `releasing`,
+`master` (released and published). `loop.yml` opens each pull request, a person merges it.
+Each workflow says in its first lines what it does; the steps are in `scripts/flow/`.
+The version stands in `package.json`; `npm version minor --no-git-tag-version` carries it on.
 
 ## Tools
 

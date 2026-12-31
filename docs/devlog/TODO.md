@@ -21,16 +21,26 @@ Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 - [x] the workflow `checks.yml` seen passing on GitHub
 - [x] licences: Apache-2.0 and CC-BY-SA-4.0, a header in every file (`task license`)
 - [x] version 0.1.0
-- [ ] tag `v0.1.0` once `master` has it
+- [x] tag `v0.1.0` once `master` has it
 - [ ] dated proof of publication: Software Heritage, a Zenodo DOI, OpenTimestamps
-- [ ] the old remote branches (Q5)
+- [x] the old remote branches (Q5): tags `archive/<name>`
+- [x] `services/` and `scripts/` keep only what has code; `docs/chambers.md` is the map (Q3)
+- [x] uv in place of Poetry (Q6)
+
+## Phase 2: one entity that does something
+
+- [x] a Demonic Entity says whether its container, daemon, server or virtual machine is alive (Q1)
+- [ ] a Spiritual Preacher speaks through a Demonic Entity, for example ollama (Q8)
+- [ ] starting and stopping, once Sett wants it (Q9)
 
 ## Phase 3: Blood as a real target
 
 - [x] Clang 16 or newer and lld on this machine (21.1.8)
 - [x] the comparisons of `tests/blood.test.ts` as native code
+- [x] `lib/blood/`: a full package, checked against the TypeScript, with a program of its own (Q2)
+- [x] a compiled file in the release: TypeScript, Blood, native program
 - [ ] the same comparisons in a WebAssembly build
-- [ ] Blood in the GitHub checks; until then `blood.test.ts` skips its comparison there
+- [ ] Blood in the GitHub checks, at the station `testing`
 
 ## Phase 5: the web presentation
 
@@ -39,3 +49,20 @@ From Sett's notes in `docs/.webpage/README.md`; nothing started.
 - [ ] a separate npm project: Astro, Vue, anime.js, three.js, Bulma, its own Biome
 - [ ] a workflow that rebuilds the branch `github-pages` whenever `master` receives a pull request
 - [ ] a warning when `master` receives a direct push
+
+## Phase 6: the flow
+
+From Sett's request of 2026-12-31, word for word in `docs/changelog/phase-2.md`. "Written"
+means tried here as far as it can be; an item is ticked when it was seen working on GitHub.
+
+- [x] one command raises the version everywhere: `npm version minor --no-git-tag-version`
+- [ ] issues and milestones follow the devlog (`devlog.yml`, written)
+- [ ] a topic `dev-<name>/<type>/<topic>` gets its pull request into `dev/<name>` (`topics.yml`, written)
+- [ ] the loop opens the pull request to the next station and raises the version (`loop.yml`, written)
+- [ ] CodeQL, Snyk, npm audit, Blood and three versions of Node at `testing` only (`testing.yml`, written)
+- [ ] Dependabot on its own branch, small updates merged when checked, a week's pull request reviewed by Jarvis (`bots.yml`, written)
+- [ ] a release with its files; then GitHub Packages, npm, ghcr.io, Docker Hub from the same files (`release.yml`, written)
+- [ ] Tumblr, X and Blogger hear of a release, through amoorion (written; needs Q7)
+- [x] badges in the README
+- [ ] a Java package of the kernel (Q10)
+- [ ] a board on GitHub Projects, as P-jol-roll has
