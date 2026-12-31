@@ -5,7 +5,7 @@
 # Repository: https://github.com/Sarverott/skriptonus
 # Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 # The npm package of build/release/, published as it is unless that version is there already.
-#   npmjs    needs NODE_AUTH_TOKEN; without it says so and stops
+#   npmjs    needs NODE_AUTH_TOKEN; without it fails
 #   github   the same files under the name @<owner>/skriptonus: that registry takes scoped names only
 # Usage: publish-npm.sh npmjs|github [--dry-run]
 set -euo pipefail
@@ -14,8 +14,8 @@ shift
 version=$(jq -r .version package.json)
 package="$PWD/build/release/skriptonus-$version.tgz"
 if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
-  echo "::warning::no token for $registry, nothing is published"
-  exit 0
+  echo "::error::$registry is switched on and has no token" >&2
+  exit 1
 fi
 case "$registry" in
   npmjs)

@@ -6,7 +6,9 @@
 
 # Every version that reaches master is released once: tag, GitHub release with its files,
 # then those same files to the registries, then the news, then master back into development.
-# A registry or a platform without its token is left out, and says so.
+# GitHub itself always gets everything. Each place outside has a switch, a variable of the repository
+# that has to say `true`: BOS_NPM, BOS_PYPI, BOS_DOCKER_HUB, AMOORION_TUMBLR, AMOORION_X, AMOORION_BLOGGER.
+# One place that fails takes nothing back from the others; only the news wait until all is well.
 name: release
 
 on:
@@ -56,7 +58,8 @@ jobs:
     if: needs.release.outputs.tag
     strategy:
       fail-fast: false
-      matrix: { registry: [github, npmjs] }
+      matrix:
+        registry: ${{ fromJSON(vars.BOS_NPM == 'true' && '["github", "npmjs"]' || '["github"]') }}
     runs-on: ubuntu-latest
     environment: { name: BOS, deployment: false }
     permissions:
@@ -96,7 +99,7 @@ jobs:
 
   pypi:
     needs: release
-    if: needs.release.outputs.tag
+    if: needs.release.outputs.tag && vars.BOS_PYPI == 'true'
     runs-on: ubuntu-latest
     environment: { name: BOS, deployment: false }
     steps:
@@ -127,33 +130,41 @@ jobs:
       - name: Build, then to ghcr.io and Docker Hub
         env:
           GHCR_TOKEN: ${{ github.token }}
-          DOCKER_HUB_TOKEN: ${{ secrets.DOCKER_HUB_TOKEN }}
-        run: scripts/github-workflows/release/container.build-and-push.sh "$TAG" "$GITHUB_ACTOR" sarverott
+          DOCKER_HUB: ${{ vars.BOS_DOCKER_HUB == 'true' }}
+          DOCKER_HUB_TOKEN: ${{ vars.BOS_DOCKER_HUB == 'true' && secrets.DOCKER_HUB_TOKEN || '' }}
+        run: scripts/github-workflows/release/container.build-and-push.sh "$TAG" "$GITHUB_ACTOR" sarverott "$DOCKER_HUB"
 
   social:
     needs: [release, npm, pypi, sdks, container]
-    if: needs.release.outputs.tag
+    # a place that is switched off is skipped, and does not hold the news back; a failure does
+    if: >-
+      !cancelled() && !failure() && needs.release.outputs.tag &&
+      (vars.AMOORION_TUMBLR == 'true' || vars.AMOORION_X == 'true' || vars.AMOORION_BLOGGER == 'true')
     runs-on: ubuntu-latest
     environment: { name: Amoorion, deployment: false }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: '${{ needs.release.outputs.tag }}' }
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      - run: scripts/flow/social.sh "$TAG"
+      - run: scripts/flow/social.sh "$TAG" "$PLACES"
         env:
           TAG: ${{ needs.release.outputs.tag }}
-          AMOORION_SECRET_TUMBLR_CONSUMER_KEY: ${{ secrets.TUMBLR_CONSUMER_KEY }}
-          AMOORION_SECRET_TUMBLR_CONSUMER_SECRET: ${{ secrets.TUMBLR_CONSUMER_SECRET }}
-          AMOORION_SECRET_TUMBLR_TOKEN: ${{ secrets.TUMBLR_TOKEN }}
-          AMOORION_SECRET_TUMBLR_TOKEN_SECRET: ${{ secrets.TUMBLR_TOKEN_SECRET }}
-          AMOORION_SECRET_TUMBLR_BLOG: ${{ secrets.TUMBLR_BLOG }}
-          AMOORION_SECRET_X_API_KEY: ${{ secrets.X_API_KEY }}
-          AMOORION_SECRET_X_API_SECRET: ${{ secrets.X_API_SECRET }}
-          AMOORION_SECRET_X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
-          AMOORION_SECRET_X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
-          AMOORION_SECRET_BLOGGER_ADDRESS: ${{ secrets.BLOGGER_ADDRESS }}
-          AMOORION_SECRET_BLOGGER_SMTP_URI: ${{ secrets.BLOGGER_SMTP_URI }}
-          AMOORION_SECRET_BLOGGER_SMTP_PASSWORD: ${{ secrets.BLOGGER_SMTP_PASSWORD }}
+          PLACES: >-
+            ${{ vars.AMOORION_TUMBLR == 'true' && 'tumblr' || '' }}
+            ${{ vars.AMOORION_X == 'true' && 'x' || '' }}
+            ${{ vars.AMOORION_BLOGGER == 'true' && 'blogger' || '' }}
+          AMOORION_SECRET_TUMBLR_CONSUMER_KEY: ${{ vars.AMOORION_TUMBLR == 'true' && secrets.TUMBLR_CONSUMER_KEY || '' }}
+          AMOORION_SECRET_TUMBLR_CONSUMER_SECRET: ${{ vars.AMOORION_TUMBLR == 'true' && secrets.TUMBLR_CONSUMER_SECRET || '' }}
+          AMOORION_SECRET_TUMBLR_TOKEN: ${{ vars.AMOORION_TUMBLR == 'true' && secrets.TUMBLR_TOKEN || '' }}
+          AMOORION_SECRET_TUMBLR_TOKEN_SECRET: ${{ vars.AMOORION_TUMBLR == 'true' && secrets.TUMBLR_TOKEN_SECRET || '' }}
+          AMOORION_SECRET_TUMBLR_BLOG: ${{ vars.AMOORION_TUMBLR == 'true' && secrets.TUMBLR_BLOG || '' }}
+          AMOORION_SECRET_X_API_KEY: ${{ vars.AMOORION_X == 'true' && secrets.X_API_KEY || '' }}
+          AMOORION_SECRET_X_API_SECRET: ${{ vars.AMOORION_X == 'true' && secrets.X_API_SECRET || '' }}
+          AMOORION_SECRET_X_ACCESS_TOKEN: ${{ vars.AMOORION_X == 'true' && secrets.X_ACCESS_TOKEN || '' }}
+          AMOORION_SECRET_X_ACCESS_SECRET: ${{ vars.AMOORION_X == 'true' && secrets.X_ACCESS_SECRET || '' }}
+          AMOORION_SECRET_BLOGGER_ADDRESS: ${{ vars.AMOORION_BLOGGER == 'true' && secrets.BLOGGER_ADDRESS || '' }}
+          AMOORION_SECRET_BLOGGER_SMTP_URI: ${{ vars.AMOORION_BLOGGER == 'true' && secrets.BLOGGER_SMTP_URI || '' }}
+          AMOORION_SECRET_BLOGGER_SMTP_PASSWORD: ${{ vars.AMOORION_BLOGGER == 'true' && secrets.BLOGGER_SMTP_PASSWORD || '' }}
 
   # what strangers see now, on the addresses Sett left in the environments
   verify:
@@ -163,27 +174,17 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { where: npm, environment: BOS }
-          - { where: pypi, environment: BOS }
-          - { where: dockerhub, environment: BOS }
-          - { where: tumblr, environment: Amoorion, page: TUMBLR_URL }
-          - { where: blogger, environment: Amoorion, page: BLOGGER_URL }
-          - { where: x, environment: Amoorion, page: X_URL }
+          - { where: npm, switch: BOS_NPM, environment: BOS }
+          - { where: pypi, switch: BOS_PYPI, environment: BOS }
+          - { where: dockerhub, switch: BOS_DOCKER_HUB, environment: BOS }
+          - { where: tumblr, switch: AMOORION_TUMBLR, environment: Amoorion, page: TUMBLR_URL }
+          - { where: blogger, switch: AMOORION_BLOGGER, environment: Amoorion, page: BLOGGER_URL }
+          - { where: x, switch: AMOORION_X, environment: Amoorion, page: X_URL }
     runs-on: ubuntu-latest
     environment: { name: '${{ matrix.environment }}', deployment: false }
-    env:
-      # what has no token was not published, and is not looked for
-      # (each secret by its name: secrets[...] would hand this job all of them)
-      PUBLISHED: >-
-        ${{ matrix.where == 'npm' && secrets.NPM_TOKEN != ''
-        || matrix.where == 'pypi' && secrets.PYPI_TOKEN != ''
-        || matrix.where == 'dockerhub' && secrets.DOCKER_HUB_TOKEN != ''
-        || matrix.where == 'tumblr' && secrets.TUMBLR_TOKEN != ''
-        || matrix.where == 'blogger' && secrets.BLOGGER_ADDRESS != ''
-        || matrix.where == 'x' && secrets.X_ACCESS_TOKEN != '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - if: env.PUBLISHED == 'true'
+      - if: vars[matrix.switch] == 'true'
         run: scripts/github-workflows/release/verify.seen-in-public.sh "$WHERE" "$TAG" "$PAGE"
         env:
           WHERE: ${{ matrix.where }}
