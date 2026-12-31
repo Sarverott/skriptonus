@@ -163,17 +163,24 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { where: npm, environment: BOS, published: '${{ secrets.NPM_TOKEN != '' }}' }
-          - { where: pypi, environment: BOS, published: '${{ secrets.PYPI_TOKEN != '' }}' }
-          - { where: dockerhub, environment: BOS, published: '${{ secrets.DOCKER_HUB_TOKEN != '' }}' }
-          - { where: tumblr, environment: Amoorion, published: '${{ secrets.TUMBLR_TOKEN != '' }}', page: TUMBLR_URL }
-          - { where: blogger, environment: Amoorion, published: '${{ secrets.BLOGGER_ADDRESS != '' }}', page: BLOGGER_URL }
-          - { where: x, environment: Amoorion, published: '${{ secrets.X_ACCESS_TOKEN != '' }}', page: X_URL }
+          - { where: npm, environment: BOS }
+          - { where: pypi, environment: BOS }
+          - { where: dockerhub, environment: BOS }
+          - { where: tumblr, environment: Amoorion, page: TUMBLR_URL }
+          - { where: blogger, environment: Amoorion, page: BLOGGER_URL }
+          - { where: x, environment: Amoorion, page: X_URL }
     runs-on: ubuntu-latest
     environment: { name: '${{ matrix.environment }}', deployment: false }
     env:
       # what has no token was not published, and is not looked for
-      PUBLISHED: ${{ matrix.published }}
+      # (each secret by its name: secrets[...] would hand this job all of them)
+      PUBLISHED: >-
+        ${{ matrix.where == 'npm' && secrets.NPM_TOKEN != ''
+        || matrix.where == 'pypi' && secrets.PYPI_TOKEN != ''
+        || matrix.where == 'dockerhub' && secrets.DOCKER_HUB_TOKEN != ''
+        || matrix.where == 'tumblr' && secrets.TUMBLR_TOKEN != ''
+        || matrix.where == 'blogger' && secrets.BLOGGER_ADDRESS != ''
+        || matrix.where == 'x' && secrets.X_ACCESS_TOKEN != '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - if: env.PUBLISHED == 'true'
