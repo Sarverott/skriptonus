@@ -23,6 +23,7 @@ instead of pronouns. Read informal English for intent.
 
 - Work on a topic branch, `dev-<name>/<type>/<topic>`; its pull request goes into `dev/<name>`,
   and that one into `development`. Never commit on `master`.
+  Merge your own topics once checked; `dev/<name>` into `development` is for Sett to merge.
   Conventional commits, one finished step each. Push only when Sett asks.
 - `task check` before every commit. Say what you did not verify.
 - **The names are Sett's**, with their spelling: `associacion`, `monastry`, `tumb`,

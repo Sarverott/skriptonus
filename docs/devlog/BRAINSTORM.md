@@ -27,11 +27,6 @@ until now it was tested only against stand-ins.
 
 Today it only looks.
 
+Talked over in [GitHub Discussions](https://github.com/Sarverott/skriptonus/discussions/36), as Sett asked; decided there or in ORDERS.md.
+
 *Lean:* yes, only by an explicit command that names one entity, never while reading a realm.
-
-## Q10. What would the Java package hold?
-
-GitHub Packages also takes Maven, NuGet and RubyGems. A jar around a JavaScript package would
-be a box nobody can open from Java.
-
-*Lean:* wait until the kernel compiles to WebAssembly; a jar that runs that is worth having.
