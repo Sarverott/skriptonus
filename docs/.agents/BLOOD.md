@@ -51,3 +51,9 @@ as the TypeScript face, and the kernel says the same as plain data.
 - The timekeeper cipher (`ROCKCRYPTs`) cannot join the kernel as it is: its Fibonacci
   numbers pass 2^64 after about 90 characters. Blood would stop; JavaScript rounds, and
   old texts depend on that rounding.
+
+## 2026-12-31, later: native
+
+Sett installed Clang 21.1.8. The same comparisons pass with `--engine native`, and
+`tests/blood.test.ts` now runs both engines where Clang exists. This replaces what is
+said above about native code; WebAssembly is still not tried.
