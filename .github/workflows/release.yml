@@ -174,17 +174,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { where: npm, switch: BOS_NPM, environment: BOS }
-          - { where: pypi, switch: BOS_PYPI, environment: BOS }
-          - { where: dockerhub, switch: BOS_DOCKER_HUB, environment: BOS }
-          - { where: tumblr, switch: AMOORION_TUMBLR, environment: Amoorion, page: TUMBLR_URL }
-          - { where: blogger, switch: AMOORION_BLOGGER, environment: Amoorion, page: BLOGGER_URL }
-          - { where: x, switch: AMOORION_X, environment: Amoorion, page: X_URL }
+          - { where: npm, job: npm, switch: BOS_NPM, environment: BOS }
+          - { where: pypi, job: pypi, switch: BOS_PYPI, environment: BOS }
+          - { where: dockerhub, job: container, switch: BOS_DOCKER_HUB, environment: BOS }
+          - { where: tumblr, job: social, switch: AMOORION_TUMBLR, environment: Amoorion, page: TUMBLR_URL }
+          - { where: blogger, job: social, switch: AMOORION_BLOGGER, environment: Amoorion, page: BLOGGER_URL }
+          - { where: x, job: social, switch: AMOORION_X, environment: Amoorion, page: X_URL }
     runs-on: ubuntu-latest
     environment: { name: '${{ matrix.environment }}', deployment: false }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - if: vars[matrix.switch] == 'true'
+      # what could not be sent is red already, there is no use in looking for it
+      - if: vars[matrix.switch] == 'true' && needs[matrix.job].result == 'success'
         run: scripts/github-workflows/release/verify.seen-in-public.sh "$WHERE" "$TAG" "$PAGE"
         env:
           WHERE: ${{ matrix.where }}
