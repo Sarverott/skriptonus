@@ -38,7 +38,7 @@
     "spirits"
   ],
   "author": "Sett Sarverott",
-  "license": "see LICENSE",
+  "license": "Apache-2.0",
   "bugs": {
     "url": "https://github.com/Sarverott/skriptonus/issues"
   },
@@ -60,7 +60,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "NOTICE"
   ],
   "engines": {
     "node": ">=22.18"
