@@ -10,7 +10,7 @@ Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.sarverott</groupId>
   <artifactId>skriptonus</artifactId>
-  <version>0.2.0</version>
+  <version>0.3.0</version>
   <name>Skriptonus</name>
   <description>The kernel of Skriptonus, as WebAssembly run inside the JVM</description>
   <url>https://github.com/Sarverott/skriptonus</url>
