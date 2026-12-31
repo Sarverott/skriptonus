@@ -20,6 +20,25 @@ export function addressOf(demon: DemonicEntity): string {
   return place;
 }
 
+/** What ollama says: one JSON object in each line. */
+async function* listen(answer: Response): AsyncGenerator<{ content?: string; error?: string }> {
+  const decoder = new TextDecoder();
+  let rest = "";
+  for await (const chunk of answer.body ?? []) {
+    rest += decoder.decode(chunk, { stream: true });
+    const lines = rest.split("\n");
+    rest = lines.pop() ?? "";
+    for (const line of lines.filter((each) => each.trim() !== "")) {
+      const { message, error } = JSON.parse(line);
+      yield { content: message?.content, error };
+    }
+  }
+  if (rest.trim() !== "") {
+    const { message, error } = JSON.parse(rest);
+    yield { content: message?.content, error };
+  }
+}
+
 /** The answer, piece by piece as it is spoken. */
 export async function* converse(
   demon: DemonicEntity,
@@ -27,15 +46,21 @@ export async function* converse(
   question: string,
 ): AsyncGenerator<string> {
   const host = addressOf(demon);
-  const { Ollama } = await import("ollama");
-  const messages = [{ role: "user", content: question }];
+  const body = JSON.stringify({ model, messages: [{ role: "user", content: question }] });
   try {
-    for await (const { message } of await new Ollama({ host }).chat({
-      model,
-      messages,
-      stream: true,
-    })) {
-      yield message.content;
+    const answer = await fetch(new URL("/api/chat", host), {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body,
+    });
+    for await (const { content, error } of listen(answer)) {
+      if (error !== undefined) {
+        throw new Error(error);
+      }
+      yield content ?? "";
+    }
+    if (!answer.ok) {
+      throw new Error(`HTTP ${answer.status}`);
     }
   } catch (error) {
     const { message, cause } = error as Error;
