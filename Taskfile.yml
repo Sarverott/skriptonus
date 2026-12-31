@@ -1,12 +1,81 @@
-# https://taskfile.dev
-
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
 version: '3'
 
 vars:
-  GREETING: Hello, World!
+  BLOOD_VERSION: 0.0.28
+  BLOOD: '{{.BLOOD | default (printf "%s/.blood/bin/blood" .HOME)}}'
+  BOS: '{{.BOS | default "npx --yes blacksmith-organization-system@latest"}}'
 
 tasks:
   default:
-    cmds:
-      - echo "{{.GREETING}}"
+    desc: List the tasks
+    cmds: [task --list]
     silent: true
+
+  setup:
+    desc: Install the npm packages
+    cmds: [npm ci]
+
+  check:
+    desc: Types, lint, tests, specifications
+    cmds:
+      - npm run check
+      - task: spec
+        vars: { CLI_ARGS: validate --specs --strict }
+
+  test:
+    desc: Run the tests
+    cmds: [npm test]
+
+  format:
+    desc: Format and apply safe lint fixes
+    cmds: [npm run format]
+
+  build:
+    desc: Write dist/
+    cmds: [npm run build]
+
+  book:
+    desc: Open the maker's enchantment book, e.g. task book -- ../some/realm
+    cmds: ['node src/main.ts {{.CLI_ARGS}}']
+    interactive: true
+
+  tree:
+    desc: Draw the tree of a realm, e.g. task tree -- ../some/realm
+    cmds: ['node src/main.ts --tree {{.CLI_ARGS}}']
+
+  spec:
+    desc: OpenSpec, rooted in docs/, e.g. task spec -- list --specs
+    dir: docs
+    env: { OPENSPEC_TELEMETRY: '0' }
+    cmds: ['npx --yes @fission-ai/openspec@1.14.0 {{.CLI_ARGS}}']
+
+  blood:setup:
+    desc: Install the pinned Blood into ~/.blood
+    cmds:
+      - curl -fsSL https://raw.githubusercontent.com/anomalyco/blood/v{{.BLOOD_VERSION}}/tools/install/install.sh | sh -s -- --version {{.BLOOD_VERSION}}
+    status:
+      - '{{.BLOOD}} --version | grep -qF "blood {{.BLOOD_VERSION}} "'
+
+  blood:translate:
+    desc: Write the kernel as a Blood package into build/blood/
+    cmds: [node tools/ts-to-blood.ts build/blood src/kernel/*.ts]
+
+  blood:test:
+    desc: Compare the answers of the kernel in TypeScript and Blood
+    env: { BLOOD: '{{.BLOOD}}' }
+    preconditions:
+      - sh: test -x {{.BLOOD}}
+        msg: 'no Blood at {{.BLOOD}}: task blood:setup'
+    cmds: [node --test tests/blood.test.ts]
+
+  devlog:scrapnote:
+    desc: Start a scrapnote named by the current moment
+    dir: docs/devlog
+    cmds:
+      - f="scrapnote-$(node -p 'Date.now()').md"; printf '# scrapnote\n\n' > "$f"; echo "docs/devlog/$f"
+    silent: true
+
+  devlog:state:
+    desc: What waits for whom, read by the BOS core
+    cmds: ['{{.BOS}} devlog state']

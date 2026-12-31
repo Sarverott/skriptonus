@@ -1,0 +1,61 @@
+{
+  "loop": {
+    "stations": [
+      "master",
+      "development",
+      "revision",
+      "testing",
+      "releasing",
+      "rejection"
+    ],
+    "directions": {
+      "master": [
+        "development"
+      ],
+      "development": [
+        "revision",
+        "rejection"
+      ],
+      "revision": [
+        "testing",
+        "rejection"
+      ],
+      "testing": [
+        "releasing",
+        "rejection"
+      ],
+      "releasing": [
+        "master",
+        "rejection"
+      ],
+      "rejection": [
+        "development"
+      ]
+    },
+    "contributors": {
+      "pattern": "dev/*",
+      "into": "development"
+    },
+    "feeders": [],
+    "autocreate": true,
+    "automerge": {
+      "master": false,
+      "development": false,
+      "revision": false,
+      "testing": false,
+      "releasing": false,
+      "rejection": false
+    },
+    "release": "master"
+  },
+  "versioning": {
+    "tagPrefix": "v"
+  },
+  "mirrors": {
+    "source": {
+      "host": "github.com",
+      "web": "https://github.com/Sarverott/skriptonus"
+    },
+    "to": []
+  }
+}

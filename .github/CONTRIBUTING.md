@@ -1,0 +1,22 @@
+# Contributing to Skriptonus
+
+By taking part you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). Polish and
+English are both welcome in issues; code, comments and documentation are in English.
+
+You need Node.js 22.18 or newer, [Task](https://taskfile.dev), and for the Blood part
+[Blood](https://github.com/anomalyco/blood) (`task blood:setup`).
+
+```sh
+git switch development && git switch -c dev/<your-name>
+task setup
+task check
+```
+
+1. Branch from `development` as `dev/<your-name>`.
+2. One finished change per commit, with a [conventional](https://www.conventionalcommits.org) message.
+3. `task check` passes before you open a pull request into `development`.
+
+From there the BOS craft loop takes over: `development`, `revision`, `testing`,
+`releasing`, and `master` through a pull request. What waits for whom is written in
+[`docs/devlog/`](../docs/devlog/README.md). The names of the pillars, with their
+spelling, are part of the work: please do not correct them.
