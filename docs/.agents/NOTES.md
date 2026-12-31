@@ -109,3 +109,10 @@ of 16 letters and more ("architectonic-structure"); Node, Wasmtime for Ruby and 
 - `documentation_of_skriptonus` was read whole. `docs/guide/` was written from it and from the code. Its
   empty pages about events, privileges and the Setternet integration still wait for Sett's words.
 - OpenSpec's root is `docs/`.
+
+### GitHub, learned the hard way
+
+- `gh pr edit --add-reviewer @copilot` ends with 0 even when Copilot is not available. Look at
+  `requested_reviewers` afterwards.
+- amoorion 0.4.37 ends with 0 when platforms refuse; `social.sh` reads its JSON.
+- The tokens in the environments `BOS` and `Amoorion` were never tried: the first release does that.

@@ -80,7 +80,9 @@ means tried here as far as it can be; an item is ticked when it was seen working
 - [x] a release with its files, then GitHub Packages and ghcr.io from the same files (`release.yml`, v0.2.0)
 - [ ] the same files on npm, PyPI and Docker Hub (written; the tokens are there, the first release will show)
 - [ ] Tumblr, X and Blogger hear of a release, through amoorion (written; the first release will show)
-- [ ] amoorion as an action of its own, in place of `scripts/flow/social.sh`
+- [ ] amoorion as an action of its own (<https://github.com/Sarverott/amoorion/issues/51>), in place of `scripts/flow/social.sh`
+- [x] a portrait in every pull request, drawn from git (`tools/pr-portrait.ts`)
+- [ ] Jarvis answers in pull requests (asked in each; GitHub does not offer Copilot in this repository yet)
 - [ ] an identity of mr.Crovley that is more than a name
 - [x] badges in the README
 - [x] the kernel as WebAssembly, with an SDK for Maven, NuGet and RubyGems (Q10)
