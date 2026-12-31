@@ -69,8 +69,8 @@ tasks:
       - '{{.BLOOD}} --version | grep -qF "blood {{.BLOOD_VERSION}} "'
 
   blood:translate:
-    desc: Write the kernel as a Blood package into build/blood/
-    cmds: [node tools/ts-to-blood.ts build/blood src/kernel/*.ts]
+    desc: Write the kernel into the Blood package lib/blood/
+    cmds: [node tools/blood-package.ts]
 
   blood:test:
     desc: Compare the answers of the kernel in TypeScript and Blood
@@ -79,6 +79,12 @@ tasks:
       - sh: test -x {{.BLOOD}}
         msg: 'no Blood at {{.BLOOD}}: task blood:setup'
     cmds: [node --test tests/blood.test.ts]
+
+  blood:build:
+    desc: TypeScript, Blood, then a native program into build/skriptonus-kernel
+    deps: [blood:translate]
+    dir: lib/blood
+    cmds: ['mkdir -p ../../build && {{.BLOOD}} build -o ../../build/skriptonus-kernel']
 
   devlog:scrapnote:
     desc: Start a scrapnote named by the current moment
