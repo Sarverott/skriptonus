@@ -7,6 +7,7 @@ path = [
   ".github/AUTHORS",
   ".github/bos.json",
   "CITATION.cff",
+  "CLAUDE.md",
   "CNAME",
   "LICENSE",
   "NOTICE",
