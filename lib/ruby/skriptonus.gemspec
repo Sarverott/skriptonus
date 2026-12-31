@@ -6,7 +6,7 @@
 
 Gem::Specification.new do |gem|
   gem.name = "skriptonus"
-  gem.version = "0.2.0"
+  gem.version = "0.3.0"
   gem.summary = "The kernel of Skriptonus, as WebAssembly"
   gem.authors = ["Sett Sarverott"]
   gem.license = "Apache-2.0"
