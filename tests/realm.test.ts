@@ -4,6 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { after, test } from "node:test";
+import { stripVTControlCharacters } from "node:util";
 import { GuardingIdol, MakersChapel, plantBearing, Realm } from "../src/index.ts";
 
 const home = fs.mkdtempSync(path.join(os.tmpdir(), "realm-"));
@@ -77,6 +78,7 @@ test("the enchantment book has the pillars within reach", () => {
     encoding: "utf8",
     input: 'new HolyCrusader({ "summon-name": "sett" }).name\nUNIVERSE.ALL.gods.length\nbye\n',
   });
-  assert.match(said, /'sett'/);
-  assert.match(said, /> \x1b\[0m2\n/, "the idol of the realm and the new crusader");
+  const answers = stripVTControlCharacters(said).split("#~makers_enchantment_book~> ");
+  assert.equal(answers[1], "'sett'\n");
+  assert.equal(answers[2], "2\n", "the idol of the realm and the new crusader");
 });
