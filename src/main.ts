@@ -15,7 +15,7 @@ import { parentOf } from "./kernel/genealogy.ts";
 import { draftSigil } from "./kernel/naming.ts";
 import { drawBranch } from "./realm-tree-branching.ts";
 import { Skriptonus } from "./skriptonus.ts";
-import { colors, cosmicDebugger, silence } from "./small-cosmic-debugger.ts";
+import { colors, cosmicDebugger, refusals } from "./small-cosmic-debugger.ts";
 import { DEFAULT_SEED, draftSpell, plantBearing } from "./universe-initialisation-mechanics.ts";
 
 const USAGE = `skriptonus [path]            open the maker's enchantment book (REPL) on a realm
@@ -27,7 +27,7 @@ skriptonus --list-phillars   sigil, spell and ancestor of every pillar
 
   --preacher <name>  who answers, when the realm has several
   --seed <file>      another seed-of-realm.json
-  --debug            say what is happening, on stderr`;
+  --debug            say everything that happens, on stderr; refusals are always said`;
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -47,7 +47,7 @@ function theBigBang(): Realm {
   return Realm.theBigBang(
     positionals[0] ?? ".",
     values.seed ? plantBearing(values.seed) : DEFAULT_SEED,
-    values.debug ? cosmicDebugger("Skriptonus") : silence,
+    values.debug ? cosmicDebugger("Skriptonus") : refusals(),
   );
 }
 

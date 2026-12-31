@@ -39,11 +39,23 @@ A file `<name>.spout.json` with `relocator` and `destination` SHALL be listed as
 - **THEN** the directory lists the spout "road" with its relocator and destination
 
 ### Requirement: Unreadable signs do not stop the realm
-A file that is not JSON, is not an object, or names an unknown sigil MUST NOT summon anything or end the reading.
+A file that is not JSON, is not an object, or names an unknown sigil MUST NOT summon anything or end the reading. Where a sigil was meant, the refusal SHALL be said with its reason, on stderr when the command line is used, without any option.
 
 #### Scenario: Unknown sigil
 - **WHEN** a file names the sigil "zz"
 - **THEN** nothing is summoned, an alert names the file, and the rest of the tree is read
+
+#### Scenario: Broken sigil file
+- **WHEN** `sigil.de.json`, or a JSON file that mentions `"sigil"`, has a comma too many
+- **THEN** nothing is summoned, and an alert names the file and what is wrong with it
+
+#### Scenario: Broken file of somebody else
+- **WHEN** a JSON file that mentions no sigil is broken
+- **THEN** nothing is summoned and nothing is said
+
+#### Scenario: Closed directory
+- **WHEN** a directory inside the realm cannot be opened
+- **THEN** it stays in the tree as an empty place, an alert names it, and the rest of the tree is read
 
 ### Requirement: Excluded directories
 Directories named in the seed's exclusion list SHALL NOT be read, and symbolic links SHALL NOT be followed.

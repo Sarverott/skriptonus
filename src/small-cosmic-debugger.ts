@@ -34,6 +34,15 @@ function label(text: string, color: Color): string {
 
 export const silence: Debug = () => {};
 
+/** Says only what was refused, one plain line each. */
+export function refusals(print: (line: string) => void = console.error): Debug {
+  return (status, ...message) => {
+    if (status === "ring" || status === "error") {
+      print(`skriptonus: ${message.join(" ")}`);
+    }
+  };
+}
+
 export function cosmicDebugger(
   patient: string,
   print: (...line: unknown[]) => void = console.error,

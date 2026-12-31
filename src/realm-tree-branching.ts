@@ -10,7 +10,6 @@ import path from "node:path";
 import type { FundamentalInformation } from "./creatorium/_index.ts";
 import type { Enchantments } from "./skriptonus.ts";
 import { type Debug, silence } from "./small-cosmic-debugger.ts";
-import { JSONs } from "./standard-equations-extension.ts";
 import { DEFAULT_SEED, isRecord, type Seed, SIGILS } from "./universe-initialisation-mechanics.ts";
 
 export interface Summoned {
@@ -46,9 +45,14 @@ export type Spelling =
   | { kind: "sigil-paged"; sigil: string; json: Enchantments }
   | { kind: "spouted-volume"; json: Record<string, unknown> }
   | { kind: "unknown-sigil"; sigil: string }
+  | { kind: "broken-spell"; reason: string }
   | { kind: "nonspellable-file" };
 
-/** What a file means to the realm. */
+function reasonOf(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+/** What a file means to the realm. JSON that is broken matters only where a sigil was meant. */
 export function readSpellingType(dirPath: string, name: string, seed = DEFAULT_SEED): Spelling {
   const { declaration, extension } = seed["summon-spell"];
   const parts = name.split(".");
@@ -56,11 +60,25 @@ export function readSpellingType(dirPath: string, name: string, seed = DEFAULT_S
   if (last !== extension && last !== "json") {
     return { kind: "nonspellable-file" };
   }
-  const json = JSONs.load(path.join(dirPath, name));
-  if (!isRecord(json)) {
-    return { kind: "nonspellable-file" };
-  }
   const booked = parts.length === 3 && parts[0] === declaration && last === extension;
+  const spouted = parts.length === 3 && parts[1] === "spout";
+  let text = "";
+  let json: unknown;
+  try {
+    text = fs.readFileSync(path.join(dirPath, name), "utf8");
+    json = JSON.parse(text);
+  } catch (error) {
+    // a file that could not even be read has no text to judge by
+    const meant = booked || spouted || text === "" || text.includes('"sigil"');
+    return meant
+      ? { kind: "broken-spell", reason: reasonOf(error) }
+      : { kind: "nonspellable-file" };
+  }
+  if (!isRecord(json)) {
+    return booked
+      ? { kind: "broken-spell", reason: "not a JSON object" }
+      : { kind: "nonspellable-file" };
+  }
   const sigil = booked ? parts[1] : json.sigil;
   if (typeof sigil === "string") {
     if (!SIGILS.has(sigil)) {
@@ -68,7 +86,7 @@ export function readSpellingType(dirPath: string, name: string, seed = DEFAULT_S
     }
     return { kind: booked ? "sigil-booked" : "sigil-paged", sigil, json: json as Enchantments };
   }
-  if (parts.length === 3 && parts[1] === "spout" && "relocator" in json && "destination" in json) {
+  if (spouted && "relocator" in json && "destination" in json) {
     return { kind: "spouted-volume", json };
   }
   return { kind: "nonspellable-file" };
@@ -82,23 +100,40 @@ function summon(sigil: string, enchantments: Enchantments, dirPath: string): Sum
   return { sigil, spell: phillar.name, enchantments, instance: new phillar(enchantments, dirPath) };
 }
 
-/** Grows the tree of a directory; symbolic links are not followed. */
+function contentOf(dirPath: string): fs.Dirent[] {
+  return fs
+    .readdirSync(dirPath, { withFileTypes: true })
+    .sort((a, b) => (a.name < b.name ? -1 : 1));
+}
+
+/**
+ * Grows the tree of a directory; symbolic links are not followed. A closed directory inside
+ * stays in the tree as an empty place; only the root has to be readable.
+ */
 export function exploreRealmBranch(
   dirPath: string,
   seed: Seed = DEFAULT_SEED,
   debug: Debug = silence,
 ): Branch {
+  return growBranch(dirPath, contentOf(dirPath), seed, debug);
+}
+
+function growBranch(dirPath: string, content: fs.Dirent[], seed: Seed, debug: Debug): Branch {
   debug("log", `exploring branch at "${dirPath}"...`);
   const branch: Branch = { upon: dirPath, summon: null, with: [], annexing: [], inherit: [] };
-  const content = fs
-    .readdirSync(dirPath, { withFileTypes: true })
-    .sort((a, b) => (a.name < b.name ? -1 : 1));
   for (const item of content) {
     if (item.isDirectory()) {
       if (seed.excluded["from-realm-branches"].includes(item.name)) {
-        debug("ring", `directory "${item.name}" excluded from realm, skipping...`);
+        debug("log", `directory "${item.name}" excluded from realm, skipping...`);
       } else {
-        branch.inherit.push(exploreRealmBranch(path.join(dirPath, item.name), seed, debug));
+        const childPath = path.join(dirPath, item.name);
+        let inside: fs.Dirent[] = [];
+        try {
+          inside = contentOf(childPath);
+        } catch (error) {
+          debug("ring", `a closed place: ${reasonOf(error)}`);
+        }
+        branch.inherit.push(growBranch(childPath, inside, seed, debug));
       }
       continue;
     }
@@ -130,7 +165,13 @@ export function exploreRealmBranch(
         });
         break;
       case "unknown-sigil":
-        debug("ring", `sigil "${spelling.sigil}" of ${item.name} summons nobody`);
+        debug(
+          "ring",
+          `sigil "${spelling.sigil}" of ${path.join(dirPath, item.name)} summons nobody`,
+        );
+        break;
+      case "broken-spell":
+        debug("ring", `${path.join(dirPath, item.name)} summons nobody: ${spelling.reason}`);
         break;
     }
   }
