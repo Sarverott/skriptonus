@@ -1,6 +1,6 @@
 {
   "name": "skriptonus",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "application core system, for code poets, fans of darkness and very futuristic projects, initially target skeleton for Anubis project",
   "main": "dist/index.js",
   "scripts": {
