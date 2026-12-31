@@ -55,6 +55,10 @@ tasks:
     desc: Draw the tree of a realm, e.g. task tree -- ../some/realm
     cmds: ['node src/main.ts --tree {{.CLI_ARGS}}']
 
+  vitality:
+    desc: Which demonic entities of a realm are alive, e.g. task vitality -- ../some/realm
+    cmds: ['node src/main.ts --vitality {{.CLI_ARGS}}']
+
   spec:
     desc: OpenSpec, rooted in docs/, e.g. task spec -- list --specs
     dir: docs
