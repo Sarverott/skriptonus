@@ -5,4 +5,5 @@ Package {
     name: "skriptonus"
     version: "0.1.0"
     entry: "skriptonus.main"
+    ffi: Ffi { symbols: ["skriptonus_*"] }
 }

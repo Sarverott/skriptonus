@@ -97,13 +97,47 @@ tasks:
     preconditions:
       - sh: test -x {{.BLOOD}}
         msg: 'no Blood at {{.BLOOD}}: task blood:setup'
-    cmds: [node --test tests/blood.test.ts]
+    deps: [wasm:build]
+    cmds: [node --test tests/blood.test.ts tests/wasm.test.ts]
 
   blood:build:
     desc: TypeScript, Blood, then a native program into build/skriptonus-kernel
     deps: [blood:translate]
     dir: lib/blood
     cmds: ['mkdir -p ../../build && {{.BLOOD}} build -o ../../build/skriptonus-kernel']
+
+  wasm:build:
+    desc: The kernel as WebAssembly into build/, with the answers its SDKs are held to
+    deps: [blood:translate]
+    # without SIMD: Chicory, the runtime of the Java SDK, copies longer texts wrongly with it
+    env: { BLOOD_CPU: -mno-simd128 }
+    cmds:
+      - mkdir -p build
+      - cd lib/blood && {{.BLOOD}} build . --target wasm32-unknown-unknown --emit cdylib -o ../../build/skriptonus-kernel.wasm
+      - node tools/blood-package.ts --answers build/answers.tsv
+
+  sdk:java:
+    desc: Test and pack lib/java (needs a JDK and Maven, and wasm:build before)
+    dir: lib/java
+    cmds: [mvn -q -B package]
+
+  sdk:dotnet:
+    desc: Test and pack lib/dotnet (needs the .NET SDK, and wasm:build before)
+    dir: lib/dotnet
+    env: { DOTNET_CLI_TELEMETRY_OPTOUT: '1' }
+    cmds:
+      - dotnet run --project Check -- ../../build/answers.tsv
+      - dotnet pack Skriptonus --output bin
+
+  sdk:ruby:
+    desc: Test and pack lib/ruby (needs the gems wasmtime and minitest, and wasm:build before)
+    dir: lib/ruby
+    cmds:
+      - mkdir -p lib/skriptonus
+      - cp ../../build/skriptonus-kernel.wasm lib/skriptonus/kernel.wasm
+      - cp ../../LICENSE ../../NOTICE .
+      - ruby -Ilib test/kernel_test.rb
+      - gem build skriptonus.gemspec
 
   devlog:scrapnote:
     desc: Start a scrapnote named by the current moment
