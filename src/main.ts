@@ -20,6 +20,7 @@ import { DEFAULT_SEED, draftSpell, plantBearing } from "./universe-initialisatio
 
 const USAGE = `skriptonus [path]            open the maker's enchantment book (REPL) on a realm
 skriptonus --tree [path]     draw the tree of a realm
+skriptonus --vitality [path] say which demonic entities of a realm are alive
 skriptonus --list-phillars   sigil, spell and ancestor of every pillar
 
   --seed <file>   another seed-of-realm.json
@@ -29,6 +30,7 @@ const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     tree: { type: "boolean" },
+    vitality: { type: "boolean" },
     "list-phillars": { type: "boolean" },
     seed: { type: "string" },
     debug: { type: "boolean" },
@@ -76,6 +78,10 @@ if (values.help) {
     console.log(
       `${draftSigil(draft)}  ${draftSpell(draft)}  ${draftSpell(parentOf(draft))}`.trimEnd(),
     );
+  }
+} else if (values.vitality) {
+  for (const { demon, vitality } of await theBigBang().vitality()) {
+    console.log(`${vitality.state}  ${demon.name}  ${demon.constructor.name}  ${vitality.detail}`);
   }
 } else if (values.tree) {
   console.log(drawBranch(theBigBang().ygdrasilion.rootSheme));

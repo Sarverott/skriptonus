@@ -10,40 +10,34 @@ Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 
 Open questions. Answer in [ORDERS.md](ORDERS.md); a word is enough when the lean is right.
 
-## Q1. What does an entity do first?
+## Q7. Which accounts may a release use?
 
-Today a summoned entity has a name and a config, and no behaviour. Which one comes
-alive first?
+GitHub Packages and ghcr.io need nothing. Each of the others wakes up when its secret is set
+in the repository (`gh secret set <NAME>`), and is left out until then:
 
-*Lean:* Demonic Entity as a container: its sigil file names an image, and the realm
-reports through dockerode whether it runs. Reading only; starting and stopping later.
+- npm: `NPM_TOKEN`; Docker Hub: `DOCKER_HUB_TOKEN`; Snyk: `SNYK_TOKEN`
+- Tumblr: `TUMBLR_CONSUMER_KEY`, `TUMBLR_CONSUMER_SECRET`, `TUMBLR_TOKEN`, `TUMBLR_TOKEN_SECRET`, `TUMBLR_BLOG`
+- X: `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_SECRET`
+- Blogger: `BLOGGER_ADDRESS`, `BLOGGER_SMTP_URI`, `BLOGGER_SMTP_PASSWORD`
 
-## Q2. How far should Blood go?
+*Lean:* npm and Snyk first. The posts after amoorion was tried against the real accounts once:
+until now it was tested only against stand-ins.
 
-(a) only the kernel, translated from TypeScript; (b) the kernel translated, and the parts
-that touch the world written in Blood by hand; (c) everything in Blood, TypeScript gone.
+## Q8. How does a Preacher find its Demon?
 
-*Lean:* (a) now, (b) once Blood keeps compatibility between versions. (c) would mean
-giving up the class tree, because Blood has no inheritance.
+*Lean:* by name: `"speaks-through": "voice"` in the sigil file of the Spiritual Preacher, where
+"voice" is a Demonic Entity of the same realm. The first language is ollama's, because it is
+installed here; the first words are one question and one answer on the command line.
 
-## Q3. What happens to `services/` and `scripts/`?
+## Q9. May the realm start and stop its Demons?
 
-73 of the files in `src/`, `services/` and `scripts/` were empty before this phase. The
-names form a map, explained by `services/.omnis.cfg`. Keep the empty tree, or keep the
-map as a document and create each folder when its first code arrives?
+Today it only looks.
 
-*Lean:* the second, with `.omnis.cfg` moved into `docs/` untouched.
+*Lean:* yes, only by an explicit command that names one entity, never while reading a realm.
 
-## Q5. The old branches on GitHub
+## Q10. What would the Java package hold?
 
-`developement` (with the old spelling), `snapshot-of-master`, `snapshot-of-devbranch`,
-`recall-engine-dev`, `restart-attempt-2`.
+GitHub Packages also takes Maven, NuGet and RubyGems. A jar around a JavaScript package would
+be a box nobody can open from Java.
 
-*Lean:* a tag `archive/<name>` on the tip of each, then delete the branch. No commit is lost.
-
-## Q6. The Python side
-
-`pyproject.toml` lists 27 packages and `poetry.lock` pins them; every `main.py` is empty.
-
-*Lean:* the same as with npm: move the list to the devlog, bring Python back with its
-first code. Not touched yet, because the request named JavaScript and TypeScript.
+*Lean:* wait until the kernel compiles to WebAssembly; a jar that runs that is worth having.
