@@ -1,0 +1,3 @@
+[submodule "docs/LICENSES"]
+	path = docs/LICENSES
+	url = https://gist.github.com/dc35532009e9f0ebb22c82dbcfde057b.git

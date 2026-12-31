@@ -3,6 +3,7 @@
 // Repository: https://github.com/Sarverott/skriptonus
 Package {
     name: "skriptonus"
-    version: "0.2.0"
+    version: "0.3.0"
     entry: "skriptonus.main"
+    ffi: Ffi { symbols: ["skriptonus_*"] }
 }
