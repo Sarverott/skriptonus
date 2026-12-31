@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+# SPDX-License-Identifier: Apache-2.0
+# Repository: https://github.com/Sarverott/skriptonus
+/lib/skriptonus/kernel.wasm
+/LICENSE
+/NOTICE
+*.gem

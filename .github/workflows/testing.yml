@@ -42,6 +42,7 @@ jobs:
       - run: npm ci
       - run: task blood:setup
       - run: task check blood:test
+      - run: 'gem install --no-document minitest wasmtime:"< 51"'
       - run: scripts/flow/pack.sh
       - run: docker build --tag skriptonus --file Dockerfile build/release
       - run: docker run --rm -v "$PWD:/realm:ro" skriptonus --tree /realm

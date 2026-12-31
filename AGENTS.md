@@ -44,7 +44,8 @@ src/creatorium/    the 29 pillars, one class per file; _index.ts lists them
 src/*.ts           skriptonus (base class), seed, realm tree, Realm, REPL (main)
 tools/ts-to-blood.ts   the translator; its header says where the languages differ
 tests/             node:test; blood.test.ts compares TypeScript with Blood
-lib/blood/         the kernel as a Blood package; only main.blood is written by hand
+lib/blood/         the kernel as a Blood package; main.blood and wasm.blood are written by hand
+lib/{java,dotnet,ruby}/   SDKs around the kernel in WebAssembly; `task sdk:<name>`
 build/             compiled programs, not in git
 services/ scripts/ what has code; docs/chambers.md maps what is only planned
 docs/openspec/     specifications of what works

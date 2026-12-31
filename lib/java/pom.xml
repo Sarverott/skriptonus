@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+SPDX-License-Identifier: Apache-2.0
+Maintainer: Sett Sarverott <sett@sarverott.com>
+Repository: https://github.com/Sarverott/skriptonus
+Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.sarverott</groupId>
+  <artifactId>skriptonus</artifactId>
+  <version>0.2.0</version>
+  <name>Skriptonus</name>
+  <description>The kernel of Skriptonus, as WebAssembly run inside the JVM</description>
+  <url>https://github.com/Sarverott/skriptonus</url>
+  <licenses>
+    <license><name>Apache-2.0</name><url>https://www.apache.org/licenses/LICENSE-2.0</url></license>
+  </licenses>
+  <developers><developer><name>Sett Sarverott</name></developer></developers>
+  <scm><url>https://github.com/Sarverott/skriptonus</url></scm>
+  <distributionManagement>
+    <repository><id>github</id><url>https://maven.pkg.github.com/Sarverott/skriptonus</url></repository>
+  </distributionManagement>
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>com.dylibso.chicory</groupId>
+      <artifactId>runtime</artifactId>
+      <version>1.7.5</version>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>5.13.4</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+  <build>
+    <resources>
+      <resource>
+        <directory>../../build</directory>
+        <includes><include>skriptonus-kernel.wasm</include></includes>
+        <targetPath>com/sarverott/skriptonus</targetPath>
+      </resource>
+      <resource>
+        <directory>../..</directory>
+        <includes><include>LICENSE</include><include>NOTICE</include></includes>
+        <targetPath>META-INF</targetPath>
+      </resource>
+    </resources>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.4</version>
+      </plugin>
+    </plugins>
+  </build>
+</project>

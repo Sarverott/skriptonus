@@ -41,7 +41,7 @@ Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 - [x] the comparisons of `tests/blood.test.ts` as native code
 - [x] `lib/blood/`: a full package, checked against the TypeScript, with a program of its own (Q2)
 - [x] a compiled file in the release: TypeScript, Blood, native program
-- [ ] the same comparisons in a WebAssembly build
+- [x] the same comparisons in a WebAssembly build
 - [x] Blood in the GitHub checks, at the station `testing`
 
 ## Phase 5: the web presentation
@@ -67,5 +67,6 @@ means tried here as far as it can be; an item is ticked when it was seen working
 - [ ] the same files on npm and Docker Hub (written; needs Q7)
 - [ ] Tumblr, X and Blogger hear of a release, through amoorion (written; needs Q7)
 - [x] badges in the README
-- [ ] the kernel as WebAssembly, with an SDK for Maven, NuGet and RubyGems (Q10)
+- [x] the kernel as WebAssembly, with an SDK for Maven, NuGet and RubyGems (Q10)
+- [ ] those three seen published in GitHub Packages
 - [ ] a board on GitHub Projects, as P-jol-roll has

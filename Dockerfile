@@ -6,7 +6,7 @@
 
 # The npm package of a release in a container; build/release/ is the context (scripts/flow/pack.sh)
 #   docker run --rm -v "$PWD:/realm:ro" ghcr.io/sarverott/skriptonus --tree /realm
-FROM node:24-alpine
+FROM node:26-alpine
 COPY skriptonus-*.tgz /tmp/
 RUN npm install --global --omit=dev /tmp/skriptonus-*.tgz
 USER node
