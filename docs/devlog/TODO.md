@@ -44,6 +44,20 @@ Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 - [x] the same comparisons in a WebAssembly build
 - [x] Blood in the GitHub checks, at the station `testing`
 
+## Phase 7: measured, explained, everywhere
+
+From Sett's request of 2026-12-31, word for word at the end of `docs/changelog/phase-2.md`.
+
+- [x] a Python package around the program, the library and the WebAssembly (`lib/python/`)
+- [x] every engine and package measured: time, processor, memory, size (`task bench`)
+- [x] the raport as a notebook, and as a marimo page (`task docs:build`)
+- [x] the guide in `docs/guide/`, with graphs; a tutorial in Python
+- [x] the kernel run on Linux, macOS and Windows, ARM and Intel, 32-bit and 64-bit (`platforms.yml`)
+- [ ] the change `platforms` in OpenSpec: native programs for ARM, macOS and Windows; Android and ChromeOS
+- [ ] Java quicker: Chicory with its compiler; Python on WebAssembly quicker: memory kept between calls
+- [ ] the site on Read the Docs (`.readthedocs.yaml` is ready; needs Q7)
+- [ ] the Python package on PyPI (not written; needs Q7)
+
 ## Phase 5: the web presentation
 
 From Sett's notes in `docs/.webpage/README.md`; nothing started.

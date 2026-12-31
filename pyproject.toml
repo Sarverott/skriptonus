@@ -14,9 +14,17 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []
 
-# No Python code yet: uv only brings the tools the checks use
+# The Python package is in lib/python; here uv only brings tools
 [dependency-groups]
 dev = ["reuse==6.3.0"]
+docs = [
+  "ipykernel>=7",
+  "marimo>=0.26",
+  "matplotlib>=3.11",
+  "mkdocs-jupyter>=0.27",
+  "mkdocs-material>=9.8",
+  "nbconvert>=7.16",
+]
 
 [tool.uv]
 package = false

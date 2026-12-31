@@ -50,6 +50,8 @@ bench/             what each engine costs: `task bench` writes docs/raports/data
 build/             compiled programs, not in git
 services/ scripts/ what has code; docs/chambers.md maps what is only planned
 docs/openspec/     specifications of what works
+docs/guide/        what it is and how to use it; docs/tutorials/, docs/raports/: notebooks (`task docs:run`),
+                   all of it the site for Read the Docs (`task docs:build`)
 ```
 
 A directory becomes an entity through `sigil.<xx>.json`; a file `<family>.<id>.json` with a

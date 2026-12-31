@@ -16,6 +16,8 @@ GitHub Packages and ghcr.io need nothing. Each of the others wakes up when its s
 in the repository (`gh secret set <NAME>`), and is left out until then:
 
 - npm: `NPM_TOKEN`; Docker Hub: `DOCKER_HUB_TOKEN`; Snyk: `SNYK_TOKEN`
+- Read the Docs: no secret, only Sett's account: *Import a project* at <https://app.readthedocs.org>
+- PyPI: no secret either, once Sett adds this repository there as a *trusted publisher*
 - Tumblr: `TUMBLR_CONSUMER_KEY`, `TUMBLR_CONSUMER_SECRET`, `TUMBLR_TOKEN`, `TUMBLR_TOKEN_SECRET`, `TUMBLR_BLOG`
 - X: `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_SECRET`
 - Blogger: `BLOGGER_ADDRESS`, `BLOGGER_SMTP_URI`, `BLOGGER_SMTP_PASSWORD`
@@ -30,3 +32,10 @@ Today it only looks.
 Talked over in [GitHub Discussions](https://github.com/Sarverott/skriptonus/discussions/36), as Sett asked; decided there or in ORDERS.md.
 
 *Lean:* yes, only by an explicit command that names one entity, never while reading a realm.
+
+## Q11. Shall the programs for macOS and Windows be signed?
+
+Without a signature both systems warn about a downloaded program or stop it. A signature needs a paid
+certificate (Apple's developer programme, and one for Windows).
+
+*Lean:* not now. The packages (pip, npm and the others) work without one.
