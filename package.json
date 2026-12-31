@@ -44,7 +44,7 @@
   },
   "homepage": "https://github.com/Sarverott/skriptonus#readme",
   "dependencies": {
-    "dockerode": "^4.0.5",
+    "dockerode": "^5.0.1",
     "ollama": "^0.5.14"
   },
   "devDependencies": {
