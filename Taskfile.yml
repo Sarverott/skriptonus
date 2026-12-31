@@ -111,6 +111,13 @@ tasks:
     env: { BLOOD_CPU: generic }
     cmds: ['mkdir -p ../../build && {{.BLOOD}} build -o ../../build/skriptonus-kernel']
 
+  static:build:
+    desc: The same program with nothing outside itself, for every Linux (needs musl-dev)
+    deps: [blood:translate]
+    dir: lib/blood
+    env: { BLOOD_CPU: generic }
+    cmds: ['mkdir -p ../../build && {{.BLOOD}} build --target {{ARCH | replace "amd64" "x86_64" | replace "arm64" "aarch64"}}-unknown-linux-musl -o ../../build/skriptonus-kernel-static']
+
   native:build:
     desc: The kernel as a native library into build/, with the interface of the WebAssembly one
     deps: [blood:translate]
