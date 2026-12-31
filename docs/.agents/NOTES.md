@@ -81,4 +81,10 @@ the trio's definition of Skriptonus, "how the parts understand each other".
 
 A pull request opened by a workflow can leave its checks `action_required`. Sett asked
 (2026-12-31) that agents start them: `gh run list --status action_required`, then
-`gh api -X POST repos/{owner}/{repo}/actions/runs/<id>/approve`. That call was not tried yet.
+`gh api -X POST repos/{owner}/{repo}/actions/runs/<id>/approve`. It works (tried on #39).
+
+### WebAssembly and Chicory
+
+Blood uses SIMD by default. Chicory 1.7.5, which runs the kernel in Java, then trapped on answers
+of 16 letters and more ("architectonic-structure"); Node, Wasmtime for Ruby and .NET did not.
+`task wasm:build` therefore builds with `BLOOD_CPU=-mno-simd128`.
