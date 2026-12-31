@@ -79,6 +79,10 @@ Each workflow says in its first lines what it does. More than one line of shell 
 - **Secrets live in environments:** `BOS` (registries, and `IDENTITY_NAME` with `IDENTITY_EMAIL`, who signs
   the commits of a workflow) and `Amoorion` (Tumblr, X, Blogger). A job sees them only with
   `environment: { name: BOS, deployment: false }`; without that line they are silently empty.
+- **Switches are variables of the repository**, outside the environments: `BOS_NPM`, `BOS_PYPI`,
+  `BOS_DOCKER_HUB`, `BOS_SNYK`, `AMOORION_TUMBLR`, `AMOORION_X`, `AMOORION_BLOGGER`. Only `true` is on:
+  `gh variable set BOS_NPM --body true`. A new place outside GitHub gets a switch too, off at first.
+- `task check:workflows` after every change of a workflow or its script; GitHub checks it as well.
 The version stands in `package.json`; `npm version minor --no-git-tag-version` carries it on.
 
 ## Tools
