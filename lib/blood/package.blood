@@ -1,0 +1,8 @@
+// SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+// SPDX-License-Identifier: Apache-2.0
+// Repository: https://github.com/Sarverott/skriptonus
+Package {
+    name: "skriptonus"
+    version: "0.2.0"
+    entry: "skriptonus.main"
+}

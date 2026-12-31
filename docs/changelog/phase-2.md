@@ -1,0 +1,83 @@
+<!--
+SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+SPDX-License-Identifier: CC-BY-SA-4.0
+Maintainer: Sett Sarverott <sett@sarverott.com>
+Repository: https://github.com/Sarverott/skriptonus
+Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+-->
+
+# Phase 2: what Sett said
+
+Word for word, moved from `ORDERS.md` and `INQUIRIES.md`.
+
+## 2026-12-31, the answers to Q1, Q2, Q3, Q5, Q6
+
+> # Q1
+>
+> i think that Demonic Entity should comes alive first
+> it is sort of daemon, server, vm and container personified program
+> AI agent can be for example Spiritual Preacher but it requires Demonic Entity like ollama or llama-cpp or liteLLM proxy etc.
+> i hope you got that idea
+>
+> # Q3
+>
+> sure, do your Lean idea
+>
+> # Q2
+>
+> we want to remain in typescript - language blood is early, i found it week ago and understanding of it is at junior level. for me knowing already more than 10 programming languages and crazy amounts of frameworks gives me chance to accelerate onboarding and i saved 1 year of newbies period substitute when 0 language they know, but still my comfort zone is what i can ensure at first look if the logic is fine and structure fits my expectations
+>
+> yet i feel stronger in writting in assembler for intel 8080 than in codes in blood.
+>
+> compiled releasing products should be prepared first from typescript to blod then compiling of blood
+>
+> also maybe move that `build/blood/` into `src/.blood/` or if it will fits here better `lib/blood/` and write there all that is required in standard well-handled project of Blood language
+>
+> # Q5
+>
+> Lean approach is perfect - tag `archive/<name>` on the tip of each, then delete the branch
+>
+> less mess, all is secured, more productive and clean development this brings
+>
+> # Q6
+>
+> Lean approach, but replace poetry with uvs
+
+**Read as:**
+
+- **Q1:** a Demonic Entity is a program with a person's face: a daemon, a server, a virtual
+  machine or a container. An AI agent is another pillar, for example a Spiritual Preacher, and
+  it needs a Demonic Entity to speak through (ollama, llama.cpp, a LiteLLM proxy).
+- **Q2:** people write TypeScript. A compiled product goes TypeScript, Blood, binary.
+  The package lives in `lib/blood/`, because `src/` is what people write.
+- **Q3:** the map is `docs/chambers.md`; folders come back with their first code.
+- **Q5:** done, as tags `archive/<name>`.
+- **Q6:** uv in place of Poetry; the list of packages is in the scrapnote of the drafts.
+
+## 2026-12-31, the request for automations
+
+> # routines, automations and other related with flow items
+>
+> functions worth to add:
+> - creation of issues on github per each Q and other like that
+> - splitting branching management into dev-named-branch-per-feacher like pattern: PR from `dev-<username>/<type>/<feacher>` to `dev/<USERNAME>`
+> - project managing with grouped steps and phases, integration milestones on github
+> - dependabot threated as another member, daily checks, allowed PRs auto-merging into `dev/dependabot`, at least weekly automated adoption of them by copilot of github (here he is named Jarvis)
+> - version bumping and syncing
+> - tagging and releasing with docs published
+> - full extensive tests and checks with codeQL, snyk and security analizers at testing branch only
+> - publishing into NPM, docker, githubs packages (as many as we can - npm package, container, java package wrapped, whatever they have there) as first then outside ones uses artefacts once we produced so no additional work is done
+> - tumblr post, x.com post and blogger post after release is been made
+> - lots of badges for readme
+>
+> let's bring some functionality we were previously made ourself while other projects lately
+>
+>
+> - https://github.com/Sarverott/gitrecon
+> - https://github.com/Sarverott/P-jol-roll
+> - https://github.com/radiokociamuzyka/save-my-chat
+> - https://github.com/Sarverott/blacksmith-organization-system
+> - https://github.com/Sarverott/amoorion
+> - https://github.com/Sarverott/Sarverott
+> - https://github.com/Sarverott/juststreamsound
+> - https://github.com/Sarverott/snet-all-G-manager

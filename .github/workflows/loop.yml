@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+# SPDX-License-Identifier: Apache-2.0
+# Maintainer: Sett Sarverott <sett@sarverott.com>
+# Repository: https://github.com/Sarverott/skriptonus
+# Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+
+# The BOS loop (.github/bos.json): work that landed on a station gets the pull request to
+# the next one, development > revision > testing > releasing > master. A person merges.
+# On revision the version is raised first, once per release.
+name: loop
+
+on:
+  push:
+    branches: [development, revision, testing, releasing]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: loop-${{ github.ref_name }}
+
+env:
+  BOS: npx --yes blacksmith-organization-system@1.15.9
+  GH_TOKEN: ${{ github.token }}
+  BRANCH: ${{ github.ref_name }}
+
+jobs:
+  next:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
+      - name: The next station exists
+        run: |
+          next=$(jq -r --arg b "$BRANCH" '.loop.directions[$b][0]' .github/bos.json)
+          if ! git rev-parse -q --verify "origin/$next" > /dev/null; then
+            git push -q origin "origin/master:refs/heads/$next"
+            echo "$next made from master"
+          fi
+      - name: Raise the version
+        if: github.ref_name == 'revision'
+        run: |
+          $BOS flow bump revision
+          node tools/version.ts
+          if git diff --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qam "chore(version): $(jq -r .version package.json)"
+          git push -q origin HEAD:revision
+          gh workflow run checks.yml --ref revision
+      - run: $BOS flow next-pr "$BRANCH"

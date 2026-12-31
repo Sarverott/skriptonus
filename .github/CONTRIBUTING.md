@@ -20,7 +20,8 @@ task setup
 task check
 ```
 
-1. Branch from `development` as `dev/<your-name>`.
+1. Branch from `dev/<your-name>` as `dev-<your-name>/<type>/<topic>`, one topic each. Its pull request
+   goes into `dev/<your-name>`, and that branch into `development`.
 2. One finished change per commit, with a [conventional](https://www.conventionalcommits.org) message.
 3. New files carry the licence header of their neighbours; `task license` checks it. What you
    contribute is licensed the same way: Apache-2.0 for code, CC-BY-SA-4.0 for texts.
