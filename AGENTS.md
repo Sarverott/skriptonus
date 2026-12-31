@@ -32,6 +32,7 @@ instead of pronouns. Read informal English for intent.
 - **Every new file starts with the licence header** of its neighbours: Apache-2.0 for code,
   CC-BY-SA-4.0 for texts. A file that cannot hold a comment goes into `REUSE.toml`. Credit
   whatever was written by others to them. `task license` checks it.
+  The full texts are in `docs/LICENSES/`, a gist as a submodule: `git submodule update --init`.
 - This repository is public. No secrets, no private storylines.
 
 ## Layout

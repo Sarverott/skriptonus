@@ -14,6 +14,6 @@ mkdir build/release
 npm pack --silent --pack-destination build/release > /dev/null
 task blood:build
 mv build/skriptonus-kernel "build/release/skriptonus-kernel-$version-$(uname -s | tr '[:upper:]' '[:lower:]')-$(uname -m)"
-tar -czf "build/release/skriptonus-docs-$version.tar.gz" docs README.md LICENSE LICENSES NOTICE CITATION.cff
+tar -czf "build/release/skriptonus-docs-$version.tar.gz" --exclude=docs/LICENSES/.git docs README.md LICENSE NOTICE CITATION.cff
 (cd build/release && sha256sum -- skriptonus-* > SHA256SUMS)
 ls -l build/release
