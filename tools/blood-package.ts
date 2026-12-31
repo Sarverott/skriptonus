@@ -6,7 +6,7 @@
   Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 */
 // The Blood package of lib/blood/: what is translated, and the answers it has to give.
-// `node tools/blood-package.ts` writes the generated files; tests/blood.test.ts compares them.
+// `node tools/blood-package.ts [--answers <file>]` writes the generated files; tests/blood.test.ts compares them.
 import fs from "node:fs";
 import path from "node:path";
 import { PHILLARS } from "../src/creatorium/_index.ts";
@@ -66,18 +66,40 @@ function answers(): string {
   return tests.join("\n");
 }
 
+/** Every answer the SDKs in lib/ are held to: function, arguments and answer, tab separated. */
+export function answerSheet(): string {
+  const drafts = [...Object.keys(PHILLARS), "", "nobody", "Demonic-Entity"];
+  const long = "a-".repeat(100);
+  const lines: Value[][] = [
+    ...drafts.map((d) => ["parentOf", d, parentOf(d)]),
+    ...drafts.flatMap((a) => drafts.map((b) => ["descendsFrom", a, b, descendsFrom(a, b)])),
+    ...[...drafts, "-", "a--b", long].map((d) => ["draftSigil", d, draftSigil(d)]),
+    ...[0, 1, 36, 1798700000000, Number.MAX_SAFE_INTEGER].map((n) => [
+      "timestampEncode",
+      n,
+      timestampEncode(n),
+    ]),
+    ...Array.from({ length: 256 }, (_, n) => ["ipacOctet", n, ipacOctet(n)]),
+  ];
+  return lines.map((line) => `${line.join("\t")}\n`).join("");
+}
+
 /** The generated files of the package, by name. */
 export function generated(): Record<string, string> {
   const { version } = JSON.parse(fs.readFileSync("package.json", "utf8")) as { version: string };
   const sources = KERNEL.map((name) => ({ name, text: fs.readFileSync(name, "utf8") }));
   return {
-    "package.blood": `${HEADER}Package {\n    name: "skriptonus"\n    version: "${version}"\n    entry: "skriptonus.main"\n}\n`,
+    "package.blood": `${HEADER}Package {\n    name: "skriptonus"\n    version: "${version}"\n    entry: "skriptonus.main"\n    ffi: Ffi { symbols: ["skriptonus_*"] }\n}\n`,
     "kernel.blood": translate(sources, "skriptonus"),
     "kernel_tests.blood": answers(),
   };
 }
 
 if (import.meta.main) {
+  const [flag, sheet] = process.argv.slice(2);
+  if (flag === "--answers" && sheet) {
+    fs.writeFileSync(sheet, answerSheet());
+  }
   for (const [name, text] of Object.entries(generated())) {
     fs.writeFileSync(path.join(PACKAGE, name), text);
   }

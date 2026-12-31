@@ -15,4 +15,5 @@ Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 | [`chambers.md`](chambers.md) | the map of services, procedures and tools planned by name |
 | [`openspec/specs/`](openspec/specs/) | what works, as requirements and scenarios |
 | [`.agents/`](.agents/README.md) | the agents' own notes; humans read, agents write |
+| [`LICENSES/`](https://gist.github.com/Sarverott/dc35532009e9f0ebb22c82dbcfde057b) | the full texts of the licences, a gist of Sett's as a git submodule |
 | [documentation_of_skriptonus](https://github.com/Sarverott/documentation_of_skriptonus) | the older notes, with the canvas of the class genealogy |

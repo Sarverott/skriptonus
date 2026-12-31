@@ -1,0 +1,26 @@
+<!--
+SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+SPDX-License-Identifier: Apache-2.0
+Maintainer: Sett Sarverott <sett@sarverott.com>
+Repository: https://github.com/Sarverott/skriptonus
+Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>Skriptonus</PackageId>
+    <Version>0.3.0</Version>
+    <Authors>Sett Sarverott</Authors>
+    <Description>The kernel of Skriptonus, as WebAssembly</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/Sarverott/skriptonus</RepositoryUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Wasmtime" Version="51.0.2" />
+    <EmbeddedResource Include="../../../build/skriptonus-kernel.wasm" LogicalName="kernel.wasm" />
+    <None Include="../README.md;../../../NOTICE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

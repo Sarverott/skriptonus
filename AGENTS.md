@@ -23,6 +23,7 @@ instead of pronouns. Read informal English for intent.
 
 - Work on a topic branch, `dev-<name>/<type>/<topic>`; its pull request goes into `dev/<name>`,
   and that one into `development`. Never commit on `master`.
+  Merge your own topics once checked; `dev/<name>` into `development` is for Sett to merge.
   Conventional commits, one finished step each. Push only when Sett asks.
 - `task check` before every commit. Say what you did not verify.
 - **The names are Sett's**, with their spelling: `associacion`, `monastry`, `tumb`,
@@ -32,6 +33,7 @@ instead of pronouns. Read informal English for intent.
 - **Every new file starts with the licence header** of its neighbours: Apache-2.0 for code,
   CC-BY-SA-4.0 for texts. A file that cannot hold a comment goes into `REUSE.toml`. Credit
   whatever was written by others to them. `task license` checks it.
+  The full texts are in `docs/LICENSES/`, a gist as a submodule: `git submodule update --init`.
 - This repository is public. No secrets, no private storylines.
 
 ## Layout
@@ -42,7 +44,8 @@ src/creatorium/    the 29 pillars, one class per file; _index.ts lists them
 src/*.ts           skriptonus (base class), seed, realm tree, Realm, REPL (main)
 tools/ts-to-blood.ts   the translator; its header says where the languages differ
 tests/             node:test; blood.test.ts compares TypeScript with Blood
-lib/blood/         the kernel as a Blood package; only main.blood is written by hand
+lib/blood/         the kernel as a Blood package; main.blood and wasm.blood are written by hand
+lib/{java,dotnet,ruby}/   SDKs around the kernel in WebAssembly; `task sdk:<name>`
 build/             compiled programs, not in git
 services/ scripts/ what has code; docs/chambers.md maps what is only planned
 docs/openspec/     specifications of what works

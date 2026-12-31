@@ -56,12 +56,19 @@ node src/main.ts --list-phillars   # the 29 pillars and their sigils
 node src/main.ts --tree <dir>      # draw the tree of a realm
 node src/main.ts <dir>             # open the maker's enchantment book
 node src/main.ts --vitality <dir>  # which demonic entities are alive
+node src/main.ts --ask "who are you?" <dir>  # a spiritual preacher answers
 ```
 
 A Demonic Entity is a program with a face of its own. Its sigil file, for example `voice.1.json`, names one body: a `container`, a `daemon` (systemd), a `server` or a `vm` (libvirt).
 
 ```json
 { "sigil": "de", "summon-name": "voice", "vessel": { "container": "ollama" } }
+```
+
+A Spiritual Preacher is an AI agent, and speaks through such an entity. So far the entity has to be [ollama](https://ollama.com/); an `"address"` in its sigil file says where it listens, if not on this computer's port 11434.
+
+```json
+{ "sigil": "sp", "summon-name": "thoth", "speaks-through": "voice", "model": "llama3" }
 ```
 
 It needs Node.js 22.18 or newer. The pure core in `src/kernel/` is also translated to [Blood](https://github.com/anomalyco/blood): `task blood:test`. More in [`docs/`](docs/README.md).
