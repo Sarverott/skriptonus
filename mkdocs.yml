@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+# SPDX-License-Identifier: Apache-2.0
+# Maintainer: Sett Sarverott <sett@sarverott.com>
+# Repository: https://github.com/Sarverott/skriptonus
+# Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+
+# The site for Read the Docs, from docs/: task docs:build
+site_name: Skriptonus
+site_description: how the parts of a system understand each other
+site_url: https://skriptonus.readthedocs.io/
+repo_url: https://github.com/Sarverott/skriptonus
+edit_uri: edit/development/docs/
+copyright: texts under CC BY-SA 4.0, code under Apache-2.0
+site_dir: build/site
+exclude_docs: |
+  LICENSES/
+  openspec/
+strict: true
+theme:
+  name: material
+  features: [navigation.sections, navigation.top, content.code.copy]
+  palette:
+    - { media: '(prefers-color-scheme: dark)', scheme: slate, primary: black, accent: red, toggle: { icon: material/weather-night, name: to light } }
+    - { media: '(prefers-color-scheme: light)', scheme: default, primary: black, accent: red, toggle: { icon: material/weather-sunny, name: to dark } }
+markdown_extensions:
+  - tables
+  - pymdownx.superfences:
+      custom_fences:
+        - { name: mermaid, class: mermaid, format: !!python/name:pymdownx.superfences.fence_code_format }
+plugins:
+  - search
+  - mkdocs-jupyter: { execute: false, include: ['tutorials/*.ipynb', 'raports/*.ipynb'], remove_tag_config: { remove_input_tags: [hide-code] } }
+validation: { links: { not_found: warn, unrecognized_links: info } }
+nav:
+  - Guide:
+      - What Skriptonus is: guide/README.md
+      - Realms and sigils: guide/realm.md
+      - The pillars: guide/pillars.md
+      - Demons and preachers: guide/demons-and-preachers.md
+      - The kernel and its carriers: guide/kernel.md
+      - Platforms: guide/platforms.md
+      - From an idea to a release: guide/flow.md
+  - Tutorial: tutorials/first-realm.ipynb
+  - Raports: raports/efficiency.ipynb
+  - Devlog:
+      - devlog/VISION.md
+      - devlog/ROADMAP.md
+      - devlog/TODO.md
+      - devlog/BRAINSTORM.md
+      - chambers.md

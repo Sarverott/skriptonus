@@ -152,7 +152,8 @@ function milestones(wanted: Wanted[]): void {
 function take({ do: action, number, wanted }: Step): void {
   const id = String(number);
   const { title, body, label, milestone } = wanted;
-  const under = milestone === null ? [] : ["--milestone", milestone];
+  // gh finds only open milestones by name; a finished phase keeps the one it has
+  const under = milestone === null || !wanted.open ? [] : ["--milestone", milestone];
   switch (action) {
     case "create":
       gh(
