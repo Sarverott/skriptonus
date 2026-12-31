@@ -13,6 +13,9 @@ import fs from "node:fs";
 const PLACES: Record<string, RegExp> = {
   "CITATION.cff": /(?<=^version: ).+$/m,
   "lib/blood/package.blood": /(?<=^ {4}version: ").+(?="$)/m,
+  "lib/dotnet/Skriptonus/Skriptonus.csproj": /(?<=<Version>).+(?=<\/Version>)/,
+  "lib/java/pom.xml": /(?<=<artifactId>skriptonus<\/artifactId>\n {2}<version>).+(?=<\/version>)/,
+  "lib/ruby/skriptonus.gemspec": /(?<=^ {2}gem\.version = ").+(?="$)/m,
   "pyproject.toml": /(?<=^version = ").+(?="$)/m,
   "uv.lock": /(?<=^name = "skriptonus"\nversion = ").+(?="$)/m,
 };

@@ -4,6 +4,7 @@ version = 1
 
 [[annotations]]
 path = [
+  ".gitmodules",
   ".github/AUTHORS",
   ".github/bos.json",
   "CITATION.cff",

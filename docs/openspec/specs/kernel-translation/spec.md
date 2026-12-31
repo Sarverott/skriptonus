@@ -24,6 +24,17 @@ For every compared input, the translated kernel SHALL give the answer that the T
 - **WHEN** Blood is not installed
 - **THEN** the comparison is reported as skipped, with the way to install Blood
 
+### Requirement: One kernel for other languages
+The kernel compiled to WebAssembly SHALL need nothing from its host, and the packages for Java, .NET and Ruby in `lib/` SHALL give the answers of TypeScript through it. What has no answer (a draft name outside ASCII, an octet above 255) MUST be refused before the kernel is asked.
+
+#### Scenario: Answer sheet
+- **WHEN** a package is built
+- **THEN** it answers every line of the sheet that the TypeScript kernel wrote, or the build fails
+
+#### Scenario: A letter outside ASCII
+- **WHEN** the sigil of "ż-ó" is asked
+- **THEN** the package refuses it, and answers the next question
+
 ### Requirement: Refusal instead of guessing
 Source outside the supported subset MUST be refused with its file, line and column, and nothing SHALL be written.
 

@@ -1,0 +1,43 @@
+// SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+// SPDX-License-Identifier: Apache-2.0
+// Repository: https://github.com/Sarverott/skriptonus
+/// The kernel as WebAssembly sees it, written by hand. A text comes as UTF-8 bytes. An answer
+/// is written into `out` as far as it fits, and its full length is returned: when that is more
+/// than `out` holds, ask again with more room. Draft names are ASCII: the kernel cuts texts by
+/// bytes, and stops the program rather than halve a letter. The SDKs refuse others beforehand.
+namespace skriptonus.wasm
+
+fn give(text: str, mut out: [u8]) -> u32 {
+    let size = std.num.min(text.len(), out.len())
+    for i in 0u64..size {
+        out[i] = text.byte(i)
+    }
+    text.len().to_u32()
+}
+
+@export("skriptonus_parent_of")
+pub fn parent_of(draft: [u8], mut out: [u8]) -> u32 {
+    give(skriptonus.parent_of(std.text.from_utf8_lossy(draft)), mut out)
+}
+
+@export("skriptonus_descends_from")
+pub fn descends_from(draft: [u8], ancestor: [u8]) -> bool {
+    skriptonus.descends_from(std.text.from_utf8_lossy(draft), std.text.from_utf8_lossy(ancestor))
+}
+
+@export("skriptonus_draft_sigil")
+pub fn draft_sigil(draft: [u8], mut out: [u8]) -> u32 {
+    give(skriptonus.draft_sigil(std.text.from_utf8_lossy(draft)), mut out)
+}
+
+@export("skriptonus_timestamp_encode")
+pub fn timestamp_encode(moment: u64, mut out: [u8]) -> u32 {
+    give(skriptonus.timestamp_encode(moment), mut out)
+}
+
+/// Only 0 to 255: anything else has no answer, and stops the program.
+@export("skriptonus_ipac_octet")
+pub fn ipac_octet(octet: u32, mut out: [u8]) -> u32 {
+    assert octet < 256u32
+    give(skriptonus.ipac_octet(octet.to_u64()), mut out)
+}
