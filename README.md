@@ -24,6 +24,19 @@ Currently maintain target is to provide environment for United Congregation of D
 
 >  initially target skeleton for Anubis project
 
+## Getting started
+
+A realm is a directory. A file `sigil.<xx>.json` in it says what the place is, and Skriptonus summons it.
+
+```sh
+npm ci
+node src/main.ts --list-phillars   # the 29 pillars and their sigils
+node src/main.ts --tree <dir>      # draw the tree of a realm
+node src/main.ts <dir>             # open the maker's enchantment book
+```
+
+It needs Node.js 22.18 or newer. The pure core in `src/kernel/` is also translated to [Blood](https://github.com/anomalyco/blood): `task blood:test`. More in [`docs/`](docs/README.md).
+
 **by Sett Sarverott @ 2021-2025**
 
 [logo-skriptonus-gif]: https://64.media.tumblr.com/80d67fad7a522cdb060b2ad33c7a1bcd/4a5b734ac8b18d17-c3/s1280x1920/f6d3bcdc7f251726c4ffccf5279fe72faf47cb9d.gifv
