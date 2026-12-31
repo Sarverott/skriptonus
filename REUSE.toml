@@ -1,0 +1,24 @@
+# Licences of the files that cannot carry a header. Every other file has its own;
+# `task license` finds a file that has neither. Empty files need none.
+version = 1
+
+[[annotations]]
+path = [
+  ".github/AUTHORS",
+  ".github/bos.json",
+  "CITATION.cff",
+  "CNAME",
+  "LICENSE",
+  "NOTICE",
+  "REUSE.toml",
+  "biome.json",
+  "package.json",
+  "package-lock.json",
+  "poetry.lock",
+  "services/ucdi/manifest.json",
+  "src/seed-of-realm.json",
+  "tsconfig.json",
+  "tsconfig.build.json",
+]
+SPDX-FileCopyrightText = "2019-2026 Sett Sarverott"
+SPDX-License-Identifier = "Apache-2.0"
