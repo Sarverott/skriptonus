@@ -6,7 +6,7 @@
   Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 */
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -77,6 +77,52 @@ test("the command line draws the tree and lists the pillars", () => {
     'world/ ~ MakersChapel "forge"\n  anubis/\n    * GuardingIdol "ammit"\n    > road\n',
   );
   assert.equal(run("--list-phillars").trim().split("\n").length, 29);
+});
+
+test("what is refused is said aloud, and the rest of the realm is read", () => {
+  const typo = write("refusing/a.1.json", { sigil: "dee" });
+  const comma = write("refusing/b.1.json", '{"sigil":"de","summon-name":"voice",}');
+  const booked = write("refusing/inner/sigil.de.json", "[]");
+  write("refusing/tsconfig.json", "{ // a comment\n}");
+  write("refusing/node_modules/x.json", {});
+  write("refusing/z.1.json", { sigil: "gi", "summon-name": "ammit" });
+  const args = ["src/main.ts", "--tree", path.join(home, "refusing")];
+  const { status, stdout, stderr } = spawnSync(process.execPath, args, { encoding: "utf8" });
+  assert.equal(status, 0);
+  assert.equal(stdout, 'refusing/\n  * GuardingIdol "ammit"\n  inner/\n');
+  const said = stderr.trim().split("\n");
+  assert.equal(said.length, 3, stderr);
+  assert.equal(said[0], `skriptonus: sigil "dee" of ${typo} summons nobody`);
+  assert.ok(said[1]?.startsWith(`skriptonus: ${comma} summons nobody: `));
+  assert.equal(said[2], `skriptonus: ${booked} summons nobody: not a JSON object`);
+});
+
+test("a closed door does not end the reading", {
+  skip: process.platform === "win32" || process.getuid?.() === 0,
+}, () => {
+  const file = write("guarded/closed.1.json", { sigil: "gi" });
+  const cell = path.dirname(write("guarded/cell/sigil.de.json", {}));
+  write("guarded/open/sigil.mc.json", { "summon-name": "forge" });
+  const said: string[] = [];
+  fs.chmodSync(file, 0);
+  fs.chmodSync(cell, 0);
+  try {
+    const { rootSheme } = Realm.theBigBang(path.dirname(file), undefined, (status, ...message) => {
+      if (status === "ring") {
+        said.push(message.join(" "));
+      }
+    }).ygdrasilion;
+    assert.deepEqual(
+      rootSheme.inherit.map((branch) => branch.summon?.instance.name),
+      [undefined, "forge"],
+    );
+    assert.equal(said.length, 2);
+    assert.ok(said.some((line) => line.includes(cell)));
+    assert.ok(said.some((line) => line.includes(file)));
+  } finally {
+    fs.chmodSync(cell, 0o755);
+  }
+  assert.throws(() => Realm.theBigBang(path.join(home, "nowhere")), /ENOENT/);
 });
 
 test("the enchantment book has the pillars within reach", () => {
