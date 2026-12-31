@@ -4,12 +4,15 @@
 # Repository: https://github.com/Sarverott/skriptonus
 # Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 
+# The quick checks, on every push of work and every pull request. The heavy ones
+# (CodeQL, Snyk, Blood, older Node) wait for the station `testing`: testing.yml.
 name: checks
 
 on:
   push:
-    branches: [development, 'dev/*']
+    branches: [development, revision, releasing, 'dev/*', 'dev-*/**']
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -18,11 +21,10 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24, cache: npm }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: go-task/setup-task@a00fbb05ce67b35648be3c78cbc9fd85354c757e # v2.2.0
       - run: npm ci
-      - run: npm run check
-      - run: pipx run reuse==6.3.0 lint
+      - run: task check

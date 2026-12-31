@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+# SPDX-License-Identifier: Apache-2.0
+# Maintainer: Sett Sarverott <sett@sarverott.com>
+# Repository: https://github.com/Sarverott/skriptonus
+# Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+
+# A topic branch `dev-<name>/<type>/<topic>` gets its pull request into `dev/<name>`.
+name: topics
+
+on:
+  push:
+    branches: ['dev-*/*/**']
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: topics-${{ github.ref_name }}
+
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0 }
+      - name: Open the pull request, unless there is one
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TOPIC: ${{ github.ref_name }}
+        run: |
+          name=${TOPIC%%/*}
+          base="dev/${name#dev-}"
+          if ! git rev-parse -q --verify "origin/$base" > /dev/null; then
+            echo "::warning::no branch $base, no pull request"
+            exit 0
+          fi
+          if [ "$(git rev-list --count "origin/$base..HEAD")" = 0 ]; then
+            echo "$TOPIC has nothing $base lacks"
+            exit 0
+          fi
+          if [ "$(gh pr list --head "$TOPIC" --base "$base" --json number --jq length)" != 0 ]; then
+            echo "open already"
+            exit 0
+          fi
+          gh pr create --head "$TOPIC" --base "$base" \
+            --title "$(git log -1 --no-merges --format=%s)" \
+            --body "$(git log --no-merges --reverse --format='- %s' "origin/$base..HEAD")"
