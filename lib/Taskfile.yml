@@ -22,6 +22,18 @@ tasks:
       - dotnet run --project Check -- ../../build/answers.tsv
       - dotnet pack Skriptonus --output bin
 
+  python:
+    desc: Test and pack lib/python (needs uv, and blood:build, native:build and wasm:build before)
+    dir: python
+    cmds:
+      - rm -rf skriptonus/_kernel dist && mkdir skriptonus/_kernel
+      - cp ../../LICENSE ../../NOTICE .
+      - cp ../../build/skriptonus-kernel.wasm skriptonus/_kernel/kernel.wasm
+      - uv build --quiet --wheel
+      - cp ../../build/libskriptonus-kernel.so ../../build/skriptonus-kernel skriptonus/_kernel/
+      - uv run --quiet --no-project --isolated --refresh-package skriptonus --with . python tests/test_kernel.py
+      - uv build --quiet --wheel
+
   ruby:
     desc: Test and pack lib/ruby (needs the gems wasmtime and minitest, and wasm:build before)
     dir: ruby

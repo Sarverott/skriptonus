@@ -45,7 +45,7 @@ src/*.ts           skriptonus (base class), seed, realm tree, Realm, REPL (main)
 tools/ts-to-blood.ts   the translator; its header says where the languages differ
 tests/             node:test; blood.test.ts compares TypeScript with Blood
 lib/blood/         the kernel as a Blood package; main.blood and wasm.blood are written by hand
-lib/{java,dotnet,ruby}/   SDKs around the kernel in WebAssembly; `task sdk:<name>`
+lib/{java,dotnet,python,ruby}/   SDKs around the compiled kernel; `task sdk:<name>`
 build/             compiled programs, not in git
 services/ scripts/ what has code; docs/chambers.md maps what is only planned
 docs/openspec/     specifications of what works

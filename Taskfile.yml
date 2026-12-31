@@ -107,7 +107,16 @@ tasks:
     desc: TypeScript, Blood, then a native program into build/skriptonus-kernel
     deps: [blood:translate]
     dir: lib/blood
+    # for any 64-bit Intel or AMD, not only those with AVX2
+    env: { BLOOD_CPU: generic }
     cmds: ['mkdir -p ../../build && {{.BLOOD}} build -o ../../build/skriptonus-kernel']
+
+  native:build:
+    desc: The kernel as a native library into build/, with the interface of the WebAssembly one
+    deps: [blood:translate]
+    dir: lib/blood
+    env: { BLOOD_CPU: generic }
+    cmds: ['mkdir -p ../../build && {{.BLOOD}} build . --emit cdylib -o ../../build/libskriptonus-kernel.so']
 
   wasm:build:
     desc: The kernel as WebAssembly into build/, with the answers its SDKs are held to
