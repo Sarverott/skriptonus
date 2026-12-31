@@ -15,11 +15,10 @@ path = [
   "biome.json",
   "package.json",
   "package-lock.json",
-  "poetry.lock",
-  "services/ucdi/manifest.json",
   "src/seed-of-realm.json",
   "tsconfig.json",
   "tsconfig.build.json",
+  "uv.lock",
 ]
 SPDX-FileCopyrightText = "2019-2026 Sett Sarverott"
 SPDX-License-Identifier = "Apache-2.0"

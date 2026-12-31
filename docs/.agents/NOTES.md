@@ -32,7 +32,7 @@ the trio's definition of Skriptonus, "how the parts understand each other".
 
 ### Things easy to lose
 
-- **`services/.omnis.cfg` is a finished text, not a config.** "Manifest Struktury:
+- **`docs/.omnis.cfg` is a finished text, not a config.** "Manifest Struktury:
   Skriptonus Prime", in Polish: engine, house, archive, embassy, arcana, plants,
   artnidus, devilex, omnitumb, and a tenth chamber left unnamed on purpose, for the
   Congregation to find and name. It explains the nine empty folders beside it. It is

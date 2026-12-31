@@ -32,7 +32,7 @@ tasks:
 
   license:
     desc: Every file says its licence (needs uv)
-    cmds: [uvx reuse@6.3.0 lint]
+    cmds: [uv run --frozen reuse lint]
 
   test:
     desc: Run the tests
