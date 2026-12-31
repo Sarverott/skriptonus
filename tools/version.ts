@@ -15,6 +15,7 @@ const PLACES: Record<string, RegExp> = {
   "lib/blood/package.blood": /(?<=^ {4}version: ").+(?="$)/m,
   "lib/dotnet/Skriptonus/Skriptonus.csproj": /(?<=<Version>).+(?=<\/Version>)/,
   "lib/java/pom.xml": /(?<=<artifactId>skriptonus<\/artifactId>\n {2}<version>).+(?=<\/version>)/,
+  "lib/python/pyproject.toml": /(?<=^version = ").+(?="$)/m,
   "lib/ruby/skriptonus.gemspec": /(?<=^ {2}gem\.version = ").+(?="$)/m,
   "pyproject.toml": /(?<=^version = ").+(?="$)/m,
   "uv.lock": /(?<=^name = "skriptonus"\nversion = ").+(?="$)/m,
