@@ -48,6 +48,15 @@ jobs:
       - run: docker build --tag skriptonus --file Dockerfile build/release
       - run: docker run --rm -v "$PWD:/realm:ro" skriptonus --tree /realm
 
+  docs:
+    # the site as Read the Docs builds it; a dead link stops it
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: go-task/setup-task@a00fbb05ce67b35648be3c78cbc9fd85354c757e # v2.2.0
+      - run: task docs:build
+
   codeql:
     strategy:
       fail-fast: false

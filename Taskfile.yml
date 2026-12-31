@@ -153,6 +153,17 @@ tasks:
         docker run --rm --network none --cpus 4 --memory 4g --user "$(id -u):$(id -g)" -e HOME=/tmp
         -v "$PWD:/r" skriptonus-bench /opt/python/bin/python bench/measure.py {{.OUT}}
 
+  docs:run:
+    desc: Run the notebooks again and keep their results (after bench; needs sdk:python)
+    cmds:
+      - uv run --group docs --with lib/python/dist/*linux*.whl jupyter nbconvert --to notebook --execute --inplace docs/raports/*.ipynb docs/tutorials/*.ipynb
+
+  docs:build:
+    desc: The site into build/site, with the reports as marimo pages
+    cmds:
+      - uv run --frozen --group docs mkdocs build --quiet
+      - uv run --frozen --group docs scripts/flow/marimo.sh build/site/marimo
+
   devlog:scrapnote:
     desc: Start a scrapnote named by the current moment
     dir: docs/devlog
