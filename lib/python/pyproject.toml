@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+# SPDX-License-Identifier: Apache-2.0
+# Maintainer: Sett Sarverott <sett@sarverott.com>
+# Repository: https://github.com/Sarverott/skriptonus
+# Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "skriptonus"
+version = "0.3.0"
+description = "The kernel of Skriptonus, native or as WebAssembly"
+authors = [{ name = "Sett Sarverott" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["wasmtime>=40,<52"]
+
+[project.urls]
+Repository = "https://github.com/Sarverott/skriptonus"
+
+# The compiled files are put into skriptonus/_kernel/ by `task sdk:python`
+[tool.hatch.build]
+artifacts = ["skriptonus/_kernel/*", "LICENSE", "NOTICE"]
+[tool.hatch.build.targets.wheel]
+packages = ["skriptonus"]
+[tool.hatch.build.targets.wheel.hooks.custom]

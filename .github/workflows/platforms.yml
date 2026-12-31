@@ -1,0 +1,112 @@
+# SPDX-FileCopyrightText: 2019-2026 Sett Sarverott
+# SPDX-License-Identifier: Apache-2.0
+# Maintainer: Sett Sarverott <sett@sarverott.com>
+# Repository: https://github.com/Sarverott/skriptonus
+# Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
+
+# Where the compiled kernel really runs: docs/guide/platforms.md is written from this. The same
+# WebAssembly file goes to every machine; native code is compiled for the machine it runs on.
+name: platforms
+
+on:
+  push:
+    branches: [testing]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24, cache: npm }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: go-task/setup-task@a00fbb05ce67b35648be3c78cbc9fd85354c757e # v2.2.0
+      - run: npm ci
+      - run: task blood:setup
+      - run: sudo apt-get update -q && sudo apt-get install -qy musl-dev
+      - run: task blood:build static:build native:build wasm:build sdk:python
+      - run: cp lib/python/dist/*.whl build/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: kernel, path: build, if-no-files-found: error }
+
+  wasm:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04-arm, macos-latest, macos-15-intel, windows-latest, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: kernel, path: build }
+      - run: node tools/wasm-kernel.ts
+      - name: The Python wheel for every machine
+        shell: bash
+        run: uv run --no-project --with build/skriptonus-*-py3-none-any.whl python lib/python/tests/test_kernel.py
+
+  wasm-32bit:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix: { platform: [linux/386, linux/arm/v7] }
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: kernel, path: build }
+      - run: scripts/github-workflows/platforms/wasm-32bit.answers-under-emulation.sh ${{ matrix.platform }}
+
+  distributions:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        # the oldest and the oddest of the C libraries among them
+        image: ['ubuntu:16.04', 'ubuntu:22.04', 'debian:12', 'fedora:latest', 'archlinux:latest', 'opensuse/tumbleweed', 'alpine:latest', 'busybox:musl']
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: kernel, path: build }
+      - run: scripts/github-workflows/platforms/distributions.answer-of-program.sh ${{ matrix.image }}
+
+  native:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix: { os: [ubuntu-24.04-arm, macos-latest] }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24, cache: npm }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: go-task/setup-task@a00fbb05ce67b35648be3c78cbc9fd85354c757e # v2.2.0
+      - run: npm ci
+      - run: task blood:setup
+      # the WebAssembly comes from Linux: Apple's Clang cannot make it
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: kernel, path: build }
+      - run: task blood:build native:build
+      - run: file build/*skriptonus-kernel*
+      - if: runner.os == 'macOS'
+        run: vtool -show-build build/skriptonus-kernel | tee /dev/stderr | grep -qE 'minos 1[0-5]'
+      - run: task sdk:python
+      - run: ls lib/python/dist
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: go-task/setup-task@a00fbb05ce67b35648be3c78cbc9fd85354c757e # v2.2.0
+      - run: task blood:setup
+      - name: Compiled with the NDK of the runner, not run
+        run: scripts/github-workflows/platforms/android.compile-library.sh "$RUNNER_TEMP/libskriptonus-kernel.so"

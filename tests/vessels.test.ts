@@ -18,27 +18,26 @@ import { DemonicEntity, GuardingIdol, Realm } from "../src/index.ts";
 const home = fs.mkdtempSync(path.join(os.tmpdir(), "vessels-"));
 const environment = { ...process.env };
 
-// Stands for Docker's API and for any server that answers.
-const docker = http.createServer((request, response) => {
-  const name = /\/containers\/([^/]+)\/json/.exec(request.url ?? "")?.[1];
-  const states: Record<string, object> = {
-    ollama: { Running: true, Status: "running" },
-    sleeper: { Running: false, Status: "exited" },
-  };
-  const State = states[name ?? ""];
-  assert.equal(request.method, "GET", "it only looks");
-  response.writeHead(State ? 200 : 404, { "content-type": "application/json" });
-  response.end(JSON.stringify(State ? { State } : { message: "no such container" }));
+// Any server that answers, even if only with an error page.
+const server = http.createServer((_, response) => {
+  response.writeHead(404);
+  response.end();
 });
 let port = 0;
 
 before(async () => {
   await new Promise<void>((ready) => {
-    docker.listen(0, "127.0.0.1", ready);
+    server.listen(0, "127.0.0.1", ready);
   });
-  port = (docker.address() as AddressInfo).port;
+  port = (server.address() as AddressInfo).port;
   // Stand-ins that check their arguments and answer as the real programs do
   const programs = {
+    docker: `case "$*" in
+  "inspect --type container --format {{json .State}} -- ollama") echo '{"Running":true,"Status":"running"}';;
+  "inspect --type container --format {{json .State}} -- sleeper") echo '{"Running":false,"Status":"exited"}';;
+  *"-- asleep") echo "Cannot connect to the Docker daemon at unix:///x. Is it running?" >&2; exit 1;;
+  *) echo "Error response from daemon: No such container: x" >&2; exit 1;;
+esac`,
     systemctl: `case "$*" in
   "--user show --property=LoadState,ActiveState,SubState -- bus.service") printf 'LoadState=loaded\\nActiveState=active\\nSubState=running\\n';;
   "show --property=LoadState,ActiveState,SubState -- cron.service") printf 'LoadState=loaded\\nActiveState=failed\\nSubState=failed\\n';;
@@ -54,12 +53,10 @@ esac`,
     fs.writeFileSync(path.join(home, name), `#!/bin/sh\n${text}\n`, { mode: 0o755 });
   }
   process.env.PATH = `${home}:${environment.PATH}`;
-  process.env.DOCKER_HOST = `tcp://127.0.0.1:${port}`;
 });
 after(() => {
-  docker.close();
+  server.close();
   process.env.PATH = environment.PATH;
-  delete process.env.DOCKER_HOST;
   fs.rmSync(home, { recursive: true });
 });
 
@@ -107,12 +104,10 @@ test("what cannot be asked is unknown, and says why", async () => {
     assert.equal(state, "unknown");
     assert.match(detail, why);
   }
-  process.env.DOCKER_HOST = "tcp://127.0.0.1:1";
-  assert.deepEqual(await look({ container: "ollama" }), {
+  assert.deepEqual(await look({ container: "asleep" }), {
     state: "unknown",
-    detail: "ECONNREFUSED",
+    detail: "Cannot connect to the Docker daemon at unix:///x. Is it running?",
   });
-  process.env.DOCKER_HOST = `tcp://127.0.0.1:${port}`;
 });
 
 test("a realm asks its own demons, descendants too, and only when told to", async () => {
@@ -129,13 +124,11 @@ test("a realm asks its own demons, descendants too, and only when told to", asyn
     ["ammit", "voice"],
   );
   assert.ok(realm.demons()[0] instanceof GuardingIdol);
-  // execFileSync would block the Docker stand-in, so the container is out of reach here
   const said = execFileSync(process.execPath, ["src/main.ts", "--vitality", world], {
     encoding: "utf8",
-    env: { ...process.env, DOCKER_HOST: "tcp://127.0.0.1:1" },
   });
   assert.equal(
     said,
-    "stopped  ammit  GuardingIdol  shut off\nunknown  voice  DemonicEntity  ECONNREFUSED\n",
+    "stopped  ammit  GuardingIdol  shut off\nrunning  voice  DemonicEntity  running\n",
   );
 });

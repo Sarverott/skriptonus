@@ -45,10 +45,13 @@ src/*.ts           skriptonus (base class), seed, realm tree, Realm, REPL (main)
 tools/ts-to-blood.ts   the translator; its header says where the languages differ
 tests/             node:test; blood.test.ts compares TypeScript with Blood
 lib/blood/         the kernel as a Blood package; main.blood and wasm.blood are written by hand
-lib/{java,dotnet,ruby}/   SDKs around the kernel in WebAssembly; `task sdk:<name>`
+lib/{java,dotnet,python,ruby}/   SDKs around the compiled kernel; `task sdk:<name>`
+bench/             what each engine costs: `task bench` writes docs/raports/data/
 build/             compiled programs, not in git
 services/ scripts/ what has code; docs/chambers.md maps what is only planned
 docs/openspec/     specifications of what works
+docs/guide/        what it is and how to use it; docs/tutorials/, docs/raports/: notebooks (`task docs:run`),
+                   all of it the site for Read the Docs (`task docs:build`)
 ```
 
 A directory becomes an entity through `sigil.<xx>.json`; a file `<family>.<id>.json` with a
@@ -64,7 +67,18 @@ The tests fail when the three disagree, or when two sigils collide.
 
 `development`, `revision` (the version is raised), `testing` (the long checks), `releasing`,
 `master` (released and published). `loop.yml` opens each pull request, a person merges it.
-Each workflow says in its first lines what it does; the steps are in `scripts/flow/`.
+Each workflow says in its first lines what it does. More than one line of shell does not live in it:
+
+- `scripts/github-workflows/<workflow>/<job>.<what-it-does>.sh` serves one job, takes arguments,
+  and says its usage. Secrets come by the environment only: arguments can be seen.
+- `scripts/flow/` holds what several workflows, or people, use.
+- Every pull request carries a portrait drawn from git. Write above it, never inside its marks. One
+  opened by hand gets it with `task pr:portrait -- <number>`; pushes renew it.
+- **Clocks:** once a day is 21:37, once a week is Sunday at 21:37, `Europe/Warsaw`. Sunday is an easter
+  egg from Dark Souls: *praise the sun*.
+- **Secrets live in environments:** `BOS` (registries, and `IDENTITY_NAME` with `IDENTITY_EMAIL`, who signs
+  the commits of a workflow) and `Amoorion` (Tumblr, X, Blogger). A job sees them only with
+  `environment: { name: BOS, deployment: false }`; without that line they are silently empty.
 The version stands in `package.json`; `npm version minor --no-git-tag-version` carries it on.
 
 ## Tools

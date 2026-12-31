@@ -19,3 +19,4 @@ Sett's answers and request of the same day (`docs/changelog/phase-2.md`).
 | 4. The chambers | the services of `.omnis.cfg`, one at a time (Q3) | the first chamber runs as code |
 | 5. The web presentation | Sett's notes in `docs/.webpage/` | skriptonus.sarverott.com shows it |
 | 6. The flow | issues, checks, releases and news by themselves | a release goes from `development` to the registries with no step by hand but the merges |
+| 7. Measured, explained, everywhere | what it costs, how it works, where it runs | the raport and the guide are on Read the Docs, and every platform of the spec was seen |
