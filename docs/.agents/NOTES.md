@@ -115,4 +115,6 @@ of 16 letters and more ("architectonic-structure"); Node, Wasmtime for Ruby and 
 - `gh pr edit --add-reviewer @copilot` ends with 0 even when Copilot is not available. Look at
   `requested_reviewers` afterwards.
 - amoorion 0.4.37 ends with 0 when platforms refuse; `social.sh` reads its JSON.
-- The tokens in the environments `BOS` and `Amoorion` were never tried: the first release does that.
+- The tokens in the environments `BOS` and `Amoorion` are only dots (Sett, 2026-12-31). With 0.4.0 the
+  outside places refused, GitHub got everything, and nothing was posted.
+- Before pushing to a pull request, look whether it is still open: #63 was merged minutes earlier.

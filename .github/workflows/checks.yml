@@ -5,7 +5,7 @@
 # Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 
 # The quick checks, on every push of work and every pull request. The heavy ones
-# (CodeQL, Snyk, Blood, older Node) wait for the station `testing`: testing.yml.
+# (CodeQL, Blood, older Node) wait for the station `testing`: testing.yml.
 name: checks
 
 on:
@@ -29,3 +29,9 @@ jobs:
       - uses: go-task/setup-task@a00fbb05ce67b35648be3c78cbc9fd85354c757e # v2.2.0
       - run: npm ci
       - run: task check
+
+  workflows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: scripts/flow/lint-workflows.sh
