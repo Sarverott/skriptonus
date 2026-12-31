@@ -21,6 +21,18 @@ updates:
     directory: /
     target-branch: dev/dependabot
     schedule: { interval: daily }
+  - package-ecosystem: maven
+    directory: /lib/java
+    target-branch: dev/dependabot
+    schedule: { interval: daily }
+  - package-ecosystem: nuget
+    directory: /lib/dotnet/Skriptonus
+    target-branch: dev/dependabot
+    schedule: { interval: daily }
+  - package-ecosystem: bundler
+    directory: /lib/ruby
+    target-branch: dev/dependabot
+    schedule: { interval: daily }
   - package-ecosystem: docker
     directory: /
     target-branch: dev/dependabot

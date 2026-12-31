@@ -81,3 +81,32 @@ Word for word, moved from `ORDERS.md` and `INQUIRIES.md`.
 > - https://github.com/Sarverott/Sarverott
 > - https://github.com/Sarverott/juststreamsound
 > - https://github.com/Sarverott/snet-all-G-manager
+
+## 2026-12-31, the answer to Q8, and the licences
+
+> i think i will give you "yes" for your Q8 there. also i see `LICENSES` and for it i made gist https://gist.github.com/Sarverott/dc35532009e9f0ebb22c82dbcfde057b - store them there as submodule of gist under path `docs/LICENSES/*` so it remains visible and does not bring us extensive chaos here.
+
+**Read as:**
+
+- **Q8:** `"speaks-through"` in the sigil file of the preacher names the entity; ollama first.
+- **Licences:** the texts are in the gist, and the gist is the submodule `docs/LICENSES`.
+
+## 2026-12-31, the answers to Q10 and Q9
+
+> # Q10
+>
+> compiled WebAssembly from blood we want to use for Maven, NuGet and RubyGems integration like SDK or API or something like that - it can be leaved in `lib/*`
+>
+> # Q9
+>
+> bring it to discussion leaved in github
+
+**Read as:**
+
+- **Q10:** the kernel compiled from Blood to WebAssembly, and around it an SDK each for Maven,
+  NuGet and RubyGems, in `lib/`.
+- **Q9:** not decided yet; it is talked over in GitHub Discussions first.
+
+## 2026-12-31, about merging
+
+> your own PRs you made there you can merge on your own for now (that per-feacher) and leave me checks when you PR `dev/Cleo` to development.
