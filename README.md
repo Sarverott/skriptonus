@@ -71,7 +71,7 @@ A Spiritual Preacher is an AI agent, and speaks through such an entity. So far t
 { "sigil": "sp", "summon-name": "thoth", "speaks-through": "voice", "model": "llama3" }
 ```
 
-It needs Node.js 22.18 or newer. The pure core in `src/kernel/` is also translated to [Blood](https://github.com/anomalyco/blood): `task blood:test`. More in [`docs/`](docs/README.md).
+It needs Node.js 22.18 or newer. The pure core in `src/kernel/` is also translated to [Blood](https://github.com/anomalyco/blood): `task blood:test`. More in the [guide](docs/guide/README.md), with a [tutorial](docs/tutorials/first-realm.ipynb) and [measurements](docs/raports/efficiency.ipynb).
 
 **by Sett Sarverott @ 2021-2025**
 
