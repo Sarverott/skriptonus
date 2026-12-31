@@ -70,6 +70,10 @@ tasks:
     desc: Which demonic entities of a realm are alive, e.g. task vitality -- ../some/realm
     cmds: ['node src/main.ts --vitality {{.CLI_ARGS}}']
 
+  ask:
+    desc: A spiritual preacher answers, e.g. task ask -- "who are you?" ../some/realm
+    cmds: ['node src/main.ts --ask {{.CLI_ARGS}}']
+
   spec:
     desc: OpenSpec, rooted in docs/, e.g. task spec -- list --specs
     dir: docs

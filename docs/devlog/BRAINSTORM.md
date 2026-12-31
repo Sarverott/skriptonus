@@ -23,12 +23,6 @@ in the repository (`gh secret set <NAME>`), and is left out until then:
 *Lean:* npm and Snyk first. The posts after amoorion was tried against the real accounts once:
 until now it was tested only against stand-ins.
 
-## Q8. How does a Preacher find its Demon?
-
-*Lean:* by name: `"speaks-through": "voice"` in the sigil file of the Spiritual Preacher, where
-"voice" is a Demonic Entity of the same realm. The first language is ollama's, because it is
-installed here; the first words are one question and one answer on the command line.
-
 ## Q9. May the realm start and stop its Demons?
 
 Today it only looks.

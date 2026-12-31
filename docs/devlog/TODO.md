@@ -20,6 +20,7 @@ Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 - [x] push `development` and `dev/Cleo` to GitHub
 - [x] the workflow `checks.yml` seen passing on GitHub
 - [x] licences: Apache-2.0 and CC-BY-SA-4.0, a header in every file (`task license`)
+- [x] the texts of the licences in `docs/LICENSES/`, a gist as a submodule
 - [x] version 0.1.0
 - [x] tag `v0.1.0` once `master` has it
 - [ ] dated proof of publication: Software Heritage, a Zenodo DOI, OpenTimestamps
@@ -30,7 +31,8 @@ Authors: https://github.com/Sarverott/skriptonus/blob/master/.github/AUTHORS
 ## Phase 2: one entity that does something
 
 - [x] a Demonic Entity says whether its container, daemon, server or virtual machine is alive (Q1)
-- [ ] a Spiritual Preacher speaks through a Demonic Entity, for example ollama (Q8)
+- [x] a Spiritual Preacher speaks through a Demonic Entity, for example ollama (Q8)
+- [ ] other voices: llama.cpp and LiteLLM, which speak the language of OpenAI
 - [ ] starting and stopping, once Sett wants it (Q9)
 
 ## Phase 3: Blood as a real target
@@ -56,9 +58,9 @@ From Sett's request of 2026-12-31, word for word in `docs/changelog/phase-2.md`.
 means tried here as far as it can be; an item is ticked when it was seen working on GitHub.
 
 - [x] one command raises the version everywhere: `npm version minor --no-git-tag-version`
-- [ ] issues and milestones follow the devlog (`devlog.yml`, written)
+- [x] issues and milestones follow the devlog (`devlog.yml`)
 - [x] a topic `dev-<name>/<type>/<topic>` gets its pull request into `dev/<name>` (`topics.yml`)
-- [ ] the loop opens the pull request to the next station and raises the version (`loop.yml`, written)
+- [x] the loop opens the pull request to the next station and raises the version (`loop.yml`)
 - [x] CodeQL, Snyk (once it has its token), npm audit, Blood and three versions of Node at `testing` only (`testing.yml`)
 - [ ] Dependabot on its own branch, small updates merged when checked, a week's pull request reviewed by Jarvis (`bots.yml`, written)
 - [ ] a release with its files; then GitHub Packages, npm, ghcr.io, Docker Hub from the same files (`release.yml`, written)
