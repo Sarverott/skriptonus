@@ -1,6 +1,6 @@
 {
   "excluded": {
-    "from-realm-branches": ["src", "docs", ".github", "node_modules", ".husky", ".git"]
+    "from-realm-branches": ["src", "docs", ".github", "node_modules", ".venv", ".husky", ".git"]
   },
   "namebase": {
     "vocabularity": "rei-zero-nuru-ichi-hito-tsu-banme-ni-futa-tsume-san-mit-shi-yon-yot-go-itsu-roku-mut-shichi-nana-hachi-yat-kyu-ku",

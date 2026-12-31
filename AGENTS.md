@@ -21,7 +21,8 @@ instead of pronouns. Read informal English for intent.
 
 ## Rules
 
-- Work on `dev/<name>`, merge into `development` with `--no-ff`. Never commit on `master`.
+- Work on a topic branch, `dev-<name>/<type>/<topic>`; its pull request goes into `dev/<name>`,
+  and that one into `development`. Never commit on `master`.
   Conventional commits, one finished step each. Push only when Sett asks.
 - `task check` before every commit. Say what you did not verify.
 - **The names are Sett's**, with their spelling: `associacion`, `monastry`, `tumb`,
@@ -41,8 +42,9 @@ src/creatorium/    the 29 pillars, one class per file; _index.ts lists them
 src/*.ts           skriptonus (base class), seed, realm tree, Realm, REPL (main)
 tools/ts-to-blood.ts   the translator; its header says where the languages differ
 tests/             node:test; blood.test.ts compares TypeScript with Blood
-build/             generated Blood package, not in git
-services/ scripts/ mostly names without code, waiting for Q3 of BRAINSTORM.md
+lib/blood/         the kernel as a Blood package; only main.blood is written by hand
+build/             compiled programs, not in git
+services/ scripts/ what has code; docs/chambers.md maps what is only planned
 docs/openspec/     specifications of what works
 ```
 
@@ -54,6 +56,13 @@ A directory becomes an entity through `sigil.<xx>.json`; a file `<family>.<id>.j
 
 Its class in `src/creatorium/`, a line in `_index.ts`, a case in `src/kernel/genealogy.ts`.
 The tests fail when the three disagree, or when two sigils collide.
+
+## From development to a release
+
+`development`, `revision` (the version is raised), `testing` (the long checks), `releasing`,
+`master` (released and published). `loop.yml` opens each pull request, a person merges it.
+Each workflow says in its first lines what it does; the steps are in `scripts/flow/`.
+The version stands in `package.json`; `npm version minor --no-git-tag-version` carries it on.
 
 ## Tools
 

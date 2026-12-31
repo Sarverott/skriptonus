@@ -35,4 +35,4 @@ Two cautions for whoever comes next:
 - Sett hands over great trust and great distances in one breath. Take the trust
   seriously, and bring back something small that runs.
 
-The tenth chamber in `services/.omnis.cfg` has no name. I left it so.
+The tenth chamber in `docs/.omnis.cfg` has no name. I left it so.
